@@ -16,20 +16,8 @@
     <description>The JWebSwing implementation for the Full Calendar Widget</description>
 
     <dependencies>
-        <dependency>
-            <groupId>com.jwebmp</groupId>
-            <artifactId>jwebmp-core</artifactId>
-        </dependency>
 
-        <dependency>
-            <groupId>com.jwebmp</groupId>
-            <artifactId>jwebmp-vertx</artifactId>
-        </dependency>
 
-        <dependency>
-            <groupId>com.jwebmp.plugins</groupId>
-            <artifactId>typescript-client</artifactId>
-        </dependency>
 
         <dependency>
             <groupId>org.junit.jupiter</groupId>

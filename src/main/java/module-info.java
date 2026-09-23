@@ -7,16 +7,9 @@ module com.jwebmp.plugins.fullcalendar {
     exports com.jwebmp.plugins.fullcalendar.options.enumerations;
 
     requires transitive com.jwebmp.core.base.angular.client;
-    requires com.jwebmp.client;
-    requires com.jwebmp.core;
 
-    requires tools.jackson.databind;
-    requires tools.jackson.core;
-    requires com.guicedee.jsonrepresentation;
-    requires com.guicedee.vertx;
     requires com.jwebmp.core.angular;
     requires static lombok;
-    requires com.fasterxml.jackson.annotation;
 
     provides com.jwebmp.core.services.IPageConfigurator with com.jwebmp.plugins.fullcalendar.FullCalendarPageConfigurator;
 
