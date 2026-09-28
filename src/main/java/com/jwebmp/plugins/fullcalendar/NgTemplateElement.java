@@ -5,7 +5,7 @@ import com.jwebmp.core.base.html.interfaces.GlobalChildren;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * Lightweight wrapper to emit an Angular <ng-template> block as part of the
+ * Lightweight wrapper to emit an Angular {@code <ng-template>} block as part of the
  * generated component template. This element implements FullCalendarChildren
  * so it can be added to the FullCalendar component.
  *
@@ -14,13 +14,13 @@ import jakarta.validation.constraints.NotNull;
  * // Using enum for type safety (PREFERRED)
  * NgTemplateElement template = new NgTemplateElement(NgTemplateSlot.EVENT_CONTENT)
  *     .withLetArg()
- *     .add("<div>{{ arg?.event?.title }}</div>");
+ *     .add("&lt;div&gt;{{ arg?.event?.title }}&lt;/div&gt;");
  * calendar.add(template);
  *
  * // Or using string directly
  * NgTemplateElement template = new NgTemplateElement("eventContent")
  *     .withLetArg()
- *     .add("<div>{{ arg?.event?.title }}</div>");
+ *     .add("&lt;div&gt;{{ arg?.event?.title }}&lt;/div&gt;");
  * calendar.add(template);
  * </pre>
  */

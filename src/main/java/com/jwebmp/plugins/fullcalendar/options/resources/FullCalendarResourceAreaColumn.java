@@ -122,7 +122,7 @@ public class FullCalendarResourceAreaColumn implements IJsonRepresentation<FullC
 	}
 	
 	/**
-	 * a Content Injection Input for the <td> in the body
+	 * a Content Injection Input for the {@code <td>} in the body
 	 * @return
 	 */
 	public String getCellContent()
@@ -131,7 +131,7 @@ public class FullCalendarResourceAreaColumn implements IJsonRepresentation<FullC
 	}
 	
 	/**
-	 * a Content Injection Input for the <td> in the body
+	 * a Content Injection Input for the {@code <td>} in the body
 	 * @param cellContent
 	 * @return
 	 */

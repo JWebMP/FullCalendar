@@ -8,7 +8,7 @@ package com.jwebmp.plugins.fullcalendar;
  * <pre>
  * NgTemplateElement template = new NgTemplateElement(NgTemplateSlot.EVENT_CONTENT.getSlotName())
  *     .withLetArg()
- *     .add("<div>{{ arg?.event?.title }}</div>");
+ *     .add("&lt;div&gt;{{ arg?.event?.title }}&lt;/div&gt;");
  * calendar.add(template);
  * </pre>
  */
