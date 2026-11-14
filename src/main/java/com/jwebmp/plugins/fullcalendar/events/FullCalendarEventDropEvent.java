@@ -10,7 +10,7 @@ import io.smallrye.mutiny.Uni;
 
 import java.util.LinkedHashMap;
 
-import static com.guicedee.client.implementations.ObjectBinderKeys.DefaultObjectMapper;
+import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.DefaultObjectMapper;
 
 public abstract class FullCalendarEventDropEvent extends ClickAdapter<FullCalendarEventDropEvent>
 {

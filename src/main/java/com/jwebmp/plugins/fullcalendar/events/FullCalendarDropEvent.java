@@ -9,7 +9,7 @@ import io.smallrye.mutiny.Uni;
 
 import java.util.*;
 
-import static com.guicedee.client.implementations.ObjectBinderKeys.*;
+import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.*;
 
 public abstract class FullCalendarDropEvent extends ClickAdapter<FullCalendarDropEvent>
 {
