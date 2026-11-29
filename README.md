@@ -154,7 +154,7 @@ export class CalendarComponent implements OnInit {
 }
 ```
 
-### REST API Example (GuicedEE REST)
+### REST API Example (Guiced REST)
 
 ```java
 import jakarta.ws.rs.*;
@@ -229,7 +229,7 @@ public class CalendarResource {
 
 ### Technology Stack
 
-- **Backend**: Java 25 LTS, Maven, GuicedEE (IoC), Vert.x 5
+- **Backend**: Java 25 LTS, Maven, Guiced (IoC), Vert.x 5
 - **Frontend**: Angular 21, TypeScript, FullCalendar 6.1.19
 - **Integration**: JWebMP Page Configurators, ServiceLoader SPI
 - **Calendar**: FullCalendar Core with Angular adapter

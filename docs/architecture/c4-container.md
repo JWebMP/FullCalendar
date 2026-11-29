@@ -16,7 +16,7 @@ flowchart TD
 
     subgraph Runtime[Runtime Platform]
         JWebMPCore[JWebMP Core + Angular bridge]
-        GuicedEE[GuicedEE Client]
+        Guiced[Guiced Client]
         Browser[Browser executing FullCalendar JS]
     end
 
@@ -25,7 +25,7 @@ flowchart TD
     FCComponent --> PageConfig
     FCComponent --> GuiceModules
     Library --> JWebMPCore
-    Library --> GuicedEE
+    Library --> Guiced
     JWebMPCore --> Browser
     Browser --> FullCalendarJS[FullCalendar JS assets]
     Services --> FCOptions

@@ -5,7 +5,7 @@ flowchart TD
     Dev[Host developer] --> App[Host JWebMP app]
     App --> Plugin[FullCalendar plugin library]
     Plugin --> JWebMPCore[JWebMP Core + Angular wrappers]
-    Plugin --> Guice[GuicedEE Client runtime]
+    Plugin --> Guice[Guiced Client runtime]
     Plugin --> FullCalendarJS[FullCalendar JS assets]
     Browser[Web browser] --> App
     App --> Browser
