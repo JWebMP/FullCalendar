@@ -11,27 +11,20 @@ import java.util.LinkedHashMap;
 
 import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.DefaultObjectMapper;
 
-public abstract class FullCalendarEventClickEvent extends ClickAdapter<FullCalendarEventClickEvent>
-{
-    public FullCalendarEventClickEvent()
-    {
-    }
+public abstract class FullCalendarEventClickEvent extends ClickAdapter<FullCalendarEventClickEvent> {
+    public FullCalendarEventClickEvent() {}
 
     public abstract void onEventClick(AjaxCall<?> call, AjaxResponse<?> response, FullCalendarEventInfo selectEvent);
 
     @Override
-    public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        LinkedHashMap map = (LinkedHashMap) call.getUnknownFields()
-                                                .get("infoObj");
+    public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response) {
+        LinkedHashMap map = (LinkedHashMap) call.getUnknownFields().get("infoObj");
         LinkedHashMap<String, String> info = (LinkedHashMap<String, String>) map.get("event");
 
         ObjectMapper mapper = IGuiceContext.get(DefaultObjectMapper);
         FullCalendarEventInfo el = mapper.convertValue(info, FullCalendarEventInfo.class);
         el.updateDates();
         onEventClick(call, response, el);
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
-
 }

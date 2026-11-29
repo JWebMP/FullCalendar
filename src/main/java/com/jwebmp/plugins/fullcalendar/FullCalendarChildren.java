@@ -25,8 +25,4 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
  * @version 1.0
  * @since 07 Aug 2015
  */
-public interface FullCalendarChildren
-		extends GlobalChildren
-{
-
-}
+public interface FullCalendarChildren extends GlobalChildren {}

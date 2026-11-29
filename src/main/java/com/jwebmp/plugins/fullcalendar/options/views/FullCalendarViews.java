@@ -12,26 +12,25 @@ import java.util.List;
 import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
-public class FullCalendarViews implements IJsonRepresentation<FullCalendarViews>
-{
-	@JsonIgnore
-	private List<FullCalendarView<?>> views = new ArrayList<>();
-	
-	public FullCalendarViews addView(FullCalendarView<?> view)
-	{
-		views.add(view);
-		return this;
-	}
-	
-	@JsonValue
-	public Map<String, FullCalendarView<?>> viewsMap()
-	{
-		Map<String, FullCalendarView<?>> viewsMap = new LinkedHashMap<>();
-		for (FullCalendarView<?> view : views)
-		{
-			viewsMap.put(view.getName(), view);
-		}
-		return viewsMap;
-	}
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
+public class FullCalendarViews implements IJsonRepresentation<FullCalendarViews> {
+    @JsonIgnore
+    private List<FullCalendarView<?>> views = new ArrayList<>();
+
+    public FullCalendarViews addView(FullCalendarView<?> view) {
+        views.add(view);
+        return this;
+    }
+
+    @JsonValue
+    public Map<String, FullCalendarView<?>> viewsMap() {
+        Map<String, FullCalendarView<?>> viewsMap = new LinkedHashMap<>();
+        for (FullCalendarView<?> view : views) {
+            viewsMap.put(view.getName(), view);
+        }
+        return viewsMap;
+    }
 }

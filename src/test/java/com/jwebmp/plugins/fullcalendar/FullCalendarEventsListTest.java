@@ -31,42 +31,31 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.IComponent
 /**
  * @author GedMarc
  */
-public class FullCalendarEventsListTest
-{
+public class FullCalendarEventsListTest {
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         IGuiceContext.instance().inject();
     }
 
-
-    public FullCalendarEventsListTest()
-    {
-    }
+    public FullCalendarEventsListTest() {}
 
     @Test
-    public void testAppSearch() throws IOException, InterruptedException
-    {
-        IGuiceContext.instance()
-                .inject();
-        for (INgApp<?> app : TypeScriptCompiler.getAllApps())
-        {
+    public void testAppSearch() throws IOException, InterruptedException {
+        IGuiceContext.instance().inject();
+        for (INgApp<?> app : TypeScriptCompiler.getAllApps()) {
             TypeScriptCompiler compiler = new TypeScriptCompiler(app);
 
-            System.out.println("Generating @NgApp (" + getTsFilename(app.getClass()) + ") " +
-                    "in folder " + getClassDirectory(app.getClass()));
+            System.out.println("Generating @NgApp (" + getTsFilename(app.getClass()) + ") " + "in folder "
+                    + getClassDirectory(app.getClass()));
             System.out.println("================");
             //	compiler.renderAppTS(app);
             System.out.println("================");
         }
         TimeUnit.SECONDS.sleep(2L);
-
     }
 
     @Test
-    public void testSomeMethod()
-    {
+    public void testSomeMethod() {
         System.out.println(new FullCalendarEventsList());
     }
-
 }

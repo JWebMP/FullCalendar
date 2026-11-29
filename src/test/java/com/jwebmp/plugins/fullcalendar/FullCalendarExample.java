@@ -14,27 +14,20 @@ import java.io.IOException;
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getTsFilename;
 
 @NgComponent(value = "full-calendar-example")
-public class FullCalendarExample extends DivSimple<FullCalendarExample>
-        implements INgComponent<FullCalendarExample>
-{
+public class FullCalendarExample extends DivSimple<FullCalendarExample> implements INgComponent<FullCalendarExample> {
     @Override
-    protected void init()
-    {
+    protected void init() {
         add(new FullCalendarComponentExample().setSelectEvent(new FullCalendarSelectEventTest()));
         super.init();
     }
 
-
-    public void testAppSearch() throws IOException
-    {
-        GuiceContext.instance()
-                    .inject();
-        for (INgApp<?> app : TypeScriptCompiler.getAllApps())
-        {
+    public void testAppSearch() throws IOException {
+        GuiceContext.instance().inject();
+        for (INgApp<?> app : TypeScriptCompiler.getAllApps()) {
             TypeScriptCompiler compiler = new TypeScriptCompiler(app);
 
-            System.out.println("Generating @NgApp (" + getTsFilename(app.getClass()) + ") " +
-                                       "in folder " + IComponent.getClassDirectory(app.getClass()));
+            System.out.println("Generating @NgApp (" + getTsFilename(app.getClass()) + ") " + "in folder "
+                    + IComponent.getClassDirectory(app.getClass()));
             System.out.println("================");
             //	compiler.renderAppTS(app);
             System.out.println("================");

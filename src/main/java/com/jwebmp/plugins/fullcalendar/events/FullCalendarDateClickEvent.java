@@ -11,30 +11,20 @@ import java.util.*;
 
 import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.*;
 
-public class FullCalendarDateClickEvent extends ClickAdapter<FullCalendarDateClickEvent>
-{
-    public FullCalendarDateClickEvent()
-    {
-    }
+public class FullCalendarDateClickEvent extends ClickAdapter<FullCalendarDateClickEvent> {
+    public FullCalendarDateClickEvent() {}
 
-    public void onDateClick(AjaxCall<?> call, AjaxResponse<?> response, FullCalendarDateClickEventInfo dateClickEvent)
-    {
-
-    }
+    public void onDateClick(
+            AjaxCall<?> call, AjaxResponse<?> response, FullCalendarDateClickEventInfo dateClickEvent) {}
 
     @Override
-    public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        LinkedHashMap map = (LinkedHashMap) call.getUnknownFields()
-                                                .get("infoObj");
-        //LinkedHashMap<String, String> info = (LinkedHashMap<String, String>) map.get("event");
+    public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response) {
+        LinkedHashMap map = (LinkedHashMap) call.getUnknownFields().get("infoObj");
+        // LinkedHashMap<String, String> info = (LinkedHashMap<String, String>) map.get("event");
         ObjectMapper mapper = IGuiceContext.get(DefaultObjectMapper);
         FullCalendarDateClickEventInfo el = mapper.convertValue(map, FullCalendarDateClickEventInfo.class);
-        if(el != null)
-            el.updateDates();
+        if (el != null) el.updateDates();
         onDateClick(call, response, el);
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
-
 }

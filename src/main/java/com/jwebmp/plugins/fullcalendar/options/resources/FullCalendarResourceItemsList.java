@@ -27,43 +27,40 @@ import java.util.*;
  * @author GedMarc
  * @since 05 Feb 2017
  */
-
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @NgDataType
-public class FullCalendarResourceItemsList
-		extends JavaScriptPart<FullCalendarResourceItemsList> implements INgDataType<FullCalendarResourceItemsList>
-{
-	
-	/**
-	 * A list of calendar events
-	 */
-	private List<FullCalendarResourceItem> resources;
+public class FullCalendarResourceItemsList extends JavaScriptPart<FullCalendarResourceItemsList>
+        implements INgDataType<FullCalendarResourceItemsList> {
 
-	/**
-	 * Returns the list of calendar events
-	 *
-	 * @return
-	 */
-	@JsonValue
-	public List<FullCalendarResourceItem> getResources()
-	{
-		if (resources == null)
-		{
-			resources = new ArrayList<>();
-		}
+    /**
+     * A list of calendar events
+     */
+    private List<FullCalendarResourceItem> resources;
 
-		return resources;
-	}
+    /**
+     * Returns the list of calendar events
+     *
+     * @return
+     */
+    @JsonValue
+    public List<FullCalendarResourceItem> getResources() {
+        if (resources == null) {
+            resources = new ArrayList<>();
+        }
 
-	/**
-	 * Sets the list of calendar events
-	 *
-	 * @param resources
-	 */
-	public void setResources(List<FullCalendarResourceItem> resources)
-	{
-		this.resources = resources;
-	}
+        return resources;
+    }
 
+    /**
+     * Sets the list of calendar events
+     *
+     * @param resources
+     */
+    public void setResources(List<FullCalendarResourceItem> resources) {
+        this.resources = resources;
+    }
 }

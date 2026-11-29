@@ -11,25 +11,18 @@ import java.util.Map;
 
 import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.DefaultObjectMapper;
 
-public abstract class FullCalendarEventReceiveEvent extends ClickAdapter<FullCalendarEventReceiveEvent>
-{
-    public FullCalendarEventReceiveEvent()
-    {
-    }
+public abstract class FullCalendarEventReceiveEvent extends ClickAdapter<FullCalendarEventReceiveEvent> {
+    public FullCalendarEventReceiveEvent() {}
 
     public abstract void onEventReceive(AjaxCall<?> call, AjaxResponse<?> response, FullCalendarEventInfo selectEvent);
 
     @Override
-    public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        Map<String, Object> info = (Map<String, Object>) call.getUnknownFields()
-                                                             .get("infoObj");
+    public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response) {
+        Map<String, Object> info = (Map<String, Object>) call.getUnknownFields().get("infoObj");
         ObjectMapper mapper = IGuiceContext.get(DefaultObjectMapper);
         FullCalendarEventInfo el = mapper.convertValue(info, FullCalendarEventInfo.class);
         el.updateDates();
         onEventReceive(call, response, el);
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
-
 }

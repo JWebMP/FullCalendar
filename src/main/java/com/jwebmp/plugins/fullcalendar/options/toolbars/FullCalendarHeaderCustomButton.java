@@ -28,11 +28,8 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
  * @since 04 Feb 2017
  */
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
-
-public class FullCalendarHeaderCustomButton
-		extends JavaScriptPart<FullCalendarHeaderCustomButton>
-{
-
-
-}
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
+public class FullCalendarHeaderCustomButton extends JavaScriptPart<FullCalendarHeaderCustomButton> {}

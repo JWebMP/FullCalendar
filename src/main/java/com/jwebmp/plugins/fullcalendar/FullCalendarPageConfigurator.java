@@ -29,9 +29,11 @@ import jakarta.validation.constraints.NotNull;
  * @author GedMarc
  * @since 23 Feb 2017
  */
-@PluginInformation(pluginName = "Full Calendar",
+@PluginInformation(
+        pluginName = "Full Calendar",
         pluginUniqueName = "full-calendar",
-        pluginDescription = "Full Calendar is a free, open-source project that enables you to design full calendar-like features and functions that is fully interactive, ajax controlled and mobile friendly. ",
+        pluginDescription =
+                "Full Calendar is a free, open-source project that enables you to design full calendar-like features and functions that is fully interactive, ajax controlled and mobile friendly. ",
         pluginVersion = "6.1.21",
         pluginDependancyUniqueIDs = "jquery,moment",
         pluginCategories = "jquery, calendar, schedular, event planner, events, ui, web",
@@ -48,8 +50,7 @@ import jakarta.validation.constraints.NotNull;
         pluginGroupId = "com.jwebmp.plugins.jquery",
         pluginArtifactId = "jwebmp-full-calendar",
         pluginModuleName = "com.jwebmp.plugins.fullcalendar",
-        pluginStatus = PluginStatus.Released
-)
+        pluginStatus = PluginStatus.Released)
 @TsDependency(value = "@fullcalendar/angular", version = "^6.1.21")
 @TsDependency(value = "@fullcalendar/core", version = "^6.1.21")
 @TsDependency(value = "@fullcalendar/adaptive", version = "^6.1.21")
@@ -58,30 +59,25 @@ import jakarta.validation.constraints.NotNull;
 @TsDependency(value = "@fullcalendar/list", version = "^6.1.21")
 @TsDependency(value = "@fullcalendar/interaction", version = "^6.1.21")
 @TsDependency(value = "@fullcalendar/scrollgrid", version = "^6.1.21")
-//TODO only when the selected theme is bootstrap 5
+// TODO only when the selected theme is bootstrap 5
 @TsDependency(value = "@fullcalendar/bootstrap5", version = "^6.1.21")
 @TsDependency(value = "@fullcalendar/luxon2", version = "^6.1.21")
 @TsDependency(value = "@fullcalendar/moment", version = "^6.1.21")
 @TsDependency(value = "@fullcalendar/moment-timezone", version = "^6.1.21")
-public class FullCalendarPageConfigurator
-        implements IPageConfigurator<FullCalendarPageConfigurator>
-{
+public class FullCalendarPageConfigurator implements IPageConfigurator<FullCalendarPageConfigurator> {
 
-    public FullCalendarPageConfigurator()
-    {
-        //Nothing Needed
+    public FullCalendarPageConfigurator() {
+        // Nothing Needed
     }
 
     @NotNull
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
 }

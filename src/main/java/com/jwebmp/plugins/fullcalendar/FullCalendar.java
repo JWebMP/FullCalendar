@@ -53,16 +53,16 @@ import java.util.List;
  * @version 1.0
  * @since 17 Jan 2017
  */
-@ComponentInformation(name = "Full Calendar",
+@ComponentInformation(
+        name = "Full Calendar",
         description = "Display a full-size drag-n-drop event calendar",
         url = "https://fullcalendar.io/")
-
-
-@NgImportReference(value = "CalendarOptions, DateSelectArg, EventClickArg, EventApi, EventDropArg,EventInput,CalendarApi",
+@NgImportReference(
+        value = "CalendarOptions, DateSelectArg, EventClickArg, EventApi, EventDropArg,EventInput,CalendarApi",
         reference = "@fullcalendar/core")
-
 @NgImportReference(value = "FullCalendarComponent", reference = "@fullcalendar/angular")
-@NgImportReference(value = "DateClickArg, DropArg, EventReceiveArg, EventResizeDoneArg",
+@NgImportReference(
+        value = "DateClickArg, DropArg, EventReceiveArg, EventResizeDoneArg",
         reference = "@fullcalendar/interaction")
 @NgImportReference(value = "FullCalendarModule ", reference = "@fullcalendar/angular")
 @NgImportReference(value = "dayGridPlugin", reference = "@fullcalendar/daygrid", wrapValueInBraces = false)
@@ -70,26 +70,18 @@ import java.util.List;
 @NgImportReference(value = "timeGridPlugin", reference = "@fullcalendar/timegrid", wrapValueInBraces = false)
 @NgImportReference(value = "listPlugin", reference = "@fullcalendar/list", wrapValueInBraces = false)
 @NgImportReference(value = "interactionPlugin", reference = "@fullcalendar/interaction", wrapValueInBraces = false)
-
 @NgImportReference(value = "bootstrap5Plugin", reference = "@fullcalendar/bootstrap5", wrapValueInBraces = false)
-
 @NgImportReference(value = "ViewChild", reference = "@angular/core")
 @NgImportReference(value = "CommonModule", reference = "@angular/common")
-
 @NgDataTypeReference(FullCalendarEventsList.class)
-//@NgDataTypeReference(FullCalendarEvent.class)
+// @NgDataTypeReference(FullCalendarEvent.class)
 @NgDataTypeReference(FullCalendarResourceItemsList.class)
 @NgDataTypeReference(FullCalendarResourceItem.class)
-
 @NgInterface("OnDestroy")
-
 @NgImportReference(value = "bufferTime, Subscription", reference = "rxjs")
-
 @NgField("currentEvents: EventApi[] = [];")
-@NgField("@ViewChild('calendar')\n" +
-        "    calendarComponent?: FullCalendarComponent;")
+@NgField("@ViewChild('calendar')\n" + "    calendarComponent?: FullCalendarComponent;")
 @NgField("private calendarApi? : CalendarApi;")
-
 @NgField("""
         \tprivate handlerGeneralId : string;
             private handlerAddId : string;
@@ -97,7 +89,6 @@ import java.util.List;
             private handlerDeleteId : string;
             private handlerOptionsId : string;
         """)
-
 @NgConstructorBody("""
         \tthis.handlerGeneralId = this.generateHandlerId();
                   this.handlerAddId = this.generateHandlerId();
@@ -106,23 +97,21 @@ import java.util.List;
                   this.handlerOptionsId = this.generateHandlerId();
         """)
 
-//@NgAfterViewInit("this.calendarApi = this.calendarComponent?.getApi();")
-//@NgAfterViewInit("let currentDate = this.calendarApi?.view.currentStart;")
-//@NgAfterViewInit("this.fetchData();")
+// @NgAfterViewInit("this.calendarApi = this.calendarComponent?.getApi();")
+// @NgAfterViewInit("let currentDate = this.calendarApi?.view.currentStart;")
+// @NgAfterViewInit("this.fetchData();")
 
 @NgAfterViewInit("""
         \t\tthis.initializeEventListeners();
                 this.initializeCalendarApi();
                 this.fetchData();
         """)
-
 @NgImportReference(value = "v4 as uuidv4", reference = "uuid")
 @NgMethod("""
         private generateHandlerId(): string {
             return `${this.listenerName}-${uuidv4()}`;
         }
         """)
-
 @NgMethod("""
         \t
             /**
@@ -153,7 +142,7 @@ import java.util.List;
                   this.subscriptionGeneral = this.eventBusService
                       .listen(this.listenerName, this.handlerGeneralId)
                       .subscribe(generalObserver);
-        
+
                   // Add events listener
                   const addObserver = {
                       next: (data: any) => this.handleAddEvent(data),
@@ -164,8 +153,8 @@ import java.util.List;
                   };
                   this.subscriptionAdd = this.eventBusService
                       .listen(`${this.listenerName}Add`, this.handlerAddId)
-                      .subscribe(addObserver); 
-        
+                      .subscribe(addObserver);
+
                   // Edit events listener
                   const editObserver = {
                       next: (data: any) => this.handleEditEvent(data),
@@ -177,7 +166,7 @@ import java.util.List;
                   this.subscriptionEdit = this.eventBusService
                       .listen(`${this.listenerName}Edit`, this.handlerEditId)
                       .subscribe(editObserver);
-        
+
                   // Delete events listener
                   const deleteObserver = {
                       next: (data: any) => this.handleDeleteEvent(data),
@@ -189,7 +178,7 @@ import java.util.List;
                   this.subscriptionDelete = this.eventBusService
                       .listen(`${this.listenerName}Delete`, this.handlerDeleteId)
                       .subscribe(deleteObserver);
-        
+
                   // Options listener
                   const optionsObserver = {
                       next: (options: CalendarOptions) =>
@@ -203,15 +192,11 @@ import java.util.List;
                       .listen(`${this.listenerName}Options`, this.handlerOptionsId)
                       .subscribe(optionsObserver);
               }
-        
+
         """)
-
-
-@NgMethod("\thandleWeekendsToggle() {\n" +
-        "    const { calendarOptions } = this;\n" +
-        "    calendarOptions.weekends = !calendarOptions.weekends;\n" +
-        "  }")
-
+@NgMethod("\thandleWeekendsToggle() {\n" + "    const { calendarOptions } = this;\n"
+        + "    calendarOptions.weekends = !calendarOptions.weekends;\n"
+        + "  }")
 @NgMethod("""
             /**
              * Update calendar options dynamically.
@@ -228,62 +213,49 @@ import java.util.List;
                 console.log('[FullCalendar] Updating calendar options:', this.calendarOptions);
             }
         """)
-
 @NgMethod("handleDateClick(selectInfo: DateClickArg) {\n" +
         //   "\t\tconst calendarApi = selectInfo.view.calendar;\n" +
-        "\t\tthis.calendarApi?.unselect(); // clear date selection\n" +
-        "\t\tif(this.dateClickEvent)\n" +
-        "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.dateClickEvent},'onClick',selectInfo.jsEvent,undefined);\n" +
-        "\t}")
-
+        "\t\tthis.calendarApi?.unselect(); // clear date selection\n"
+        + "\t\tif(this.dateClickEvent)\n"
+        + "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.dateClickEvent},'onClick',selectInfo.jsEvent,undefined);\n"
+        + "\t}")
 @NgMethod("handleDateSelect(selectInfo: DateSelectArg) {\n" +
         //  "\t\tconst calendarApi = selectInfo.view.calendar;\n" +
-        "\t\tthis.calendarApi?.unselect(); // clear date selection\n" +
-        "\t\tif(this.selectEvent)\n" +
-        "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.selectEvent},'onClick',selectInfo.jsEvent,undefined);\n" +
-        "\t}")
-
-
+        "\t\tthis.calendarApi?.unselect(); // clear date selection\n"
+        + "\t\tif(this.selectEvent)\n"
+        + "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.selectEvent},'onClick',selectInfo.jsEvent,undefined);\n"
+        + "\t}")
 @NgMethod("handleEventClick(selectInfo: EventClickArg) {\n" +
         //     "\t\tconst calendarApi = selectInfo.view.calendar;\n" +
-        "\t\tthis.calendarApi?.unselect(); // clear date selection\n" +
-        "\t\tif(this.eventClickEvent)\n" +
-        "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.eventClickEvent},'onClick',selectInfo.jsEvent,undefined);\n" +
-        "  }")
-
+        "\t\tthis.calendarApi?.unselect(); // clear date selection\n"
+        + "\t\tif(this.eventClickEvent)\n"
+        + "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.eventClickEvent},'onClick',selectInfo.jsEvent,undefined);\n"
+        + "  }")
 @NgMethod("handleDropEvent(selectInfo: DropArg) {\n" +
         //    "\t\tconst calendarApi = selectInfo.view.calendar;\n" +
-        "\t\tthis.calendarApi?.unselect(); // clear date selection\n" +
-        "\t\tif(this.dropEvent)\n" +
-        "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.dropEvent},'onClick',selectInfo.jsEvent,undefined);\n" +
-        "  }")
-
+        "\t\tthis.calendarApi?.unselect(); // clear date selection\n"
+        + "\t\tif(this.dropEvent)\n"
+        + "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.dropEvent},'onClick',selectInfo.jsEvent,undefined);\n"
+        + "  }")
 @NgMethod("handleEventDrop(selectInfo: EventDropArg) {\n" +
         //     "\t\tconst calendarApi = selectInfo.view.calendar;\n" +
-        "\t\tthis.calendarApi?.unselect(); // clear date selection\n" +
-        "\t\tif(this.eventDropEvent)\n" +
-        "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.eventDropEvent},'onClick',selectInfo.jsEvent,undefined);\n" +
-        "  }")
-
+        "\t\tthis.calendarApi?.unselect(); // clear date selection\n"
+        + "\t\tif(this.eventDropEvent)\n"
+        + "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.eventDropEvent},'onClick',selectInfo.jsEvent,undefined);\n"
+        + "  }")
 @NgMethod("handleEventReceive(selectInfo: EventReceiveArg) {\n" +
         //         "\t\tconst calendarApi = selectInfo.view.calendar;\n" +
-        "\t\tthis.calendarApi?.unselect(); // clear date selection\n" +
-        "\t\tif(this.receiveEvent)\n" +
-        "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.receiveEvent},'onClick',undefined,undefined);\n" +
-        "  }")
-
+        "\t\tthis.calendarApi?.unselect(); // clear date selection\n"
+        + "\t\tif(this.receiveEvent)\n"
+        + "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.receiveEvent},'onClick',undefined,undefined);\n"
+        + "  }")
 @NgMethod("handleEventResize(selectInfo: EventResizeDoneArg) {\n" +
         //     "\t\tconst calendarApi = selectInfo.view.calendar;\n" +
-        "\t\tthis.calendarApi?.unselect(); // clear date selection\n" +
-        "\t\tif(this.eventResizeEvent)\n" +
-        "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.eventResizeEvent},'onClick',selectInfo.jsEvent,undefined);\n" +
-        "  }")
-
-
-@NgMethod("handleEvents(events: EventApi[]) {\n" +
-        "    this.currentEvents = events;\n" +
-        "  }")
-
+        "\t\tthis.calendarApi?.unselect(); // clear date selection\n"
+        + "\t\tif(this.eventResizeEvent)\n"
+        + "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.eventResizeEvent},'onClick',selectInfo.jsEvent,undefined);\n"
+        + "  }")
+@NgMethod("handleEvents(events: EventApi[]) {\n" + "    this.currentEvents = events;\n" + "  }")
 @NgMethod("""
         \t/**
                * Handle general session events.
@@ -330,23 +302,21 @@ import java.util.List;
                   this.calendarApi?.getEventById(ev.id!)?.remove();
               }
         """)
-
 @NgComponentReference(EventBusService.class)
-//@NgImportReference(value = "inject", reference = "@angular/core")
-//@NgField(value = "private readonly eventBusService = inject(EventBusService); // Injected EventBus service.")
+// @NgImportReference(value = "inject", reference = "@angular/core")
+// @NgField(value = "private readonly eventBusService = inject(EventBusService); // Injected EventBus service.")
 
 @NgComponentReference(DynamicData.class)
-
 @NgOnDestroy("""
                 console.log('Cleaning up all event listeners and subscriptions.');
-        
+
                 // Unsubscribe to avoid memory leaks
                 if (this.subscriptionGeneral) this.subscriptionGeneral.unsubscribe();
                 if (this.subscriptionAdd) this.subscriptionAdd.unsubscribe();
                 if (this.subscriptionEdit) this.subscriptionEdit.unsubscribe();
                 if (this.subscriptionDelete) this.subscriptionDelete.unsubscribe();
                 if (this.subscriptionOptions) this.subscriptionOptions.unsubscribe();
-        
+
                 // Unregister each listener
                 this.eventBusService.unregisterListener(this.listenerName,this.handlerGeneralId);
                 this.eventBusService.unregisterListener(`${this.listenerName}Add`,this.handlerAddId);
@@ -358,15 +328,14 @@ import java.util.List;
 @NgImportModule("CommonModule")
 public abstract class FullCalendar<J extends FullCalendar<J>>
         extends Div<FullCalendarChildren, FullCalendarAttributes, FullCalendarFeatures, FullCalendarEvents, J>
-        implements INgComponent<J>
-{
+        implements INgComponent<J> {
     /**
      * The full calendar options list
      */
     private FullCalendarOptions options;
+
     private String eventSource;
     private String externalEventContainerId;
-
 
     private FullCalendarDateClickEvent dateClickEvent;
     private FullCalendarEventClickEvent eventClickEvent;
@@ -386,74 +355,82 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
     private boolean enableSlotLabelTemplate;
     private boolean enableListDayHeaderTemplate;
 
-    public boolean isEnableEventContentTemplate() {return enableEventContentTemplate;}
+    public boolean isEnableEventContentTemplate() {
+        return enableEventContentTemplate;
+    }
 
-    public boolean isEnableDayHeaderTemplate() {return enableDayHeaderTemplate;}
+    public boolean isEnableDayHeaderTemplate() {
+        return enableDayHeaderTemplate;
+    }
 
-    public boolean isEnableDayCellTemplate() {return enableDayCellTemplate;}
+    public boolean isEnableDayCellTemplate() {
+        return enableDayCellTemplate;
+    }
 
-    public boolean isEnableWeekNumberTemplate() {return enableWeekNumberTemplate;}
+    public boolean isEnableWeekNumberTemplate() {
+        return enableWeekNumberTemplate;
+    }
 
-    public boolean isEnableMoreLinkTemplate() {return enableMoreLinkTemplate;}
+    public boolean isEnableMoreLinkTemplate() {
+        return enableMoreLinkTemplate;
+    }
 
-    public boolean isEnableNoEventsTemplate() {return enableNoEventsTemplate;}
+    public boolean isEnableNoEventsTemplate() {
+        return enableNoEventsTemplate;
+    }
 
-    public boolean isEnableSlotLabelTemplate() {return enableSlotLabelTemplate;}
+    public boolean isEnableSlotLabelTemplate() {
+        return enableSlotLabelTemplate;
+    }
 
-    public boolean isEnableListDayHeaderTemplate() {return enableListDayHeaderTemplate;}
+    public boolean isEnableListDayHeaderTemplate() {
+        return enableListDayHeaderTemplate;
+    }
 
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setEnableEventContentTemplate(boolean enable)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableEventContentTemplate(boolean enable) {
         this.enableEventContentTemplate = enable;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setEnableDayHeaderTemplate(boolean enable)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableDayHeaderTemplate(boolean enable) {
         this.enableDayHeaderTemplate = enable;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setEnableDayCellTemplate(boolean enable)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableDayCellTemplate(boolean enable) {
         this.enableDayCellTemplate = enable;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setEnableWeekNumberTemplate(boolean enable)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableWeekNumberTemplate(boolean enable) {
         this.enableWeekNumberTemplate = enable;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setEnableMoreLinkTemplate(boolean enable)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableMoreLinkTemplate(boolean enable) {
         this.enableMoreLinkTemplate = enable;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setEnableNoEventsTemplate(boolean enable)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableNoEventsTemplate(boolean enable) {
         this.enableNoEventsTemplate = enable;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setEnableSlotLabelTemplate(boolean enable)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableSlotLabelTemplate(boolean enable) {
         this.enableSlotLabelTemplate = enable;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setEnableListDayHeaderTemplate(boolean enable)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableListDayHeaderTemplate(boolean enable) {
         this.enableListDayHeaderTemplate = enable;
         return (J) this;
     }
@@ -462,8 +439,7 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
      * Convenience to enable all base templates (restores previous default behavior).
      */
     @SuppressWarnings("unchecked")
-    public J enableAllBaseTemplates()
-    {
+    public J enableAllBaseTemplates() {
         this.enableEventContentTemplate = true;
         this.enableDayHeaderTemplate = true;
         this.enableDayCellTemplate = true;
@@ -475,25 +451,21 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
         return (J) this;
     }
 
-    protected FullCalendar()
-    {
-    }
+    protected FullCalendar() {}
 
     /**
      * Constructs a new instance
      */
-    public FullCalendar(String id)
-    {
+    public FullCalendar(String id) {
         setID(id);
         setTag("full-calendar");
         addAttribute("#calendar", "");
     }
 
     @Override
-    public List<String> constructorBody()
-    {
+    public List<String> constructorBody() {
         List<String> bodies = INgComponent.super.constructorBody();
-       /* bodies.add("this.subscription = this.eventBusService.listen(this.listenerName).subscribe((message: any) => {\n" +
+        /* bodies.add("this.subscription = this.eventBusService.listen(this.listenerName).subscribe((message: any) => {\n" +
 
                 "            if(message)" +
                 "            try {\n" +
@@ -558,49 +530,44 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
         return bodies;
     }
 
-
-    public List<String> methods()
-    {
+    public List<String> methods() {
         List<String> methods = INgComponent.super.methods();
-        methods.add("fetchData(){\n" +
-                "this.eventBusService.send(this.listenerName + 'Options', {\n" +
-                "            className: this.clazzName,\n" +
-                "            listenerName: this.listenerName + 'Options'\n" +
-                "        }, this.listenerName + 'Options');" +
-                "" +
-                "" +
-                "" +
-                "   this.eventBusService.send(this.listenerName,{\n" +
-                "           className :  this.clazzName,\n" +
-                "            listenerName: this.listenerName},this.listenerName);\n" +
-                "}\n");
+        methods.add("fetchData(){\n" + "this.eventBusService.send(this.listenerName + 'Options', {\n"
+                + "            className: this.clazzName,\n"
+                + "            listenerName: this.listenerName + 'Options'\n"
+                + "        }, this.listenerName + 'Options');"
+                + ""
+                + ""
+                + ""
+                + "   this.eventBusService.send(this.listenerName,{\n"
+                + "           className :  this.clazzName,\n"
+                + "            listenerName: this.listenerName},this.listenerName);\n"
+                + "}\n");
 
-/*        methods.add(" ngAfterContentChecked(): void {\n" +
-                "    }\n" +
-                "\n" +
-                "    ngAfterContentInit(): void {\n" +
-                "    }\n" +
-                "\n" +
-                "    ngAfterViewChecked(): void {\n" +
-                "    }\n" +
-                "\n" +
-                "    ngAfterViewInit(): void {\n" +
-                "       this.calendarApi = this.calendarComponent?.getApi();" +
-                "       this.fetchData();" +
-                "    }\n" +
-                "\n" +
-                "    ngOnDestroy(): void {\n" +
-                "    }\n" +
-                "\n" +
-                "    ngOnInit(): void {\n" +
-                "    }");*/
+        /*        methods.add(" ngAfterContentChecked(): void {\n" +
+        "    }\n" +
+        "\n" +
+        "    ngAfterContentInit(): void {\n" +
+        "    }\n" +
+        "\n" +
+        "    ngAfterViewChecked(): void {\n" +
+        "    }\n" +
+        "\n" +
+        "    ngAfterViewInit(): void {\n" +
+        "       this.calendarApi = this.calendarComponent?.getApi();" +
+        "       this.fetchData();" +
+        "    }\n" +
+        "\n" +
+        "    ngOnDestroy(): void {\n" +
+        "    }\n" +
+        "\n" +
+        "    ngOnInit(): void {\n" +
+        "    }");*/
         return methods;
     }
 
-
     @Override
-    public List<String> fields()
-    {
+    public List<String> fields() {
         List<String> out = INgComponent.super.fields();
         out.add(" private listenerName = '" + getID() + "';");
         out.add(" private clazzName = '" + getClass().getCanonicalName() + "';");
@@ -614,148 +581,108 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
 
         out.add("calendarOptions: CalendarOptions = {...this.calendarOptionsOriginal};");
 
-        if (dateClickEvent != null)
-        {
+        if (dateClickEvent != null) {
             out.add("dateClickEvent : string = '" + dateClickEvent.getClassCanonicalName() + "';");
-        }
-        else
-        {
+        } else {
             out.add("dateClickEvent? : string;");
         }
-        if (eventClickEvent != null)
-        {
+        if (eventClickEvent != null) {
             out.add("eventClickEvent : string = '" + eventClickEvent.getClassCanonicalName() + "';");
-        }
-        else
-        {
+        } else {
             out.add("eventClickEvent? : string;");
         }
-        if (receiveEvent != null)
-        {
+        if (receiveEvent != null) {
             out.add("receiveEvent : string = '" + receiveEvent.getClassCanonicalName() + "';");
-        }
-        else
-        {
+        } else {
             out.add("receiveEvent? : string;");
         }
-        if (eventResizeEvent != null)
-        {
+        if (eventResizeEvent != null) {
             out.add("eventResizeEvent : string = '" + eventResizeEvent.getClassCanonicalName() + "';");
-        }
-        else
-        {
+        } else {
             out.add("eventResizeEvent? : string;");
         }
-        if (eventDropEvent != null)
-        {
+        if (eventDropEvent != null) {
             out.add("eventDropEvent : string = '" + eventDropEvent.getClassCanonicalName() + "';");
-        }
-        else
-        {
+        } else {
             out.add("eventDropEvent? : string;");
         }
-        if (dropEvent != null)
-        {
+        if (dropEvent != null) {
             out.add("dropEvent : string = '" + dropEvent.getClassCanonicalName() + "';");
-        }
-        else
-        {
+        } else {
             out.add("dropEvent? : string;");
         }
-        if (selectEvent != null)
-        {
+        if (selectEvent != null) {
             out.add("selectEvent : string = '" + selectEvent.getClassCanonicalName() + "';");
-        }
-        else
-        {
+        } else {
             out.add("selectEvent? : string;");
         }
         return out;
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         addAttribute("[options]", "calendarOptions");
         setInvertColonRender(true);
-        if (dateClickEvent != null && getOptions().getDateClick() == null)
-        {
-            //\t\taddAttribute("date-click", dateClickEvent.getClassCanonicalName());
-            if (getOptions().getEditable() == null)
-            {
+        if (dateClickEvent != null && getOptions().getDateClick() == null) {
+            // \t\taddAttribute("date-click", dateClickEvent.getClassCanonicalName());
+            if (getOptions().getEditable() == null) {
                 getOptions().setEditable(true);
             }
-            if (getOptions().getSelectable() == null)
-            {
+            if (getOptions().getSelectable() == null) {
                 getOptions().setSelectable(true);
             }
             getOptions().setDateClick("this.handleDateClick.bind(this)");
         }
-        if (eventClickEvent != null && getOptions().getEventClick() == null)
-        {
-            //\t\taddAttribute("event-click", eventClickEvent.getClassCanonicalName());
-            if (getOptions().getEditable() == null)
-            {
+        if (eventClickEvent != null && getOptions().getEventClick() == null) {
+            // \t\taddAttribute("event-click", eventClickEvent.getClassCanonicalName());
+            if (getOptions().getEditable() == null) {
                 getOptions().setEditable(true);
             }
             getOptions().setEventClick("this.handleEventClick.bind(this)");
         }
-        if (receiveEvent != null && getOptions().getEventReceive() == null)
-        {
-            //\t\taddAttribute("event-receive", receiveEvent.getClassCanonicalName());
-            if (getOptions().getEditable() == null)
-            {
+        if (receiveEvent != null && getOptions().getEventReceive() == null) {
+            // \t\taddAttribute("event-receive", receiveEvent.getClassCanonicalName());
+            if (getOptions().getEditable() == null) {
                 getOptions().setEditable(true);
             }
             getOptions().setEventReceive("this.handleEventReceive.bind(this)");
         }
-        if (eventResizeEvent != null && getOptions().getEventResize() == null)
-        {
-            //\taddAttribute("event-resize", eventResizeEvent.getClassCanonicalName());
-            if (getOptions().getEditable() == null)
-            {
+        if (eventResizeEvent != null && getOptions().getEventResize() == null) {
+            // \taddAttribute("event-resize", eventResizeEvent.getClassCanonicalName());
+            if (getOptions().getEditable() == null) {
                 getOptions().setEditable(true);
             }
             getOptions().setEventResize("this.handleEventResize.bind(this)");
         }
-        if (eventDropEvent != null && getOptions().getEventDrop() == null)
-        {
-            //\taddAttribute("event-drop-event", eventDropEvent.getClassCanonicalName());
-            if (getOptions().getEditable() == null)
-            {
+        if (eventDropEvent != null && getOptions().getEventDrop() == null) {
+            // \taddAttribute("event-drop-event", eventDropEvent.getClassCanonicalName());
+            if (getOptions().getEditable() == null) {
                 getOptions().setEditable(true);
             }
             getOptions().setEventDrop("this.handleEventDrop.bind(this)");
         }
-        if (dropEvent != null && getOptions().getDrop() == null)
-        {
-            //\taddAttribute("event-drop", eventDropEvent.getClassCanonicalName());
-            if (getOptions().getEditable() == null)
-            {
+        if (dropEvent != null && getOptions().getDrop() == null) {
+            // \taddAttribute("event-drop", eventDropEvent.getClassCanonicalName());
+            if (getOptions().getEditable() == null) {
                 getOptions().setEditable(true);
             }
             getOptions().setDrop("this.handleDropEvent.bind(this)");
         }
-        if (selectEvent != null && getOptions().getSelect() == null)
-        {
-            //\taddAttribute("select", selectEvent.getClassCanonicalName());
-            if (getOptions().getEditable() == null)
-            {
+        if (selectEvent != null && getOptions().getSelect() == null) {
+            // \taddAttribute("select", selectEvent.getClassCanonicalName());
+            if (getOptions().getEditable() == null) {
                 getOptions().setEditable(true);
             }
-            if (getOptions().getSelectable() == null)
-            {
+            if (getOptions().getSelectable() == null) {
                 getOptions().setSelectable(true);
             }
             getOptions().setSelect("this.handleDateSelect.bind(this)");
         }
 
-        if (eventSource != null)
-        {
+        if (eventSource != null) {
             addAttribute("event-source", eventSource);
         }
-        if (externalEventContainerId != null)
-        {
+        if (externalEventContainerId != null) {
             addAttribute("externalEvents", externalEventContainerId);
         }
 
@@ -769,8 +696,7 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
     }
 
     @Override
-    public List<String> interfaces()
-    {
+    public List<String> interfaces() {
         return List.of("AfterViewInit");
     }
 
@@ -780,296 +706,229 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
      * @return
      */
     @Override
-    public FullCalendarOptions getOptions()
-    {
-        if (options == null)
-        {
+    public FullCalendarOptions getOptions() {
+        if (options == null) {
             options = new FullCalendarOptions();
         }
         return options;
     }
 
-    public FullCalendarDateClickEvent getDateClickEvent()
-    {
+    public FullCalendarDateClickEvent getDateClickEvent() {
         return dateClickEvent;
     }
 
-    public @org.jspecify.annotations.NonNull J setDateClickEvent(FullCalendarDateClickEvent dateClickEvent)
-    {
+    public @org.jspecify.annotations.NonNull J setDateClickEvent(FullCalendarDateClickEvent dateClickEvent) {
         this.dateClickEvent = dateClickEvent;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setOptions(FullCalendarOptions options)
-    {
+    public @org.jspecify.annotations.NonNull J setOptions(FullCalendarOptions options) {
         this.options = options;
         return (J) this;
     }
 
-    public String getEventSource()
-    {
+    public String getEventSource() {
         return eventSource;
     }
 
-    public @org.jspecify.annotations.NonNull J setEventSource(String eventSource)
-    {
+    public @org.jspecify.annotations.NonNull J setEventSource(String eventSource) {
         this.eventSource = eventSource;
         return (J) this;
     }
 
-    public String getExternalEventContainerId()
-    {
+    public String getExternalEventContainerId() {
         return externalEventContainerId;
     }
 
-    public @org.jspecify.annotations.NonNull J setExternalEventContainerId(String externalEventContainerId)
-    {
+    public @org.jspecify.annotations.NonNull J setExternalEventContainerId(String externalEventContainerId) {
         this.externalEventContainerId = externalEventContainerId;
         return (J) this;
     }
 
-    public FullCalendarEventClickEvent getEventClickEvent()
-    {
+    public FullCalendarEventClickEvent getEventClickEvent() {
         return eventClickEvent;
     }
 
-    public @org.jspecify.annotations.NonNull J setEventClickEvent(FullCalendarEventClickEvent eventClickEvent)
-    {
+    public @org.jspecify.annotations.NonNull J setEventClickEvent(FullCalendarEventClickEvent eventClickEvent) {
         this.eventClickEvent = eventClickEvent;
         return (J) this;
     }
 
-    public FullCalendarEventReceiveEvent getReceiveEvent()
-    {
+    public FullCalendarEventReceiveEvent getReceiveEvent() {
         return receiveEvent;
     }
 
-    public @org.jspecify.annotations.NonNull J setReceiveEvent(FullCalendarEventReceiveEvent receiveEvent)
-    {
+    public @org.jspecify.annotations.NonNull J setReceiveEvent(FullCalendarEventReceiveEvent receiveEvent) {
         this.receiveEvent = receiveEvent;
         return (J) this;
     }
 
-    public FullCalendarEventResizeEvent getEventResizeEvent()
-    {
+    public FullCalendarEventResizeEvent getEventResizeEvent() {
         return eventResizeEvent;
     }
 
-    public @org.jspecify.annotations.NonNull J setEventResizeEvent(FullCalendarEventResizeEvent eventResizeEvent)
-    {
+    public @org.jspecify.annotations.NonNull J setEventResizeEvent(FullCalendarEventResizeEvent eventResizeEvent) {
         this.eventResizeEvent = eventResizeEvent;
         return (J) this;
     }
 
-    public FullCalendarEventDropEvent getEventDropEvent()
-    {
+    public FullCalendarEventDropEvent getEventDropEvent() {
         return eventDropEvent;
     }
 
-    public @org.jspecify.annotations.NonNull J setEventDropEvent(FullCalendarEventDropEvent eventDropEvent)
-    {
+    public @org.jspecify.annotations.NonNull J setEventDropEvent(FullCalendarEventDropEvent eventDropEvent) {
         this.eventDropEvent = eventDropEvent;
         return (J) this;
     }
 
-    public FullCalendarSelectEvent getSelectEvent()
-    {
+    public FullCalendarSelectEvent getSelectEvent() {
         return selectEvent;
     }
 
-    public @org.jspecify.annotations.NonNull J setSelectEvent(FullCalendarSelectEvent selectEvent)
-    {
+    public @org.jspecify.annotations.NonNull J setSelectEvent(FullCalendarSelectEvent selectEvent) {
         this.selectEvent = selectEvent;
         return (J) this;
     }
 
-    public FullCalendarDropEvent getDropEvent()
-    {
+    public FullCalendarDropEvent getDropEvent() {
         return dropEvent;
     }
 
-    public @org.jspecify.annotations.NonNull J setDropEvent(FullCalendarDropEvent dropEvent)
-    {
+    public @org.jspecify.annotations.NonNull J setDropEvent(FullCalendarDropEvent dropEvent) {
         this.dropEvent = dropEvent;
         return (J) this;
     }
 
-    public boolean equals(Object o)
-    {
-        if (o == null)
-        {
+    public boolean equals(Object o) {
+        if (o == null) {
             return false;
         }
-        if (getClass().isAssignableFrom(o.getClass()))
-        {
-            return getID()
-                    .equals(((FullCalendar<?>) o).getID());
+        if (getClass().isAssignableFrom(o.getClass())) {
+            return getID().equals(((FullCalendar<?>) o).getID());
         }
         return false;
     }
 
-    public int hashCode()
-    {
+    public int hashCode() {
         return getID().hashCode();
     }
 
-    protected String getListenerName()
-    {
+    protected String getListenerName() {
         return getID();
     }
 
-    protected String getListenerNameResources()
-    {
+    protected String getListenerNameResources() {
         return getID() + "Resources";
     }
 
-    protected String getListenerNameOnLoadOptions()
-    {
+    protected String getListenerNameOnLoadOptions() {
         return getID() + "Options";
     }
 
-
-    protected String getListenerNameAdd()
-    {
+    protected String getListenerNameAdd() {
         return getID() + "Add";
     }
 
-    protected String getListenerNameEdit()
-    {
+    protected String getListenerNameEdit() {
         return getID() + "Edit";
     }
 
-    protected String getListenerNameDelete()
-    {
+    protected String getListenerNameDelete() {
         return getID() + "Delete";
     }
-
 
     /**
      * Override to provide the initial events
      *
      * @return
      */
-    public @NotNull FullCalendarEventsList getInitialEvents()
-    {
+    public @NotNull FullCalendarEventsList getInitialEvents() {
         return new FullCalendarEventsList();
     }
 
-    public FullCalendarOptions getOnLoadOptions()
-    {
+    public FullCalendarOptions getOnLoadOptions() {
         return getOptions();
     }
 
-
-    protected void registerWebSocketListeners()
-    {
-        if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerName()))
-        {
+    protected void registerWebSocketListeners() {
+        if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerName())) {
             IGuicedWebSocket.addWebSocketMessageReceiver(new InitialEventsReceiver(getListenerName(), getClass()));
         }
-        if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerNameOnLoadOptions()))
-        {
-            IGuicedWebSocket.addWebSocketMessageReceiver(new OnLoadOptionsReceiver(getListenerNameOnLoadOptions(), getClass()));
+        if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerNameOnLoadOptions())) {
+            IGuicedWebSocket.addWebSocketMessageReceiver(
+                    new OnLoadOptionsReceiver(getListenerNameOnLoadOptions(), getClass()));
         }
     }
 
-    protected static class InitialEventsReceiver extends WebSocketAbstractCallReceiver<InitialEventsReceiver>
-    {
+    protected static class InitialEventsReceiver extends WebSocketAbstractCallReceiver<InitialEventsReceiver> {
         private String listenerName;
         private Class<? extends FullCalendar> actionClass;
 
-        public InitialEventsReceiver()
-        {
-        }
+        public InitialEventsReceiver() {}
 
-        public InitialEventsReceiver(String listenerName, Class<? extends FullCalendar> actionClass)
-        {
+        public InitialEventsReceiver(String listenerName, Class<? extends FullCalendar> actionClass) {
             this.listenerName = listenerName;
             this.actionClass = actionClass;
         }
 
         @Override
-        public String getMessageDirector()
-        {
+        public String getMessageDirector() {
             return listenerName;
         }
 
         @Override
-        public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response)
-        {
-            return io.smallrye.mutiny.Uni.createFrom()
-                                         .item(() -> {
-                                             try
-                                             {
-                                                 actionClass = (Class<? extends FullCalendar>) Class.forName(call.getClassName());
-                                                 listenerName = call.getUnknownFields()
-                                                                    .get("listenerName")
-                                                                    .toString();
-                                             }
-                                             catch (ClassNotFoundException e)
-                                             {
-                                                 e.printStackTrace();
-                                             }
-                                             FullCalendarEventsList initialEvents = IGuiceContext.get(actionClass)
-                                                                                                 .getInitialEvents();
-                                             if (initialEvents == null)
-                                             {
-                                                 return null;
-                                             }
-                                             response.addDataResponse(listenerName, initialEvents);
-                                             return response;
-                                         });
+        public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response) {
+            return io.smallrye.mutiny.Uni.createFrom().item(() -> {
+                try {
+                    actionClass = (Class<? extends FullCalendar>) Class.forName(call.getClassName());
+                    listenerName = call.getUnknownFields().get("listenerName").toString();
+                } catch (ClassNotFoundException e) {
+                    e.printStackTrace();
+                }
+                FullCalendarEventsList initialEvents =
+                        IGuiceContext.get(actionClass).getInitialEvents();
+                if (initialEvents == null) {
+                    return null;
+                }
+                response.addDataResponse(listenerName, initialEvents);
+                return response;
+            });
         }
     }
 
-    protected static class OnLoadOptionsReceiver extends WebSocketAbstractCallReceiver<OnLoadOptionsReceiver>
-    {
+    protected static class OnLoadOptionsReceiver extends WebSocketAbstractCallReceiver<OnLoadOptionsReceiver> {
         private String listenerName;
         private Class<? extends FullCalendar> actionClass;
 
-        public OnLoadOptionsReceiver()
-        {
-        }
+        public OnLoadOptionsReceiver() {}
 
-        public OnLoadOptionsReceiver(String listenerName, Class<? extends FullCalendar> actionClass)
-        {
+        public OnLoadOptionsReceiver(String listenerName, Class<? extends FullCalendar> actionClass) {
             this.listenerName = listenerName;
             this.actionClass = actionClass;
         }
 
         @Override
-        public String getMessageDirector()
-        {
+        public String getMessageDirector() {
             return listenerName;
         }
 
         @Override
-        public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response)
-        {
-            return io.smallrye.mutiny.Uni.createFrom()
-                                         .item(() -> {
-                                             try
-                                             {
-                                                 actionClass = (Class<? extends FullCalendar>) Class.forName(call.getClassName());
-                                                 listenerName = call.getUnknownFields()
-                                                                    .get("listenerName")
-                                                                    .toString();
-                                             }
-                                             catch (ClassNotFoundException e)
-                                             {
-                                                 e.printStackTrace();
-                                             }
-                                             FullCalendarOptions initialEvents = IGuiceContext.get(actionClass)
-                                                                                              .getOnLoadOptions();
-                                             if (initialEvents == null)
-                                             {
-                                                 return null;
-                                             }
-                                             response.addDataResponse(listenerName, initialEvents);
-                                             return response;
-                                         });
+        public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response) {
+            return io.smallrye.mutiny.Uni.createFrom().item(() -> {
+                try {
+                    actionClass = (Class<? extends FullCalendar>) Class.forName(call.getClassName());
+                    listenerName = call.getUnknownFields().get("listenerName").toString();
+                } catch (ClassNotFoundException e) {
+                    e.printStackTrace();
+                }
+                FullCalendarOptions initialEvents =
+                        IGuiceContext.get(actionClass).getOnLoadOptions();
+                if (initialEvents == null) {
+                    return null;
+                }
+                response.addDataResponse(listenerName, initialEvents);
+                return response;
+            });
         }
     }
-
-
 }

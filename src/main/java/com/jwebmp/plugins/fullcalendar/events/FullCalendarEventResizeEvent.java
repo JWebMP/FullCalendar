@@ -11,19 +11,18 @@ import java.util.LinkedHashMap;
 
 import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.DefaultObjectMapper;
 
-public abstract class FullCalendarEventResizeEvent extends ClickAdapter<FullCalendarEventResizeEvent>
-{
-    public FullCalendarEventResizeEvent()
-    {
-    }
+public abstract class FullCalendarEventResizeEvent extends ClickAdapter<FullCalendarEventResizeEvent> {
+    public FullCalendarEventResizeEvent() {}
 
-    public abstract void onEventResize(AjaxCall<?> call, AjaxResponse<?> response, FullCalendarEventInfo oldEvent, FullCalendarEventInfo selectEvent);
+    public abstract void onEventResize(
+            AjaxCall<?> call,
+            AjaxResponse<?> response,
+            FullCalendarEventInfo oldEvent,
+            FullCalendarEventInfo selectEvent);
 
     @Override
-    public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        LinkedHashMap map = (LinkedHashMap) call.getUnknownFields()
-                                                .get("infoObj");
+    public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response) {
+        LinkedHashMap map = (LinkedHashMap) call.getUnknownFields().get("infoObj");
         LinkedHashMap<String, String> info = (LinkedHashMap<String, String>) map.get("event");
         LinkedHashMap<String, String> info2 = (LinkedHashMap<String, String>) map.get("oldEvent");
 
@@ -33,8 +32,6 @@ public abstract class FullCalendarEventResizeEvent extends ClickAdapter<FullCale
         el.updateDates();
         el2.updateDates();
         onEventResize(call, response, el2, el);
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
-
 }

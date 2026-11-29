@@ -30,34 +30,28 @@ package com.jwebmp.plugins.fullcalendar.options;
  * @author GedMarc
  * @since 05 Feb 2017
  */
-public class FullCalendarEventSource
-		extends FullCalendarEvent<FullCalendarEventSource>
-{
+public class FullCalendarEventSource extends FullCalendarEvent<FullCalendarEventSource> {
 
+    /**
+     * The URL for an event source
+     */
+    private String url;
 
-	/**
-	 * The URL for an event source
-	 */
-	private String url;
+    /**
+     * The URL for the event source
+     *
+     * @return
+     */
+    public String getUrl() {
+        return url;
+    }
 
-	/**
-	 * The URL for the event source
-	 *
-	 * @return
-	 */
-	public String getUrl()
-	{
-		return url;
-	}
-
-	/**
-	 * The URL for the events source
-	 *
-	 * @param url
-	 */
-	public void setUrl(String url)
-	{
-		this.url = url;
-	}
-
+    /**
+     * The URL for the events source
+     *
+     * @param url
+     */
+    public void setUrl(String url) {
+        this.url = url;
+    }
 }

@@ -20,13 +20,11 @@ import com.jwebmp.plugins.fullcalendar.options.toolbars.IFullCalendarHeaderToolb
 
 import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.STRING_SPACE;
 
-
 /**
  * @author GedMarc
  * @since 04 Feb 2017
  */
-public enum FullCalendarHeaderParts implements IFullCalendarHeaderToolbarButton<FullCalendarHeaderParts>
-{
+public enum FullCalendarHeaderParts implements IFullCalendarHeaderToolbarButton<FullCalendarHeaderParts> {
     /**
      * text containing the current month/week/day
      */
@@ -77,9 +75,8 @@ public enum FullCalendarHeaderParts implements IFullCalendarHeaderToolbarButton<
      */
     private String data;
 
-    FullCalendarHeaderParts()
-    {
-        //Nothing needed
+    FullCalendarHeaderParts() {
+        // Nothing needed
     }
 
     /**
@@ -87,8 +84,7 @@ public enum FullCalendarHeaderParts implements IFullCalendarHeaderToolbarButton<
      *
      * @return
      */
-    public String getData()
-    {
+    public String getData() {
         return this.data;
     }
 
@@ -98,8 +94,7 @@ public enum FullCalendarHeaderParts implements IFullCalendarHeaderToolbarButton<
      * @param data
      * @return
      */
-    public FullCalendarHeaderParts setData(String data)
-    {
+    public FullCalendarHeaderParts setData(String data) {
         this.data = data;
         return this;
     }
@@ -110,10 +105,8 @@ public enum FullCalendarHeaderParts implements IFullCalendarHeaderToolbarButton<
      * @return
      */
     @Override
-    public String toString()
-    {
-        if (this == space)
-        {
+    public String toString() {
+        if (this == space) {
             return STRING_SPACE;
         }
         return name();

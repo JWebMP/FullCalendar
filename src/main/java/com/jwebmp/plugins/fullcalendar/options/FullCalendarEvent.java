@@ -33,15 +33,15 @@ import java.util.List;
  * @author GedMarc
  * @since 05 Feb 2017
  */
-
 @SuppressWarnings("JavaDoc")
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @NgComponentReference(FullCalendarViewDuration.class)
-public class FullCalendarEvent<J extends FullCalendarEvent<J>>
-        extends JavaScriptPart<J>
-        implements IFullCalendarEvent<J>
-{
+public class FullCalendarEvent<J extends FullCalendarEvent<J>> extends JavaScriptPart<J>
+        implements IFullCalendarEvent<J> {
     /**
      * String/Integer. Optional
      * <p>
@@ -182,7 +182,6 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
     private String groupId;
     private String display;
 
-
     /**
      * Determines the default value for each Event Object’s allDay property when it is unspecified.
      * <p>
@@ -192,8 +191,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public Boolean getDefaultAllDay()
-    {
+    public Boolean getDefaultAllDay() {
         return defaultAllDay;
     }
 
@@ -207,8 +205,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param defaultAllDay
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setDefaultAllDay(Boolean defaultAllDay)
-    {
+    public @org.jspecify.annotations.NonNull J setDefaultAllDay(Boolean defaultAllDay) {
         this.defaultAllDay = defaultAllDay;
         return (J) this;
     }
@@ -224,10 +221,8 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public FullCalendarViewDuration getDefaultAllDayEventDuration()
-    {
-        if (defaultAllDayEventDuration == null)
-        {
+    public FullCalendarViewDuration getDefaultAllDayEventDuration() {
+        if (defaultAllDayEventDuration == null) {
             defaultAllDayEventDuration = new FullCalendarViewDuration();
         }
         return defaultAllDayEventDuration;
@@ -245,8 +240,8 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param defaultAllDayEventDuration
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setDefaultAllDayEventDuration(FullCalendarViewDuration defaultAllDayEventDuration)
-    {
+    public @org.jspecify.annotations.NonNull J setDefaultAllDayEventDuration(
+            FullCalendarViewDuration defaultAllDayEventDuration) {
         this.defaultAllDayEventDuration = defaultAllDayEventDuration;
         return (J) this;
     }
@@ -264,8 +259,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public LocalTime getDefaultTimedEventDuration()
-    {
+    public LocalTime getDefaultTimedEventDuration() {
         return defaultTimedEventDuration;
     }
 
@@ -283,8 +277,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param defaultTimedEventDuration
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setDefaultTimedEventDuration(LocalTime defaultTimedEventDuration)
-    {
+    public @org.jspecify.annotations.NonNull J setDefaultTimedEventDuration(LocalTime defaultTimedEventDuration) {
         this.defaultTimedEventDuration = defaultTimedEventDuration;
         return (J) this;
     }
@@ -298,8 +291,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public Boolean getForceEventDuration()
-    {
+    public Boolean getForceEventDuration() {
         return forceEventDuration;
     }
 
@@ -313,8 +305,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param forceEventDuration
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setForceEventDuration(Boolean forceEventDuration)
-    {
+    public @org.jspecify.annotations.NonNull J setForceEventDuration(Boolean forceEventDuration) {
         this.forceEventDuration = forceEventDuration;
         return (J) this;
     }
@@ -326,8 +317,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public String getId()
-    {
+    public String getId() {
         return id;
     }
 
@@ -339,8 +329,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param id
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setId(String id)
-    {
+    public @org.jspecify.annotations.NonNull J setId(String id) {
         this.id = id;
         return (J) this;
     }
@@ -352,8 +341,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public String getTitle()
-    {
+    public String getTitle() {
         return title;
     }
 
@@ -365,8 +353,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param title
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setTitle(String title)
-    {
+    public @org.jspecify.annotations.NonNull J setTitle(String title) {
         this.title = title;
         return (J) this;
     }
@@ -385,8 +372,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public Boolean getAllDay()
-    {
+    public Boolean getAllDay() {
         return allDay;
     }
 
@@ -405,8 +391,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param allDay
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setAllDay(Boolean allDay)
-    {
+    public @org.jspecify.annotations.NonNull J setAllDay(Boolean allDay) {
         this.allDay = allDay;
         return (J) this;
     }
@@ -418,8 +403,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public LocalDateTime getStart()
-    {
+    public LocalDateTime getStart() {
         return start;
     }
 
@@ -431,8 +415,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param start
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setStart(LocalDateTime start)
-    {
+    public @org.jspecify.annotations.NonNull J setStart(LocalDateTime start) {
         this.start = start;
         return (J) this;
     }
@@ -446,8 +429,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public LocalDateTime getEnd()
-    {
+    public LocalDateTime getEnd() {
         return end;
     }
 
@@ -461,8 +443,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param end
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setEnd(LocalDateTime end)
-    {
+    public @org.jspecify.annotations.NonNull J setEnd(LocalDateTime end) {
         this.end = end;
         return (J) this;
     }
@@ -474,10 +455,8 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public List<String> getClassNames()
-    {
-        if (classNames == null)
-        {
+    public List<String> getClassNames() {
+        if (classNames == null) {
             setClassNames(new ArrayList<>());
         }
         return classNames;
@@ -491,8 +470,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param className
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setClassNames(List<String> className)
-    {
+    public @org.jspecify.annotations.NonNull J setClassNames(List<String> className) {
         this.classNames = className;
         return (J) this;
     }
@@ -504,8 +482,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public Boolean getEditable()
-    {
+    public Boolean getEditable() {
         return editable;
     }
 
@@ -517,8 +494,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param editable
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setEditable(Boolean editable)
-    {
+    public @org.jspecify.annotations.NonNull J setEditable(Boolean editable) {
         this.editable = editable;
         return (J) this;
     }
@@ -530,8 +506,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public Boolean getStartEditable()
-    {
+    public Boolean getStartEditable() {
         return startEditable;
     }
 
@@ -543,8 +518,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param startEditable
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setStartEditable(Boolean startEditable)
-    {
+    public @org.jspecify.annotations.NonNull J setStartEditable(Boolean startEditable) {
         this.startEditable = startEditable;
         return (J) this;
     }
@@ -556,8 +530,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public Boolean getDurationEditable()
-    {
+    public Boolean getDurationEditable() {
         return durationEditable;
     }
 
@@ -569,8 +542,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param durationEditable
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setDurationEditable(Boolean durationEditable)
-    {
+    public @org.jspecify.annotations.NonNull J setDurationEditable(Boolean durationEditable) {
         this.durationEditable = durationEditable;
         return (J) this;
     }
@@ -582,8 +554,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public Boolean getResourceEditable()
-    {
+    public Boolean getResourceEditable() {
         return resourceEditable;
     }
 
@@ -595,8 +566,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param resourceEditable
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setResourceEditable(Boolean resourceEditable)
-    {
+    public @org.jspecify.annotations.NonNull J setResourceEditable(Boolean resourceEditable) {
         this.resourceEditable = resourceEditable;
         return (J) this;
     }
@@ -608,8 +578,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public FullCalendarEventRenderingOptions getRendering()
-    {
+    public FullCalendarEventRenderingOptions getRendering() {
         return rendering;
     }
 
@@ -621,8 +590,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param rendering
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setRendering(FullCalendarEventRenderingOptions rendering)
-    {
+    public @org.jspecify.annotations.NonNull J setRendering(FullCalendarEventRenderingOptions rendering) {
         this.rendering = rendering;
         return (J) this;
     }
@@ -636,8 +604,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public Boolean getOverlap()
-    {
+    public Boolean getOverlap() {
         return overlap;
     }
 
@@ -651,8 +618,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param overlap
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setOverlap(Boolean overlap)
-    {
+    public @org.jspecify.annotations.NonNull J setOverlap(Boolean overlap) {
         this.overlap = overlap;
         return (J) this;
     }
@@ -664,8 +630,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public Serializable getConstraint()
-    {
+    public Serializable getConstraint() {
         return constraint;
     }
 
@@ -677,8 +642,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param constraint
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setConstraint(Serializable constraint)
-    {
+    public @org.jspecify.annotations.NonNull J setConstraint(Serializable constraint) {
         this.constraint = constraint;
         return (J) this;
     }
@@ -690,8 +654,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public Serializable getSource()
-    {
+    public Serializable getSource() {
         return source;
     }
 
@@ -703,8 +666,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param source
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setSource(Serializable source)
-    {
+    public @org.jspecify.annotations.NonNull J setSource(Serializable source) {
         this.source = source;
         return (J) this;
     }
@@ -714,8 +676,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public String getColor()
-    {
+    public String getColor() {
         return color;
     }
 
@@ -725,8 +686,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param color
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setColor(String color)
-    {
+    public @org.jspecify.annotations.NonNull J setColor(String color) {
         this.color = color;
         return (J) this;
     }
@@ -736,8 +696,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public String getBackgroundColor()
-    {
+    public String getBackgroundColor() {
         return backgroundColor;
     }
 
@@ -747,8 +706,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param backgroundColor
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setBackgroundColor(String backgroundColor)
-    {
+    public @org.jspecify.annotations.NonNull J setBackgroundColor(String backgroundColor) {
         this.backgroundColor = backgroundColor;
         return (J) this;
     }
@@ -758,8 +716,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public String getBorderColor()
-    {
+    public String getBorderColor() {
         return borderColor;
     }
 
@@ -769,8 +726,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param borderColor
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setBorderColor(String borderColor)
-    {
+    public @org.jspecify.annotations.NonNull J setBorderColor(String borderColor) {
         this.borderColor = borderColor;
         return (J) this;
     }
@@ -780,8 +736,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public String getTextColor()
-    {
+    public String getTextColor() {
         return textColor;
     }
 
@@ -791,8 +746,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param textColor
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setTextColor(String textColor)
-    {
+    public @org.jspecify.annotations.NonNull J setTextColor(String textColor) {
         this.textColor = textColor;
         return (J) this;
     }
@@ -803,10 +757,8 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public List<String> getResourceId()
-    {
-        if (resourceId == null)
-        {
+    public List<String> getResourceId() {
+        if (resourceId == null) {
             resourceId = new ArrayList<>();
         }
         return resourceId;
@@ -819,8 +771,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param resourceId
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setResourceId(List<String> resourceId)
-    {
+    public @org.jspecify.annotations.NonNull J setResourceId(List<String> resourceId) {
         this.resourceId = resourceId;
         return (J) this;
     }
@@ -830,8 +781,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public String getGroupId()
-    {
+    public String getGroupId() {
         return groupId;
     }
 
@@ -841,8 +791,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param groupId
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setGroupId(String groupId)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupId(String groupId) {
         this.groupId = groupId;
         return (J) this;
     }
@@ -853,8 +802,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      *
      * @return
      */
-    public String getDisplay()
-    {
+    public String getDisplay() {
         return display;
     }
 
@@ -865,8 +813,7 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>>
      * @param display
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setDisplay(String display)
-    {
+    public @org.jspecify.annotations.NonNull J setDisplay(String display) {
         this.display = display;
         return (J) this;
     }

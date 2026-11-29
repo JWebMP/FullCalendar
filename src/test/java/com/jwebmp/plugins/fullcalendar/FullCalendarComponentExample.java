@@ -11,25 +11,18 @@ import java.time.LocalDateTime;
 
 @NgComponent("full-cal-jwebmp")
 @NgComponentReference(EventBusService.class)
-public class FullCalendarComponentExample extends FullCalendar<FullCalendarComponentExample>
-{
-    public FullCalendarComponentExample()
-    {
+public class FullCalendarComponentExample extends FullCalendar<FullCalendarComponentExample> {
+    public FullCalendarComponentExample() {
         super("fcjweb");
         setSelectEvent(new FullCalendarSelectEventTest());
     }
 
-
     @Override
-    public FullCalendarEventsList getInitialEvents()
-    {
+    public FullCalendarEventsList getInitialEvents() {
         FullCalendarEventsList fullCalendarEventsList = new FullCalendarEventsList();
-        fullCalendarEventsList.getEvents()
-                .add(new FullCalendarEvent().setId("1")
-                        .setTitle("Event 1")
-                        .setStart(LocalDateTime.now()));
+        fullCalendarEventsList
+                .getEvents()
+                .add(new FullCalendarEvent().setId("1").setTitle("Event 1").setStart(LocalDateTime.now()));
         return fullCalendarEventsList;
     }
-
-
 }

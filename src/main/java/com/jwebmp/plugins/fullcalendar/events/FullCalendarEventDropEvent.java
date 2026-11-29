@@ -12,21 +12,20 @@ import java.util.LinkedHashMap;
 
 import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.DefaultObjectMapper;
 
-public abstract class FullCalendarEventDropEvent extends ClickAdapter<FullCalendarEventDropEvent>
-{
-    public FullCalendarEventDropEvent()
-    {
-    }
+public abstract class FullCalendarEventDropEvent extends ClickAdapter<FullCalendarEventDropEvent> {
+    public FullCalendarEventDropEvent() {}
 
-    public abstract void onEventDrop(AjaxCall<?> call, AjaxResponse<?> response,
-                                     FullCalendarResourceItem oldResource, FullCalendarResourceItem newResource,
-                                     FullCalendarEventInfo oldEvent, FullCalendarEventInfo newEvent);
+    public abstract void onEventDrop(
+            AjaxCall<?> call,
+            AjaxResponse<?> response,
+            FullCalendarResourceItem oldResource,
+            FullCalendarResourceItem newResource,
+            FullCalendarEventInfo oldEvent,
+            FullCalendarEventInfo newEvent);
 
     @Override
-    public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response)
-    {
-        LinkedHashMap map = (LinkedHashMap) call.getUnknownFields()
-                                                .get("infoObj");
+    public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response) {
+        LinkedHashMap map = (LinkedHashMap) call.getUnknownFields().get("infoObj");
         LinkedHashMap<String, String> oldEventMap = (LinkedHashMap<String, String>) map.get("oldEvent");
         LinkedHashMap<String, String> eventMap = (LinkedHashMap<String, String>) map.get("event");
         LinkedHashMap<String, String> oldResourceMap = (LinkedHashMap<String, String>) map.get("oldResource");
@@ -41,10 +40,7 @@ public abstract class FullCalendarEventDropEvent extends ClickAdapter<FullCalend
         el.updateDates();
         el2.updateDates();
 
-
         onEventDrop(call, response, ri1, ri2, el, el2);
-        return Uni.createFrom()
-                  .voidItem();
+        return Uni.createFrom().voidItem();
     }
-
 }

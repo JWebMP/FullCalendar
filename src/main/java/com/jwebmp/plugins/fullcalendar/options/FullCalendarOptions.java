@@ -45,14 +45,13 @@ import java.util.*;
  * <p>
  * @since Mar 4, 2015
  */
-
 @SuppressWarnings("JavaDoc")
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
-public class FullCalendarOptions
-        extends JavaScriptPart<FullCalendarOptions>
-        implements IDataComponent
-{
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
+public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> implements IDataComponent {
     /**
      * The header
      */
@@ -98,47 +97,47 @@ public class FullCalendarOptions
      * In v6, this is a String representing the view name.
      */
     private String initialView;
-    
+
     /**
      * The code of the locale to display (e.g., 'en', 'es', 'fr').
      */
     private String locale;
-    
+
     /**
      * Array of locale codes to prefer in order.
      */
     private List<String> locales;
-    
+
     /**
      * IANA timezone string (e.g., 'America/New_York', 'UTC', 'Europe/London').
      */
     private String timeZone;
-    
+
     /**
      * Text direction: 'ltr' or 'rtl'.
      */
     private String direction;
-    
+
     /**
      * First day of the week (0=Sunday, 1=Monday, etc).
      */
     private Integer firstDay;
-    
+
     /**
      * Default duration for all-day events.
      */
     private String defaultAllDayEventDuration;
-    
+
     /**
      * Default duration for timed events.
      */
     private String defaultTimedEventDuration;
-    
+
     /**
      * Whether new events should be all-day by default.
      */
     private Boolean defaultAllDay;
-    
+
     /**
      * The current date/time for the calendar.
      */
@@ -185,9 +184,8 @@ public class FullCalendarOptions
     /**
      * The options for the component
      */
-    public FullCalendarOptions()
-    {
-        //Nothing Needed
+    public FullCalendarOptions() {
+        // Nothing Needed
     }
 
     /**
@@ -195,10 +193,8 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarHeaderToolBarOptions getHeaderToolbar()
-    {
-        if (headerToolbar == null)
-        {
+    public FullCalendarHeaderToolBarOptions getHeaderToolbar() {
+        if (headerToolbar == null) {
             headerToolbar = new FullCalendarHeaderToolBarOptions();
         }
         return headerToolbar;
@@ -210,8 +206,7 @@ public class FullCalendarOptions
      * @param headerToolbar
      * @return
      */
-    public FullCalendarOptions setHeaderToolbar(FullCalendarHeaderToolBarOptions headerToolbar)
-    {
+    public FullCalendarOptions setHeaderToolbar(FullCalendarHeaderToolBarOptions headerToolbar) {
         this.headerToolbar = headerToolbar;
         return this;
     }
@@ -221,10 +216,8 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarHeaderToolBarOptions getFooterToolbar()
-    {
-        if (footerToolbar == null)
-        {
+    public FullCalendarHeaderToolBarOptions getFooterToolbar() {
+        if (footerToolbar == null) {
             footerToolbar = new FullCalendarHeaderToolBarOptions();
         }
         return footerToolbar;
@@ -236,23 +229,17 @@ public class FullCalendarOptions
      * @param footerToolbar
      * @return
      */
-    public FullCalendarOptions setFooterToolbar(FullCalendarHeaderToolBarOptions footerToolbar)
-    {
+    public FullCalendarOptions setFooterToolbar(FullCalendarHeaderToolBarOptions footerToolbar) {
         this.footerToolbar = footerToolbar;
         return this;
     }
 
     @NotNull
     @Override
-    public StringBuilder renderData()
-    {
-        try
-        {
-            return new StringBuilder(IGuiceContext.get(ObjectMapper.class)
-                                                  .writeValueAsString(getEvents()));
-        }
-        catch (JacksonException e)
-        {
+    public StringBuilder renderData() {
+        try {
+            return new StringBuilder(IGuiceContext.get(ObjectMapper.class).writeValueAsString(getEvents()));
+        } catch (JacksonException e) {
             return new StringBuilder();
         }
     }
@@ -262,10 +249,8 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarEventsList getEvents()
-    {
-        if (events == null)
-        {
+    public FullCalendarEventsList getEvents() {
+        if (events == null) {
             events = new FullCalendarEventsList();
         }
         return events;
@@ -277,8 +262,7 @@ public class FullCalendarOptions
      * @param events
      * @return
      */
-    public FullCalendarOptions setEvents(FullCalendarEventsList events)
-    {
+    public FullCalendarOptions setEvents(FullCalendarEventsList events) {
         this.events = events;
         return this;
     }
@@ -288,8 +272,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getNavLinks()
-    {
+    public Boolean getNavLinks() {
         return navLinks;
     }
 
@@ -299,8 +282,7 @@ public class FullCalendarOptions
      * @param navLinks
      * @return
      */
-    public FullCalendarOptions setNavLinks(Boolean navLinks)
-    {
+    public FullCalendarOptions setNavLinks(Boolean navLinks) {
         this.navLinks = navLinks;
         return this;
     }
@@ -310,8 +292,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getEditable()
-    {
+    public Boolean getEditable() {
         return editable;
     }
 
@@ -321,8 +302,7 @@ public class FullCalendarOptions
      * @param editable
      * @return
      */
-    public FullCalendarOptions setEditable(Boolean editable)
-    {
+    public FullCalendarOptions setEditable(Boolean editable) {
         this.editable = editable;
         return this;
     }
@@ -332,10 +312,8 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarViews getViews()
-    {
-        if (views == null)
-        {
+    public FullCalendarViews getViews() {
+        if (views == null) {
             views = new FullCalendarViews();
         }
         return views;
@@ -347,8 +325,7 @@ public class FullCalendarOptions
      * @param views
      * @return
      */
-    public FullCalendarOptions setViews(FullCalendarViews views)
-    {
+    public FullCalendarOptions setViews(FullCalendarViews views) {
         this.views = views;
         return this;
     }
@@ -359,8 +336,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getInitialView()
-    {
+    public String getInitialView() {
         return initialView;
     }
 
@@ -371,8 +347,7 @@ public class FullCalendarOptions
      * @param initialView The view name as a String
      * @return
      */
-    public FullCalendarOptions setInitialView(String initialView)
-    {
+    public FullCalendarOptions setInitialView(String initialView) {
         this.initialView = initialView;
         return this;
     }
@@ -384,10 +359,8 @@ public class FullCalendarOptions
      * @param initialView A FullCalendarView object with type configuration
      * @return
      */
-    public FullCalendarOptions setInitialView(FullCalendarView<?> initialView)
-    {
-        if (initialView != null && initialView.getType() != null)
-        {
+    public FullCalendarOptions setInitialView(FullCalendarView<?> initialView) {
+        if (initialView != null && initialView.getType() != null) {
             this.initialView = initialView.getType().toString();
         }
         return this;
@@ -398,8 +371,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getLocale()
-    {
+    public String getLocale() {
         return locale;
     }
 
@@ -409,8 +381,7 @@ public class FullCalendarOptions
      * @param locale
      * @return
      */
-    public FullCalendarOptions setLocale(String locale)
-    {
+    public FullCalendarOptions setLocale(String locale) {
         this.locale = locale;
         return this;
     }
@@ -420,8 +391,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public List<String> getLocales()
-    {
+    public List<String> getLocales() {
         return locales;
     }
 
@@ -431,8 +401,7 @@ public class FullCalendarOptions
      * @param locales
      * @return
      */
-    public FullCalendarOptions setLocales(List<String> locales)
-    {
+    public FullCalendarOptions setLocales(List<String> locales) {
         this.locales = locales;
         return this;
     }
@@ -442,8 +411,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getTimeZone()
-    {
+    public String getTimeZone() {
         return timeZone;
     }
 
@@ -453,8 +421,7 @@ public class FullCalendarOptions
      * @param timeZone
      * @return
      */
-    public FullCalendarOptions setTimeZone(String timeZone)
-    {
+    public FullCalendarOptions setTimeZone(String timeZone) {
         this.timeZone = timeZone;
         return this;
     }
@@ -464,8 +431,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getDirection()
-    {
+    public String getDirection() {
         return direction;
     }
 
@@ -475,8 +441,7 @@ public class FullCalendarOptions
      * @param direction
      * @return
      */
-    public FullCalendarOptions setDirection(String direction)
-    {
+    public FullCalendarOptions setDirection(String direction) {
         this.direction = direction;
         return this;
     }
@@ -486,8 +451,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getFirstDay()
-    {
+    public Integer getFirstDay() {
         return firstDay;
     }
 
@@ -497,8 +461,7 @@ public class FullCalendarOptions
      * @param firstDay
      * @return
      */
-    public FullCalendarOptions setFirstDay(Integer firstDay)
-    {
+    public FullCalendarOptions setFirstDay(Integer firstDay) {
         this.firstDay = firstDay;
         return this;
     }
@@ -508,8 +471,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getDefaultAllDayEventDuration()
-    {
+    public String getDefaultAllDayEventDuration() {
         return defaultAllDayEventDuration;
     }
 
@@ -519,8 +481,7 @@ public class FullCalendarOptions
      * @param defaultAllDayEventDuration
      * @return
      */
-    public FullCalendarOptions setDefaultAllDayEventDuration(String defaultAllDayEventDuration)
-    {
+    public FullCalendarOptions setDefaultAllDayEventDuration(String defaultAllDayEventDuration) {
         this.defaultAllDayEventDuration = defaultAllDayEventDuration;
         return this;
     }
@@ -530,8 +491,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getDefaultTimedEventDuration()
-    {
+    public String getDefaultTimedEventDuration() {
         return defaultTimedEventDuration;
     }
 
@@ -541,8 +501,7 @@ public class FullCalendarOptions
      * @param defaultTimedEventDuration
      * @return
      */
-    public FullCalendarOptions setDefaultTimedEventDuration(String defaultTimedEventDuration)
-    {
+    public FullCalendarOptions setDefaultTimedEventDuration(String defaultTimedEventDuration) {
         this.defaultTimedEventDuration = defaultTimedEventDuration;
         return this;
     }
@@ -552,8 +511,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getDefaultAllDay()
-    {
+    public Boolean getDefaultAllDay() {
         return defaultAllDay;
     }
 
@@ -563,8 +521,7 @@ public class FullCalendarOptions
      * @param defaultAllDay
      * @return
      */
-    public FullCalendarOptions setDefaultAllDay(Boolean defaultAllDay)
-    {
+    public FullCalendarOptions setDefaultAllDay(Boolean defaultAllDay) {
         this.defaultAllDay = defaultAllDay;
         return this;
     }
@@ -574,8 +531,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getNow()
-    {
+    public String getNow() {
         return now;
     }
 
@@ -585,8 +541,7 @@ public class FullCalendarOptions
      * @param now
      * @return
      */
-    public FullCalendarOptions setNow(String now)
-    {
+    public FullCalendarOptions setNow(String now) {
         this.now = now;
         return this;
     }
@@ -596,10 +551,8 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarTitleFormat getTitleFormat()
-    {
-        if (titleFormat == null)
-        {
+    public FullCalendarTitleFormat getTitleFormat() {
+        if (titleFormat == null) {
             titleFormat = new FullCalendarTitleFormat();
         }
         return titleFormat;
@@ -611,8 +564,7 @@ public class FullCalendarOptions
      * @param titleFormat
      * @return
      */
-    public FullCalendarOptions setTitleFormat(FullCalendarTitleFormat titleFormat)
-    {
+    public FullCalendarOptions setTitleFormat(FullCalendarTitleFormat titleFormat) {
         this.titleFormat = titleFormat;
         return this;
     }
@@ -624,8 +576,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getTitleRangeSeparator()
-    {
+    public String getTitleRangeSeparator() {
         return titleRangeSeparator;
     }
 
@@ -637,8 +588,7 @@ public class FullCalendarOptions
      * @param titleRangeSeparator
      * @return
      */
-    public FullCalendarOptions setTitleRangeSeparator(String titleRangeSeparator)
-    {
+    public FullCalendarOptions setTitleRangeSeparator(String titleRangeSeparator) {
         this.titleRangeSeparator = titleRangeSeparator;
         return this;
     }
@@ -648,10 +598,8 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarHeaderButtonText getButtonText()
-    {
-        if (buttonText == null)
-        {
+    public FullCalendarHeaderButtonText getButtonText() {
+        if (buttonText == null) {
             buttonText = new FullCalendarHeaderButtonText();
         }
         return buttonText;
@@ -663,8 +611,7 @@ public class FullCalendarOptions
      * @param buttonText
      * @return
      */
-    public FullCalendarOptions setButtonText(FullCalendarHeaderButtonText buttonText)
-    {
+    public FullCalendarOptions setButtonText(FullCalendarHeaderButtonText buttonText) {
         this.buttonText = buttonText;
         return this;
     }
@@ -675,10 +622,8 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarHeaderButtonIcons getButtonIcons()
-    {
-        if (buttonIcons == null)
-        {
+    public FullCalendarHeaderButtonIcons getButtonIcons() {
+        if (buttonIcons == null) {
             buttonIcons = new FullCalendarHeaderButtonIcons();
         }
         return buttonIcons;
@@ -691,8 +636,7 @@ public class FullCalendarOptions
      * @param buttonIcons
      * @return
      */
-    public FullCalendarOptions setButtonIcons(FullCalendarHeaderButtonIcons buttonIcons)
-    {
+    public FullCalendarOptions setButtonIcons(FullCalendarHeaderButtonIcons buttonIcons) {
         this.buttonIcons = buttonIcons;
         return this;
     }
@@ -703,10 +647,8 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarHeaderButtonIcons getBootstrapFontAwesome()
-    {
-        if (bootstrapFontAwesome == null)
-        {
+    public FullCalendarHeaderButtonIcons getBootstrapFontAwesome() {
+        if (bootstrapFontAwesome == null) {
             bootstrapFontAwesome = new FullCalendarHeaderButtonIcons();
         }
         return bootstrapFontAwesome;
@@ -719,8 +661,7 @@ public class FullCalendarOptions
      * @param bootstrapFontAwesome
      * @return
      */
-    public FullCalendarOptions setBootstrapFontAwesome(FullCalendarHeaderButtonIcons bootstrapFontAwesome)
-    {
+    public FullCalendarOptions setBootstrapFontAwesome(FullCalendarHeaderButtonIcons bootstrapFontAwesome) {
         this.bootstrapFontAwesome = bootstrapFontAwesome;
         return this;
     }
@@ -737,8 +678,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getThemeSystem()
-    {
+    public String getThemeSystem() {
         return themeSystem;
     }
 
@@ -755,8 +695,7 @@ public class FullCalendarOptions
      * @param themeSystem
      * @return
      */
-    public FullCalendarOptions setThemeSystem(String themeSystem)
-    {
+    public FullCalendarOptions setThemeSystem(String themeSystem) {
         this.themeSystem = themeSystem;
         return this;
     }
@@ -768,8 +707,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getHeight()
-    {
+    public String getHeight() {
         return height;
     }
 
@@ -781,8 +719,7 @@ public class FullCalendarOptions
      * @param height
      * @return
      */
-    public FullCalendarOptions setHeight(String height)
-    {
+    public FullCalendarOptions setHeight(String height) {
         this.height = height;
         return this;
     }
@@ -794,8 +731,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getContentHeight()
-    {
+    public String getContentHeight() {
         return contentHeight;
     }
 
@@ -807,8 +743,7 @@ public class FullCalendarOptions
      * @param contentHeight
      * @return
      */
-    public FullCalendarOptions setContentHeight(String contentHeight)
-    {
+    public FullCalendarOptions setContentHeight(String contentHeight) {
         this.contentHeight = contentHeight;
         return this;
     }
@@ -820,8 +755,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Double getAspectRatio()
-    {
+    public Double getAspectRatio() {
         return aspectRatio;
     }
 
@@ -833,8 +767,7 @@ public class FullCalendarOptions
      * @param aspectRatio
      * @return
      */
-    public FullCalendarOptions setAspectRatio(Double aspectRatio)
-    {
+    public FullCalendarOptions setAspectRatio(Double aspectRatio) {
         this.aspectRatio = aspectRatio;
         return this;
     }
@@ -846,8 +779,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getExpandRows()
-    {
+    public Boolean getExpandRows() {
         return expandRows;
     }
 
@@ -859,8 +791,7 @@ public class FullCalendarOptions
      * @param expandRows
      * @return
      */
-    public FullCalendarOptions setExpandRows(Boolean expandRows)
-    {
+    public FullCalendarOptions setExpandRows(Boolean expandRows) {
         this.expandRows = expandRows;
         return this;
     }
@@ -872,8 +803,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getHandleWindowResize()
-    {
+    public Boolean getHandleWindowResize() {
         return handleWindowResize;
     }
 
@@ -885,8 +815,7 @@ public class FullCalendarOptions
      * @param handleWindowResize
      * @return
      */
-    public FullCalendarOptions setHandleWindowResize(Boolean handleWindowResize)
-    {
+    public FullCalendarOptions setHandleWindowResize(Boolean handleWindowResize) {
         this.handleWindowResize = handleWindowResize;
         return this;
     }
@@ -898,8 +827,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getWindowResizeDelay()
-    {
+    public Integer getWindowResizeDelay() {
         return windowResizeDelay;
     }
 
@@ -911,8 +839,7 @@ public class FullCalendarOptions
      * @param windowResizeDelay
      * @return
      */
-    public FullCalendarOptions setWindowResizeDelay(Integer windowResizeDelay)
-    {
+    public FullCalendarOptions setWindowResizeDelay(Integer windowResizeDelay) {
         this.windowResizeDelay = windowResizeDelay;
         return this;
     }
@@ -926,8 +853,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getStickyHeaderDates()
-    {
+    public Boolean getStickyHeaderDates() {
         return stickyHeaderDates;
     }
 
@@ -941,8 +867,7 @@ public class FullCalendarOptions
      * @param stickyHeaderDates
      * @return
      */
-    public FullCalendarOptions setStickyHeaderDates(Boolean stickyHeaderDates)
-    {
+    public FullCalendarOptions setStickyHeaderDates(Boolean stickyHeaderDates) {
         this.stickyHeaderDates = stickyHeaderDates;
         return this;
     }
@@ -958,8 +883,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getStickyFooterScrollbar()
-    {
+    public Boolean getStickyFooterScrollbar() {
         return stickyFooterScrollbar;
     }
 
@@ -975,12 +899,10 @@ public class FullCalendarOptions
      * @param stickyFooterScrollbar
      * @return
      */
-    public FullCalendarOptions setStickyFooterScrollbar(Boolean stickyFooterScrollbar)
-    {
+    public FullCalendarOptions setStickyFooterScrollbar(Boolean stickyFooterScrollbar) {
         this.stickyFooterScrollbar = stickyFooterScrollbar;
         return this;
     }
-
 
     private Boolean fixedWeekCount;
     private Boolean showNonCurrentDates;
@@ -992,8 +914,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getFixedWeekCount()
-    {
+    public Boolean getFixedWeekCount() {
         return fixedWeekCount;
     }
 
@@ -1005,8 +926,7 @@ public class FullCalendarOptions
      * @param fixedWeekCount
      * @return
      */
-    public FullCalendarOptions setFixedWeekCount(Boolean fixedWeekCount)
-    {
+    public FullCalendarOptions setFixedWeekCount(Boolean fixedWeekCount) {
         this.fixedWeekCount = fixedWeekCount;
         return this;
     }
@@ -1018,8 +938,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getShowNonCurrentDates()
-    {
+    public Boolean getShowNonCurrentDates() {
         return showNonCurrentDates;
     }
 
@@ -1031,12 +950,10 @@ public class FullCalendarOptions
      * @param showNonCurrentDates
      * @return
      */
-    public FullCalendarOptions setShowNonCurrentDates(Boolean showNonCurrentDates)
-    {
+    public FullCalendarOptions setShowNonCurrentDates(Boolean showNonCurrentDates) {
         this.showNonCurrentDates = showNonCurrentDates;
         return this;
     }
-
 
     private FullCalendarTitleFormatTypes listDayFormat;
     private FullCalendarTitleFormatTypes listDaySideFormat;
@@ -1046,8 +963,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarTitleFormatTypes getListDayFormat()
-    {
+    public FullCalendarTitleFormatTypes getListDayFormat() {
         return listDayFormat;
     }
 
@@ -1057,8 +973,7 @@ public class FullCalendarOptions
      * @param listDayFormat
      * @return
      */
-    public FullCalendarOptions setListDayFormat(FullCalendarTitleFormatTypes listDayFormat)
-    {
+    public FullCalendarOptions setListDayFormat(FullCalendarTitleFormatTypes listDayFormat) {
         this.listDayFormat = listDayFormat;
         return this;
     }
@@ -1068,8 +983,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarTitleFormatTypes getListDaySideFormat()
-    {
+    public FullCalendarTitleFormatTypes getListDaySideFormat() {
         return listDaySideFormat;
     }
 
@@ -1079,12 +993,10 @@ public class FullCalendarOptions
      * @param listDaySideFormat
      * @return
      */
-    public FullCalendarOptions setListDaySideFormat(FullCalendarTitleFormatTypes listDaySideFormat)
-    {
+    public FullCalendarOptions setListDaySideFormat(FullCalendarTitleFormatTypes listDaySideFormat) {
         this.listDaySideFormat = listDaySideFormat;
         return this;
     }
-
 
     private Integer eventMinHeight;
     private Integer eventShortHeight;
@@ -1098,8 +1010,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getEventMinHeight()
-    {
+    public Integer getEventMinHeight() {
         return eventMinHeight;
     }
 
@@ -1111,8 +1022,7 @@ public class FullCalendarOptions
      * @param eventMinHeight
      * @return
      */
-    public FullCalendarOptions setEventMinHeight(Integer eventMinHeight)
-    {
+    public FullCalendarOptions setEventMinHeight(Integer eventMinHeight) {
         this.eventMinHeight = eventMinHeight;
         return this;
     }
@@ -1124,8 +1034,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getEventShortHeight()
-    {
+    public Integer getEventShortHeight() {
         return eventShortHeight;
     }
 
@@ -1137,8 +1046,7 @@ public class FullCalendarOptions
      * @param eventShortHeight
      * @return
      */
-    public FullCalendarOptions setEventShortHeight(Integer eventShortHeight)
-    {
+    public FullCalendarOptions setEventShortHeight(Integer eventShortHeight) {
         this.eventShortHeight = eventShortHeight;
         return this;
     }
@@ -1152,8 +1060,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getSlotEventOverlap()
-    {
+    public Boolean getSlotEventOverlap() {
         return slotEventOverlap;
     }
 
@@ -1167,8 +1074,7 @@ public class FullCalendarOptions
      * @param slotEventOverlap
      * @return
      */
-    public FullCalendarOptions setSlotEventOverlap(Boolean slotEventOverlap)
-    {
+    public FullCalendarOptions setSlotEventOverlap(Boolean slotEventOverlap) {
         this.slotEventOverlap = slotEventOverlap;
         return this;
     }
@@ -1180,8 +1086,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getAllDaySlot()
-    {
+    public Boolean getAllDaySlot() {
         return allDaySlot;
     }
 
@@ -1193,8 +1098,7 @@ public class FullCalendarOptions
      * @param allDaySlot
      * @return
      */
-    public FullCalendarOptions setAllDaySlot(Boolean allDaySlot)
-    {
+    public FullCalendarOptions setAllDaySlot(Boolean allDaySlot) {
         this.allDaySlot = allDaySlot;
         return this;
     }
@@ -1211,8 +1115,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getResourceGroupField()
-    {
+    public String getResourceGroupField() {
         return resourceGroupField;
     }
 
@@ -1222,8 +1125,7 @@ public class FullCalendarOptions
      * @param resourceGroupField
      * @return
      */
-    public FullCalendarOptions setResourceGroupField(String resourceGroupField)
-    {
+    public FullCalendarOptions setResourceGroupField(String resourceGroupField) {
         this.resourceGroupField = resourceGroupField;
         return this;
     }
@@ -1235,8 +1137,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getResourceAreaWidth()
-    {
+    public String getResourceAreaWidth() {
         return resourceAreaWidth;
     }
 
@@ -1248,8 +1149,7 @@ public class FullCalendarOptions
      * @param resourceAreaWidth
      * @return
      */
-    public FullCalendarOptions setResourceAreaWidth(String resourceAreaWidth)
-    {
+    public FullCalendarOptions setResourceAreaWidth(String resourceAreaWidth) {
         this.resourceAreaWidth = resourceAreaWidth;
         return this;
     }
@@ -1261,8 +1161,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public List<FullCalendarResourceAreaColumn> getResourceAreaColumns()
-    {
+    public List<FullCalendarResourceAreaColumn> getResourceAreaColumns() {
         return resourceAreaColumns;
     }
 
@@ -1274,8 +1173,7 @@ public class FullCalendarOptions
      * @param resourceAreaColumns
      * @return
      */
-    public FullCalendarOptions setResourceAreaColumns(List<FullCalendarResourceAreaColumn> resourceAreaColumns)
-    {
+    public FullCalendarOptions setResourceAreaColumns(List<FullCalendarResourceAreaColumn> resourceAreaColumns) {
         this.resourceAreaColumns = resourceAreaColumns;
         return this;
     }
@@ -1287,8 +1185,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getResourcesInitiallyExpanded()
-    {
+    public Boolean getResourcesInitiallyExpanded() {
         return resourcesInitiallyExpanded;
     }
 
@@ -1300,8 +1197,7 @@ public class FullCalendarOptions
      * @param resourcesInitiallyExpanded
      * @return
      */
-    public FullCalendarOptions setResourcesInitiallyExpanded(Boolean resourcesInitiallyExpanded)
-    {
+    public FullCalendarOptions setResourcesInitiallyExpanded(Boolean resourcesInitiallyExpanded) {
         this.resourcesInitiallyExpanded = resourcesInitiallyExpanded;
         return this;
     }
@@ -1313,8 +1209,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getSlotMinWidth()
-    {
+    public Integer getSlotMinWidth() {
         return slotMinWidth;
     }
 
@@ -1326,8 +1221,7 @@ public class FullCalendarOptions
      * @param slotMinWidth
      * @return
      */
-    public FullCalendarOptions setSlotMinWidth(Integer slotMinWidth)
-    {
+    public FullCalendarOptions setSlotMinWidth(Integer slotMinWidth) {
         this.slotMinWidth = slotMinWidth;
         return this;
     }
@@ -1339,8 +1233,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getEventMinWidth()
-    {
+    public Integer getEventMinWidth() {
         return eventMinWidth;
     }
 
@@ -1352,8 +1245,7 @@ public class FullCalendarOptions
      * @param eventMinWidth
      * @return
      */
-    public FullCalendarOptions setEventMinWidth(Integer eventMinWidth)
-    {
+    public FullCalendarOptions setEventMinWidth(Integer eventMinWidth) {
         this.eventMinWidth = eventMinWidth;
         return this;
     }
@@ -1367,8 +1259,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getDatesAboveResources()
-    {
+    public Boolean getDatesAboveResources() {
         return datesAboveResources;
     }
 
@@ -1380,8 +1271,7 @@ public class FullCalendarOptions
      * @param datesAboveResources
      * @return
      */
-    public FullCalendarOptions setDatesAboveResources(Boolean datesAboveResources)
-    {
+    public FullCalendarOptions setDatesAboveResources(Boolean datesAboveResources) {
         this.datesAboveResources = datesAboveResources;
         return this;
     }
@@ -1395,8 +1285,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarViewDuration getDuration()
-    {
+    public FullCalendarViewDuration getDuration() {
         return duration;
     }
 
@@ -1406,8 +1295,7 @@ public class FullCalendarOptions
      * @param duration
      * @return
      */
-    public FullCalendarOptions setDuration(FullCalendarViewDuration duration)
-    {
+    public FullCalendarOptions setDuration(FullCalendarViewDuration duration) {
         this.duration = duration;
         return this;
     }
@@ -1417,8 +1305,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarVisibleRange getVisibleRange()
-    {
+    public FullCalendarVisibleRange getVisibleRange() {
         return visibleRange;
     }
 
@@ -1428,8 +1315,7 @@ public class FullCalendarOptions
      * @param visibleRange
      * @return
      */
-    public FullCalendarOptions setVisibleRange(FullCalendarVisibleRange visibleRange)
-    {
+    public FullCalendarOptions setVisibleRange(FullCalendarVisibleRange visibleRange) {
         this.visibleRange = visibleRange;
         return this;
     }
@@ -1452,8 +1338,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getDayCount()
-    {
+    public Integer getDayCount() {
         return dayCount;
     }
 
@@ -1463,8 +1348,7 @@ public class FullCalendarOptions
      * @param dayCount
      * @return
      */
-    public FullCalendarOptions setDayCount(Integer dayCount)
-    {
+    public FullCalendarOptions setDayCount(Integer dayCount) {
         this.dayCount = dayCount;
         return this;
     }
@@ -1476,8 +1360,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getWeekends()
-    {
+    public Boolean getWeekends() {
         return weekends;
     }
 
@@ -1489,8 +1372,7 @@ public class FullCalendarOptions
      * @param weekends
      * @return
      */
-    public FullCalendarOptions setWeekends(Boolean weekends)
-    {
+    public FullCalendarOptions setWeekends(Boolean weekends) {
         this.weekends = weekends;
         return this;
     }
@@ -1508,8 +1390,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Set<Integer> getHiddenDays()
-    {
+    public Set<Integer> getHiddenDays() {
         return hiddenDays;
     }
 
@@ -1527,8 +1408,7 @@ public class FullCalendarOptions
      * @param hiddenDays
      * @return
      */
-    public FullCalendarOptions setHiddenDays(Set<Integer> hiddenDays)
-    {
+    public FullCalendarOptions setHiddenDays(Set<Integer> hiddenDays) {
         this.hiddenDays = hiddenDays;
         return this;
     }
@@ -1542,8 +1422,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getDayHeaders()
-    {
+    public Boolean getDayHeaders() {
         return dayHeaders;
     }
 
@@ -1557,8 +1436,7 @@ public class FullCalendarOptions
      * @param dayHeaders
      * @return
      */
-    public FullCalendarOptions setDayHeaders(Boolean dayHeaders)
-    {
+    public FullCalendarOptions setDayHeaders(Boolean dayHeaders) {
         this.dayHeaders = dayHeaders;
         return this;
     }
@@ -1580,8 +1458,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarTitleFormat getDayHeaderFormat()
-    {
+    public FullCalendarTitleFormat getDayHeaderFormat() {
         return dayHeaderFormat;
     }
 
@@ -1603,8 +1480,7 @@ public class FullCalendarOptions
      * @param dayHeaderFormat
      * @return
      */
-    public FullCalendarOptions setDayHeaderFormat(FullCalendarTitleFormat dayHeaderFormat)
-    {
+    public FullCalendarOptions setDayHeaderFormat(FullCalendarTitleFormat dayHeaderFormat) {
         this.dayHeaderFormat = dayHeaderFormat;
         return this;
     }
@@ -1618,8 +1494,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getDayMinWidth()
-    {
+    public Integer getDayMinWidth() {
         return dayMinWidth;
     }
 
@@ -1633,8 +1508,7 @@ public class FullCalendarOptions
      * @param dayMinWidth
      * @return
      */
-    public FullCalendarOptions setDayMinWidth(Integer dayMinWidth)
-    {
+    public FullCalendarOptions setDayMinWidth(Integer dayMinWidth) {
         this.dayMinWidth = dayMinWidth;
         return this;
     }
@@ -1646,8 +1520,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarTimeSlot getSlotDuration()
-    {
+    public FullCalendarTimeSlot getSlotDuration() {
         return slotDuration;
     }
 
@@ -1659,8 +1532,7 @@ public class FullCalendarOptions
      * @param slotDuration
      * @return
      */
-    public FullCalendarOptions setSlotDuration(FullCalendarTimeSlot slotDuration)
-    {
+    public FullCalendarOptions setSlotDuration(FullCalendarTimeSlot slotDuration) {
         this.slotDuration = slotDuration;
         return this;
     }
@@ -1674,8 +1546,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarTimeSlot getSlotLabelInterval()
-    {
+    public FullCalendarTimeSlot getSlotLabelInterval() {
         return slotLabelInterval;
     }
 
@@ -1689,8 +1560,7 @@ public class FullCalendarOptions
      * @param slotLabelInterval
      * @return
      */
-    public FullCalendarOptions setSlotLabelInterval(FullCalendarTimeSlot slotLabelInterval)
-    {
+    public FullCalendarOptions setSlotLabelInterval(FullCalendarTimeSlot slotLabelInterval) {
         this.slotLabelInterval = slotLabelInterval;
         return this;
     }
@@ -1718,8 +1588,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarTitleFormat getSlotLabelFormat()
-    {
+    public FullCalendarTitleFormat getSlotLabelFormat() {
         return slotLabelFormat;
     }
 
@@ -1747,8 +1616,7 @@ public class FullCalendarOptions
      * @param slotLabelFormat
      * @return
      */
-    public FullCalendarOptions setSlotLabelFormat(FullCalendarTitleFormat slotLabelFormat)
-    {
+    public FullCalendarOptions setSlotLabelFormat(FullCalendarTitleFormat slotLabelFormat) {
         this.slotLabelFormat = slotLabelFormat;
         return this;
     }
@@ -1764,8 +1632,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarTimeSlot getSlotMinTime()
-    {
+    public FullCalendarTimeSlot getSlotMinTime() {
         return slotMinTime;
     }
 
@@ -1781,8 +1648,7 @@ public class FullCalendarOptions
      * @param slotMinTime
      * @return
      */
-    public FullCalendarOptions setSlotMinTime(FullCalendarTimeSlot slotMinTime)
-    {
+    public FullCalendarOptions setSlotMinTime(FullCalendarTimeSlot slotMinTime) {
         this.slotMinTime = slotMinTime;
         return this;
     }
@@ -1798,8 +1664,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarTimeSlot getSlotMaxTime()
-    {
+    public FullCalendarTimeSlot getSlotMaxTime() {
         return slotMaxTime;
     }
 
@@ -1815,8 +1680,7 @@ public class FullCalendarOptions
      * @param slotMaxTime
      * @return
      */
-    public FullCalendarOptions setSlotMaxTime(FullCalendarTimeSlot slotMaxTime)
-    {
+    public FullCalendarOptions setSlotMaxTime(FullCalendarTimeSlot slotMaxTime) {
         this.slotMaxTime = slotMaxTime;
         return this;
     }
@@ -1832,8 +1696,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public LocalDateTime getScrollTime()
-    {
+    public LocalDateTime getScrollTime() {
         return scrollTime;
     }
 
@@ -1849,8 +1712,7 @@ public class FullCalendarOptions
      * @param scrollTime
      * @return
      */
-    public FullCalendarOptions setScrollTime(LocalDateTime scrollTime)
-    {
+    public FullCalendarOptions setScrollTime(LocalDateTime scrollTime) {
         this.scrollTime = scrollTime;
         return this;
     }
@@ -1864,8 +1726,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getScrollTimeReset()
-    {
+    public Boolean getScrollTimeReset() {
         return scrollTimeReset;
     }
 
@@ -1879,8 +1740,7 @@ public class FullCalendarOptions
      * @param scrollTimeReset
      * @return
      */
-    public FullCalendarOptions setScrollTimeReset(Boolean scrollTimeReset)
-    {
+    public FullCalendarOptions setScrollTimeReset(Boolean scrollTimeReset) {
         this.scrollTimeReset = scrollTimeReset;
         return this;
     }
@@ -1899,8 +1759,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public LocalDate getInitialDate()
-    {
+    public LocalDate getInitialDate() {
         return initialDate;
     }
 
@@ -1916,8 +1775,7 @@ public class FullCalendarOptions
      * @param initialDate
      * @return
      */
-    public FullCalendarOptions setInitialDate(LocalDate initialDate)
-    {
+    public FullCalendarOptions setInitialDate(LocalDate initialDate) {
         this.initialDate = initialDate;
         return this;
     }
@@ -1935,8 +1793,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarVisibleRange getValidRange()
-    {
+    public FullCalendarVisibleRange getValidRange() {
         return validRange;
     }
 
@@ -1954,12 +1811,10 @@ public class FullCalendarOptions
      * @param validRange
      * @return
      */
-    public FullCalendarOptions setValidRange(FullCalendarVisibleRange validRange)
-    {
+    public FullCalendarOptions setValidRange(FullCalendarVisibleRange validRange) {
         this.validRange = validRange;
         return this;
     }
-
 
     private Boolean weekNumbers;
     private String weekNumberCalculation;
@@ -1978,8 +1833,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getWeekNumbers()
-    {
+    public Boolean getWeekNumbers() {
         return weekNumbers;
     }
 
@@ -1995,8 +1849,7 @@ public class FullCalendarOptions
      * @param weekNumbers
      * @return
      */
-    public FullCalendarOptions setWeekNumbers(Boolean weekNumbers)
-    {
+    public FullCalendarOptions setWeekNumbers(Boolean weekNumbers) {
         this.weekNumbers = weekNumbers;
         return this;
     }
@@ -2015,8 +1868,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getWeekNumberCalculation()
-    {
+    public String getWeekNumberCalculation() {
         return weekNumberCalculation;
     }
 
@@ -2035,8 +1887,7 @@ public class FullCalendarOptions
      * @param weekNumberCalculation
      * @return
      */
-    public FullCalendarOptions setWeekNumberCalculation(String weekNumberCalculation)
-    {
+    public FullCalendarOptions setWeekNumberCalculation(String weekNumberCalculation) {
         this.weekNumberCalculation = weekNumberCalculation;
         return this;
     }
@@ -2052,8 +1903,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getWeekText()
-    {
+    public String getWeekText() {
         return weekText;
     }
 
@@ -2069,8 +1919,7 @@ public class FullCalendarOptions
      * @param weekText
      * @return
      */
-    public FullCalendarOptions setWeekText(String weekText)
-    {
+    public FullCalendarOptions setWeekText(String weekText) {
         this.weekText = weekText;
         return this;
     }
@@ -2082,8 +1931,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getWeekTextLong()
-    {
+    public String getWeekTextLong() {
         return weekTextLong;
     }
 
@@ -2095,8 +1943,7 @@ public class FullCalendarOptions
      * @param weekTextLong
      * @return
      */
-    public FullCalendarOptions setWeekTextLong(String weekTextLong)
-    {
+    public FullCalendarOptions setWeekTextLong(String weekTextLong) {
         this.weekTextLong = weekTextLong;
         return this;
     }
@@ -2116,8 +1963,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public FullCalendarTitleFormat getWeekNumberFormat()
-    {
+    public FullCalendarTitleFormat getWeekNumberFormat() {
         return weekNumberFormat;
     }
 
@@ -2137,8 +1983,7 @@ public class FullCalendarOptions
      * @param weekNumberFormat
      * @return
      */
-    public FullCalendarOptions setWeekNumberFormat(FullCalendarTitleFormat weekNumberFormat)
-    {
+    public FullCalendarOptions setWeekNumberFormat(FullCalendarTitleFormat weekNumberFormat) {
         this.weekNumberFormat = weekNumberFormat;
         return this;
     }
@@ -2156,8 +2001,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getNowIndicator()
-    {
+    public Boolean getNowIndicator() {
         return nowIndicator;
     }
 
@@ -2173,8 +2017,7 @@ public class FullCalendarOptions
      * @param nowIndicator
      * @return
      */
-    public FullCalendarOptions setNowIndicator(Boolean nowIndicator)
-    {
+    public FullCalendarOptions setNowIndicator(Boolean nowIndicator) {
         this.nowIndicator = nowIndicator;
         return this;
     }
@@ -2192,17 +2035,14 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public List<FullCalendarBusinessHours> getBusinessHours()
-    {
+    public List<FullCalendarBusinessHours> getBusinessHours() {
         return businessHours;
     }
 
-    public FullCalendarOptions setBusinessHours(List<FullCalendarBusinessHours> businessHours)
-    {
+    public FullCalendarOptions setBusinessHours(List<FullCalendarBusinessHours> businessHours) {
         this.businessHours = businessHours;
         return this;
     }
-
 
     private Boolean eventStartEditable;
     private Boolean eventResizableFromStart;
@@ -2234,8 +2074,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getLongPressDelay()
-    {
+    public Integer getLongPressDelay() {
         return longPressDelay;
     }
 
@@ -2253,8 +2092,7 @@ public class FullCalendarOptions
      * @param longPressDelay
      * @return
      */
-    public FullCalendarOptions setLongPressDelay(Integer longPressDelay)
-    {
+    public FullCalendarOptions setLongPressDelay(Integer longPressDelay) {
         this.longPressDelay = longPressDelay;
         return this;
     }
@@ -2270,8 +2108,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getEventLongPressDelay()
-    {
+    public Integer getEventLongPressDelay() {
         return eventLongPressDelay;
     }
 
@@ -2287,8 +2124,7 @@ public class FullCalendarOptions
      * @param eventLongPressDelay
      * @return
      */
-    public FullCalendarOptions setEventLongPressDelay(Integer eventLongPressDelay)
-    {
+    public FullCalendarOptions setEventLongPressDelay(Integer eventLongPressDelay) {
         this.eventLongPressDelay = eventLongPressDelay;
         return this;
     }
@@ -2304,8 +2140,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getSelectLongPressDelay()
-    {
+    public Integer getSelectLongPressDelay() {
         return selectLongPressDelay;
     }
 
@@ -2321,8 +2156,7 @@ public class FullCalendarOptions
      * @param selectLongPressDelay
      * @return
      */
-    public FullCalendarOptions setSelectLongPressDelay(Integer selectLongPressDelay)
-    {
+    public FullCalendarOptions setSelectLongPressDelay(Integer selectLongPressDelay) {
         this.selectLongPressDelay = selectLongPressDelay;
         return this;
     }
@@ -2338,8 +2172,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getEventStartEditable()
-    {
+    public Boolean getEventStartEditable() {
         return eventStartEditable;
     }
 
@@ -2355,8 +2188,7 @@ public class FullCalendarOptions
      * @param eventStartEditable
      * @return
      */
-    public FullCalendarOptions setEventStartEditable(Boolean eventStartEditable)
-    {
+    public FullCalendarOptions setEventStartEditable(Boolean eventStartEditable) {
         this.eventStartEditable = eventStartEditable;
         return this;
     }
@@ -2370,8 +2202,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getEventResizableFromStart()
-    {
+    public Boolean getEventResizableFromStart() {
         return eventResizableFromStart;
     }
 
@@ -2385,8 +2216,7 @@ public class FullCalendarOptions
      * @param eventResizableFromStart
      * @return
      */
-    public FullCalendarOptions setEventResizableFromStart(Boolean eventResizableFromStart)
-    {
+    public FullCalendarOptions setEventResizableFromStart(Boolean eventResizableFromStart) {
         this.eventResizableFromStart = eventResizableFromStart;
         return this;
     }
@@ -2402,8 +2232,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getEventDurationEditable()
-    {
+    public Boolean getEventDurationEditable() {
         return eventDurationEditable;
     }
 
@@ -2419,8 +2248,7 @@ public class FullCalendarOptions
      * @param eventDurationEditable
      * @return
      */
-    public FullCalendarOptions setEventDurationEditable(Boolean eventDurationEditable)
-    {
+    public FullCalendarOptions setEventDurationEditable(Boolean eventDurationEditable) {
         this.eventDurationEditable = eventDurationEditable;
         return this;
     }
@@ -2438,8 +2266,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getEventResourceEditable()
-    {
+    public Boolean getEventResourceEditable() {
         return eventResourceEditable;
     }
 
@@ -2457,8 +2284,7 @@ public class FullCalendarOptions
      * @param eventResourceEditable
      * @return
      */
-    public FullCalendarOptions setEventResourceEditable(Boolean eventResourceEditable)
-    {
+    public FullCalendarOptions setEventResourceEditable(Boolean eventResourceEditable) {
         this.eventResourceEditable = eventResourceEditable;
         return this;
     }
@@ -2472,8 +2298,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getDroppable()
-    {
+    public Boolean getDroppable() {
         return droppable;
     }
 
@@ -2487,8 +2312,7 @@ public class FullCalendarOptions
      * @param droppable
      * @return
      */
-    public FullCalendarOptions setDroppable(Boolean droppable)
-    {
+    public FullCalendarOptions setDroppable(Boolean droppable) {
         this.droppable = droppable;
         return this;
     }
@@ -2500,8 +2324,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getEventDragMinDistance()
-    {
+    public Integer getEventDragMinDistance() {
         return eventDragMinDistance;
     }
 
@@ -2513,8 +2336,7 @@ public class FullCalendarOptions
      * @param eventDragMinDistance
      * @return
      */
-    public FullCalendarOptions setEventDragMinDistance(Integer eventDragMinDistance)
-    {
+    public FullCalendarOptions setEventDragMinDistance(Integer eventDragMinDistance) {
         this.eventDragMinDistance = eventDragMinDistance;
         return this;
     }
@@ -2528,8 +2350,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Integer getDragRevertDuration()
-    {
+    public Integer getDragRevertDuration() {
         return dragRevertDuration;
     }
 
@@ -2543,8 +2364,7 @@ public class FullCalendarOptions
      * @param dragRevertDuration
      * @return
      */
-    public FullCalendarOptions setDragRevertDuration(Integer dragRevertDuration)
-    {
+    public FullCalendarOptions setDragRevertDuration(Integer dragRevertDuration) {
         this.dragRevertDuration = dragRevertDuration;
         return this;
     }
@@ -2558,8 +2378,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getDragScroll()
-    {
+    public Boolean getDragScroll() {
         return dragScroll;
     }
 
@@ -2573,8 +2392,7 @@ public class FullCalendarOptions
      * @param dragScroll
      * @return
      */
-    public FullCalendarOptions setDragScroll(Boolean dragScroll)
-    {
+    public FullCalendarOptions setDragScroll(Boolean dragScroll) {
         this.dragScroll = dragScroll;
         return this;
     }
@@ -2588,8 +2406,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public String getSnapDuration()
-    {
+    public String getSnapDuration() {
         return snapDuration;
     }
 
@@ -2603,8 +2420,7 @@ public class FullCalendarOptions
      * @param snapDuration
      * @return
      */
-    public FullCalendarOptions setSnapDuration(String snapDuration)
-    {
+    public FullCalendarOptions setSnapDuration(String snapDuration) {
         this.snapDuration = snapDuration;
         return this;
     }
@@ -2620,8 +2436,7 @@ public class FullCalendarOptions
      *
      * @return
      */
-    public Boolean getAllDayMaintainDuration()
-    {
+    public Boolean getAllDayMaintainDuration() {
         return allDayMaintainDuration;
     }
 
@@ -2637,61 +2452,51 @@ public class FullCalendarOptions
      * @param allDayMaintainDuration
      * @return
      */
-    public FullCalendarOptions setAllDayMaintainDuration(Boolean allDayMaintainDuration)
-    {
+    public FullCalendarOptions setAllDayMaintainDuration(Boolean allDayMaintainDuration) {
         this.allDayMaintainDuration = allDayMaintainDuration;
         return this;
     }
 
     private String schedulerLicenseKey;
 
-    public String getSchedulerLicenseKey()
-    {
+    public String getSchedulerLicenseKey() {
         return schedulerLicenseKey;
     }
 
-    public FullCalendarOptions setSchedulerLicenseKey(String schedulerLicenseKey)
-    {
+    public FullCalendarOptions setSchedulerLicenseKey(String schedulerLicenseKey) {
         this.schedulerLicenseKey = schedulerLicenseKey;
         return this;
     }
 
     private Integer eventMaxStack;
 
-    public Integer getEventMaxStack()
-    {
+    public Integer getEventMaxStack() {
         return eventMaxStack;
     }
 
-    public FullCalendarOptions setEventMaxStack(Integer eventMaxStack)
-    {
+    public FullCalendarOptions setEventMaxStack(Integer eventMaxStack) {
         this.eventMaxStack = eventMaxStack;
         return this;
     }
 
-
     private String resourceOrder;
 
-    public String getResourceOrder()
-    {
+    public String getResourceOrder() {
         return resourceOrder;
     }
 
-    public FullCalendarOptions setResourceOrder(String resourceOrder)
-    {
+    public FullCalendarOptions setResourceOrder(String resourceOrder) {
         this.resourceOrder = resourceOrder;
         return this;
     }
 
     private String resourceAreaHeaderContent;
 
-    public String getResourceAreaHeaderContent()
-    {
+    public String getResourceAreaHeaderContent() {
         return resourceAreaHeaderContent;
     }
 
-    public FullCalendarOptions setResourceAreaHeaderContent(String resourceAreaHeaderContent)
-    {
+    public FullCalendarOptions setResourceAreaHeaderContent(String resourceAreaHeaderContent) {
         this.resourceAreaHeaderContent = resourceAreaHeaderContent;
         return this;
     }
@@ -2700,15 +2505,12 @@ public class FullCalendarOptions
     @JsonRawValue
     private String resourceAreaHeaderDidMount;
 
-    public String getResourceAreaHeaderDidMount()
-    {
+    public String getResourceAreaHeaderDidMount() {
         return resourceAreaHeaderDidMount;
     }
 
-    public FullCalendarOptions setResourceAreaHeaderHtml(IComponentHierarchyBase<?, ?> component)
-    {
-        component.asBase()
-                 .setTiny(true);
+    public FullCalendarOptions setResourceAreaHeaderHtml(IComponentHierarchyBase<?, ?> component) {
+        component.asBase().setTiny(true);
         return setResourceAreaHeaderHtml(component.toString(true));
     }
 
@@ -2717,12 +2519,10 @@ public class FullCalendarOptions
      * Behind the scenes this sets FullCalendar's resourceAreaHeaderDidMount to assign innerHTML.
      * Note: the provided HTML is inserted as-is; do not include Angular bindings.
      */
-    public FullCalendarOptions setResourceAreaHeaderHtml(String html)
-    {
+    public FullCalendarOptions setResourceAreaHeaderHtml(String html) {
         // When using HTML/didMount, ensure the string-based content is disabled to avoid duplicate headers
         this.resourceAreaHeaderContent = null;
-        if (html == null)
-        {
+        if (html == null) {
             this.resourceAreaHeaderDidMount = null;
             return this;
         }
@@ -2736,8 +2536,7 @@ public class FullCalendarOptions
      * Expert mode: provide a raw JavaScript function body for resourceAreaHeaderDidMount.
      * Example: (arg) => { arg.el.textContent = 'My Header'; }
      */
-    public FullCalendarOptions setResourceAreaHeaderDidMount(String resourceAreaHeaderDidMount)
-    {
+    public FullCalendarOptions setResourceAreaHeaderDidMount(String resourceAreaHeaderDidMount) {
         // Using didMount should suppress string-based header content to prevent duplicate rendering
         this.resourceAreaHeaderContent = null;
         this.resourceAreaHeaderDidMount = resourceAreaHeaderDidMount;
@@ -2746,105 +2545,95 @@ public class FullCalendarOptions
 
     private Boolean selectable;
 
-    public Boolean getSelectable()
-    {
+    public Boolean getSelectable() {
         return selectable;
     }
 
-    public FullCalendarOptions setSelectable(Boolean selectable)
-    {
+    public FullCalendarOptions setSelectable(Boolean selectable) {
         this.selectable = selectable;
         return this;
     }
 
     @JsonRawValue
     private String select;
+
     @JsonRawValue
     private String eventClick;
+
     @JsonRawValue
     private String dateClick;
+
     @JsonRawValue
     private String drop;
+
     @JsonRawValue
     private String eventDrop;
+
     @JsonRawValue
     private String eventReceive;
+
     @JsonRawValue
     private String eventResize;
 
-    public String getSelect()
-    {
+    public String getSelect() {
         return select;
     }
 
-    public FullCalendarOptions setSelect(String select)
-    {
+    public FullCalendarOptions setSelect(String select) {
         this.select = select;
         return this;
     }
 
-    public String getEventClick()
-    {
+    public String getEventClick() {
         return eventClick;
     }
 
-    public FullCalendarOptions setEventClick(String eventClick)
-    {
+    public FullCalendarOptions setEventClick(String eventClick) {
         this.eventClick = eventClick;
         return this;
     }
 
-    public String getDateClick()
-    {
+    public String getDateClick() {
         return dateClick;
     }
 
-    public FullCalendarOptions setDateClick(String dateClick)
-    {
+    public FullCalendarOptions setDateClick(String dateClick) {
         this.dateClick = dateClick;
         return this;
     }
 
-    public String getDrop()
-    {
+    public String getDrop() {
         return drop;
     }
 
-    public FullCalendarOptions setDrop(String drop)
-    {
+    public FullCalendarOptions setDrop(String drop) {
         this.drop = drop;
         return this;
     }
 
-    public String getEventDrop()
-    {
+    public String getEventDrop() {
         return eventDrop;
     }
 
-    public FullCalendarOptions setEventDrop(String eventDrop)
-    {
+    public FullCalendarOptions setEventDrop(String eventDrop) {
         this.eventDrop = eventDrop;
         return this;
     }
 
-    public String getEventReceive()
-    {
+    public String getEventReceive() {
         return eventReceive;
     }
 
-    public FullCalendarOptions setEventReceive(String eventReceive)
-    {
+    public FullCalendarOptions setEventReceive(String eventReceive) {
         this.eventReceive = eventReceive;
         return this;
     }
 
-    public String getEventResize()
-    {
+    public String getEventResize() {
         return eventResize;
     }
 
-    public FullCalendarOptions setEventResize(String eventResize)
-    {
+    public FullCalendarOptions setEventResize(String eventResize) {
         this.eventResize = eventResize;
         return this;
     }
@@ -2857,13 +2646,11 @@ public class FullCalendarOptions
     @JsonRawValue
     private String eventDragStart;
 
-    public String getEventDragStart()
-    {
+    public String getEventDragStart() {
         return eventDragStart;
     }
 
-    public FullCalendarOptions setEventDragStart(String eventDragStart)
-    {
+    public FullCalendarOptions setEventDragStart(String eventDragStart) {
         this.eventDragStart = eventDragStart;
         return this;
     }
@@ -2877,13 +2664,11 @@ public class FullCalendarOptions
     @JsonRawValue
     private String eventDragStop;
 
-    public String getEventDragStop()
-    {
+    public String getEventDragStop() {
         return eventDragStop;
     }
 
-    public FullCalendarOptions setEventDragStop(String eventDragStop)
-    {
+    public FullCalendarOptions setEventDragStop(String eventDragStop) {
         this.eventDragStop = eventDragStop;
         return this;
     }
@@ -2896,13 +2681,11 @@ public class FullCalendarOptions
     @JsonRawValue
     private String eventResizeStart;
 
-    public String getEventResizeStart()
-    {
+    public String getEventResizeStart() {
         return eventResizeStart;
     }
 
-    public FullCalendarOptions setEventResizeStart(String eventResizeStart)
-    {
+    public FullCalendarOptions setEventResizeStart(String eventResizeStart) {
         this.eventResizeStart = eventResizeStart;
         return this;
     }
@@ -2916,13 +2699,11 @@ public class FullCalendarOptions
     @JsonRawValue
     private String eventResizeStop;
 
-    public String getEventResizeStop()
-    {
+    public String getEventResizeStop() {
         return eventResizeStop;
     }
 
-    public FullCalendarOptions setEventResizeStop(String eventResizeStop)
-    {
+    public FullCalendarOptions setEventResizeStop(String eventResizeStop) {
         this.eventResizeStop = eventResizeStop;
         return this;
     }
@@ -2934,13 +2715,11 @@ public class FullCalendarOptions
      */
     private String eventDisplay;
 
-    public String getEventDisplay()
-    {
+    public String getEventDisplay() {
         return eventDisplay;
     }
 
-    public FullCalendarOptions setEventDisplay(String eventDisplay)
-    {
+    public FullCalendarOptions setEventDisplay(String eventDisplay) {
         this.eventDisplay = eventDisplay;
         return this;
     }
@@ -2952,13 +2731,11 @@ public class FullCalendarOptions
      */
     private Boolean eventInteractive;
 
-    public Boolean getEventInteractive()
-    {
+    public Boolean getEventInteractive() {
         return eventInteractive;
     }
 
-    public FullCalendarOptions setEventInteractive(Boolean eventInteractive)
-    {
+    public FullCalendarOptions setEventInteractive(Boolean eventInteractive) {
         this.eventInteractive = eventInteractive;
         return this;
     }
@@ -2971,13 +2748,11 @@ public class FullCalendarOptions
     @JsonRawValue
     private String dropAccept;
 
-    public String getDropAccept()
-    {
+    public String getDropAccept() {
         return dropAccept;
     }
 
-    public FullCalendarOptions setDropAccept(String dropAccept)
-    {
+    public FullCalendarOptions setDropAccept(String dropAccept) {
         this.dropAccept = dropAccept;
         return this;
     }
@@ -2990,13 +2765,11 @@ public class FullCalendarOptions
     @JsonRawValue
     private String eventOverlap;
 
-    public String getEventOverlap()
-    {
+    public String getEventOverlap() {
         return eventOverlap;
     }
 
-    public FullCalendarOptions setEventOverlap(String eventOverlap)
-    {
+    public FullCalendarOptions setEventOverlap(String eventOverlap) {
         this.eventOverlap = eventOverlap;
         return this;
     }
@@ -3009,13 +2782,11 @@ public class FullCalendarOptions
     @JsonRawValue
     private String eventConstraint;
 
-    public String getEventConstraint()
-    {
+    public String getEventConstraint() {
         return eventConstraint;
     }
 
-    public FullCalendarOptions setEventConstraint(String eventConstraint)
-    {
+    public FullCalendarOptions setEventConstraint(String eventConstraint) {
         this.eventConstraint = eventConstraint;
         return this;
     }
@@ -3027,13 +2798,11 @@ public class FullCalendarOptions
      */
     private String moreLinkText;
 
-    public String getMoreLinkText()
-    {
+    public String getMoreLinkText() {
         return moreLinkText;
     }
 
-    public FullCalendarOptions setMoreLinkText(String moreLinkText)
-    {
+    public FullCalendarOptions setMoreLinkText(String moreLinkText) {
         this.moreLinkText = moreLinkText;
         return this;
     }
@@ -3045,13 +2814,11 @@ public class FullCalendarOptions
      */
     private String moreLinkClassNames;
 
-    public String getMoreLinkClassNames()
-    {
+    public String getMoreLinkClassNames() {
         return moreLinkClassNames;
     }
 
-    public FullCalendarOptions setMoreLinkClassNames(String moreLinkClassNames)
-    {
+    public FullCalendarOptions setMoreLinkClassNames(String moreLinkClassNames) {
         this.moreLinkClassNames = moreLinkClassNames;
         return this;
     }
@@ -3065,13 +2832,11 @@ public class FullCalendarOptions
     @JsonRawValue
     private String moreLinkClick;
 
-    public String getMoreLinkClick()
-    {
+    public String getMoreLinkClick() {
         return moreLinkClick;
     }
 
-    public FullCalendarOptions setMoreLinkClick(String moreLinkClick)
-    {
+    public FullCalendarOptions setMoreLinkClick(String moreLinkClick) {
         this.moreLinkClick = moreLinkClick;
         return this;
     }
@@ -3084,34 +2849,28 @@ public class FullCalendarOptions
     @JsonRawValue
     private String eventLeave;
 
-    public String getEventLeave()
-    {
+    public String getEventLeave() {
         return eventLeave;
     }
 
-    public FullCalendarOptions setEventLeave(String eventLeave)
-    {
+    public FullCalendarOptions setEventLeave(String eventLeave) {
         this.eventLeave = eventLeave;
         return this;
     }
 
-    public FullCalendarOptions addPlugin(FullCalendarPlugins view)
-    {
+    public FullCalendarOptions addPlugin(FullCalendarPlugins view) {
         getPlugins().add(view);
         return this;
     }
 
-    public List<FullCalendarPlugins> getPlugins()
-    {
-        if (plugins == null)
-        {
+    public List<FullCalendarPlugins> getPlugins() {
+        if (plugins == null) {
             plugins = new ArrayList<>();
         }
         return plugins;
     }
 
-    public FullCalendarOptions setPlugins(List<FullCalendarPlugins> plugins)
-    {
+    public FullCalendarOptions setPlugins(List<FullCalendarPlugins> plugins) {
         this.plugins = plugins;
         return this;
     }

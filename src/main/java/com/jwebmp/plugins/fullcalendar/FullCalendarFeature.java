@@ -26,62 +26,53 @@ import com.jwebmp.plugins.fullcalendar.options.*;
  * @version 1.0
  * @since 2013/01/16
  */
-public class FullCalendarFeature
-		extends Feature<FullCalendarFeature, FullCalendarOptions, FullCalendarFeature>
-{
+public class FullCalendarFeature extends Feature<FullCalendarFeature, FullCalendarOptions, FullCalendarFeature> {
 
+    /**
+     * The full calendar options list
+     */
+    private FullCalendarOptions options;
 
-	/**
-	 * The full calendar options list
-	 */
-	private FullCalendarOptions options;
+    /**
+     * Constructs a new Tooltip ComponentFeatureBase for a component. Adds the tooltip text as the Title attribute to the component
+     * <p>
+     *
+     * @param forComponent
+     */
+    public FullCalendarFeature(FullCalendar forComponent) {
+        super("FullCalendarFeature");
+        setComponent(forComponent);
+    }
 
-	/**
-	 * Constructs a new Tooltip ComponentFeatureBase for a component. Adds the tooltip text as the Title attribute to the component
-	 * <p>
-	 *
-	 * @param forComponent
-	 */
-	public FullCalendarFeature(FullCalendar forComponent)
-	{
-		super("FullCalendarFeature");
-		setComponent(forComponent);
-	}
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 
-	@Override
-	public boolean equals(Object obj)
-	{
-		return super.equals(obj);
-	}
+    /**
+     * Returns all the tooltip options
+     * <p>
+     *
+     * @return
+     */
+    @Override
+    public FullCalendarOptions getOptions() {
+        if (options == null) {
+            options = new FullCalendarOptions();
+        }
+        return options;
+    }
 
-	/**
-	 * Returns all the tooltip options
-	 * <p>
-	 *
-	 * @return
-	 */
-	@Override
-	public FullCalendarOptions getOptions()
-	{
-		if (options == null)
-		{
-			options = new FullCalendarOptions();
-		}
-		return options;
-	}
-
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		String requiredString = getComponent().asBase().getJQueryID() + "fullCalendar(";
-		requiredString += getOptions().toString();
-		requiredString += ");" + getNewLine();
-		addQuery(requiredString);
-	}
+    @Override
+    public void assignFunctionsToComponent() {
+        String requiredString = getComponent().asBase().getJQueryID() + "fullCalendar(";
+        requiredString += getOptions().toString();
+        requiredString += ");" + getNewLine();
+        addQuery(requiredString);
+    }
 }

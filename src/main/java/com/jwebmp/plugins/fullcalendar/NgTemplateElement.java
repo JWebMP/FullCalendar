@@ -24,10 +24,8 @@ import jakarta.validation.constraints.NotNull;
  * calendar.add(template);
  * </pre>
  */
-public class NgTemplateElement<J extends NgTemplateElement<J>> extends DivSimple<J> implements FullCalendarChildren
-{
-    public NgTemplateElement()
-    {
+public class NgTemplateElement<J extends NgTemplateElement<J>> extends DivSimple<J> implements FullCalendarChildren {
+    public NgTemplateElement() {
         setTag("ng-template");
     }
 
@@ -37,11 +35,9 @@ public class NgTemplateElement<J extends NgTemplateElement<J>> extends DivSimple
      *
      * @param slot the NgTemplateSlot enum value
      */
-    public NgTemplateElement(@NotNull NgTemplateSlot slot)
-    {
+    public NgTemplateElement(@NotNull NgTemplateSlot slot) {
         this();
-        if (slot != null)
-        {
+        if (slot != null) {
             addAttribute("#" + slot.getSlotName(), "");
         }
     }
@@ -52,11 +48,9 @@ public class NgTemplateElement<J extends NgTemplateElement<J>> extends DivSimple
      *
      * @param templateRefName the template reference name (e.g., "eventContent")
      */
-    public NgTemplateElement(String templateRefName)
-    {
+    public NgTemplateElement(String templateRefName) {
         this();
-        if (templateRefName != null && !templateRefName.isEmpty())
-        {
+        if (templateRefName != null && !templateRefName.isEmpty()) {
             addAttribute("#" + templateRefName, "");
         }
     }
@@ -65,8 +59,7 @@ public class NgTemplateElement<J extends NgTemplateElement<J>> extends DivSimple
      * Adds the standard Angular local variable binding used by FullCalendar templates: let-arg
      */
     @SuppressWarnings("unchecked")
-    public J withLetArg()
-    {
+    public J withLetArg() {
         addAttribute("let-arg", "");
         return (J) this;
     }
@@ -75,8 +68,7 @@ public class NgTemplateElement<J extends NgTemplateElement<J>> extends DivSimple
      * Add raw inner HTML/text into the template.
      */
     @Override
-    public @NotNull J add(@NotNull String textToAdd)
-    {
+    public @NotNull J add(@NotNull String textToAdd) {
         return (J) super.add(textToAdd);
     }
 
@@ -84,8 +76,7 @@ public class NgTemplateElement<J extends NgTemplateElement<J>> extends DivSimple
      * Add child components as inner content of the template.
      */
     @Override
-    public @NotNull J add(@NotNull GlobalChildren newChild)
-    {
-        return (J)super.add(newChild);
+    public @NotNull J add(@NotNull GlobalChildren newChild) {
+        return (J) super.add(newChild);
     }
 }

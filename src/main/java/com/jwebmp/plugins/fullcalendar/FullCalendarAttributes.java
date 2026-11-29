@@ -20,13 +20,10 @@ import com.jwebmp.core.base.html.interfaces.AttributeDefinitions;
 
 import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.*;
 
-
 /**
  * @author GedMarc
  */
-public enum FullCalendarAttributes
-        implements AttributeDefinitions
-{
+public enum FullCalendarAttributes implements AttributeDefinitions {
     Visibility;
 
     private boolean isKeyword;
@@ -34,9 +31,7 @@ public enum FullCalendarAttributes
     /**
      * The component attributes
      */
-    FullCalendarAttributes()
-    {
-    }
+    FullCalendarAttributes() {}
 
     /**
      * If the attribute is a keyword
@@ -44,8 +39,7 @@ public enum FullCalendarAttributes
      * @return
      */
     @Override
-    public boolean isKeyword()
-    {
+    public boolean isKeyword() {
         return isKeyword;
     }
 
@@ -55,10 +49,7 @@ public enum FullCalendarAttributes
      * @return
      */
     @Override
-    public String toString()
-    {
-        return name().toLowerCase()
-                     .replace(CHAR_UNDERSCORE, CHAR_DASH)
-                     .replace(STRING_DOLLAR, STRING_EMPTY);
+    public String toString() {
+        return name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH).replace(STRING_DOLLAR, STRING_EMPTY);
     }
 }

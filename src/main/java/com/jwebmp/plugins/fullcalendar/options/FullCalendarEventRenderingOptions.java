@@ -19,20 +19,16 @@ package com.jwebmp.plugins.fullcalendar.options;
 import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.CHAR_DASH;
 import static com.guicedee.modules.services.jsonrepresentation.json.StaticStrings.CHAR_UNDERSCORE;
 
-
 /**
  * @author GedMarc
  * @since 05 Feb 2017
  */
-public enum FullCalendarEventRenderingOptions
-{
+public enum FullCalendarEventRenderingOptions {
     background,
     inverse_background;
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return name().replace(CHAR_UNDERSCORE, CHAR_DASH);
     }
-
 }

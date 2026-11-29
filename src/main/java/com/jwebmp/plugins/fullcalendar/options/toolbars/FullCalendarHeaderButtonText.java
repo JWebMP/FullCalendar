@@ -43,150 +43,138 @@ import com.jwebmp.core.htmlbuilder.javascript.*;
  * @since 04 Feb 2017
  */
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
+public class FullCalendarHeaderButtonText extends JavaScriptPart<FullCalendarHeaderButtonText> {
 
-public class FullCalendarHeaderButtonText
-		extends JavaScriptPart<FullCalendarHeaderButtonText>
-{
+    /**
+     * The class name for the previous item icon
+     */
+    private String today;
+    /**
+     * The class name for the next item icon
+     */
+    private String month;
+    /**
+     * The previous year icon class
+     */
+    private String week;
+    /**
+     * The next year icon class
+     */
+    private String day;
+    /**
+     * The next year icon class
+     */
+    private String list;
+    /**
+     * Constructs a new button icon configuration
+     */
+    public FullCalendarHeaderButtonText() {
+        // Nothing Needed
+    }
 
+    /**
+     * Gets the previous class icon
+     *
+     * @return
+     */
+    public String getToday() {
+        return today;
+    }
 
-	/**
-	 * The class name for the previous item icon
-	 */
-	private String today;
-	/**
-	 * The class name for the next item icon
-	 */
-	private String month;
-	/**
-	 * The previous year icon class
-	 */
-	private String week;
-	/**
-	 * The next year icon class
-	 */
-	private String day;
-	/**
-	 * The next year icon class
-	 */
-	private String list;
-	/**
-	 * Constructs a new button icon configuration
-	 */
-	public FullCalendarHeaderButtonText()
-	{
-		//Nothing Needed
-	}
+    /**
+     * Sets the previous class icon
+     *
+     * @param today
+     *
+     * @return
+     */
+    public FullCalendarHeaderButtonText setToday(String today) {
+        this.today = today;
+        return this;
+    }
 
-	/**
-	 * Gets the previous class icon
-	 *
-	 * @return
-	 */
-	public String getToday()
-	{
-		return today;
-	}
+    /**
+     * Gets the next class icon
+     *
+     * @return
+     */
+    public String getMonth() {
+        return month;
+    }
 
-	/**
-	 * Sets the previous class icon
-	 *
-	 * @param today
-	 *
-	 * @return
-	 */
-	public FullCalendarHeaderButtonText setToday(String today)
-	{
-		this.today = today;
-		return this;
-	}
+    /**
+     * Sets the next class icon
+     *
+     * @param month
+     *
+     * @return
+     */
+    public FullCalendarHeaderButtonText setMonth(String month) {
+        this.month = month;
+        return this;
+    }
 
-	/**
-	 * Gets the next class icon
-	 *
-	 * @return
-	 */
-	public String getMonth()
-	{
-		return month;
-	}
+    /**
+     * Gets the previous year provider
+     *
+     * @return
+     */
+    public String getWeek() {
+        return week;
+    }
 
-	/**
-	 * Sets the next class icon
-	 *
-	 * @param month
-	 *
-	 * @return
-	 */
-	public FullCalendarHeaderButtonText setMonth(String month)
-	{
-		this.month = month;
-		return this;
-	}
+    /**
+     * Sets the previous year provider
+     *
+     * @param week
+     *
+     * @return
+     */
+    public FullCalendarHeaderButtonText setWeek(String week) {
+        this.week = week;
+        return this;
+    }
 
-	/**
-	 * Gets the previous year provider
-	 *
-	 * @return
-	 */
-	public String getWeek()
-	{
-		return week;
-	}
+    /**
+     * Gets the next year class icon
+     *
+     * @return
+     */
+    public String getDay() {
+        return day;
+    }
 
-	/**
-	 * Sets the previous year provider
-	 *
-	 * @param week
-	 *
-	 * @return
-	 */
-	public FullCalendarHeaderButtonText setWeek(String week)
-	{
-		this.week = week;
-		return this;
-	}
+    /**
+     * Sets the next year class icon
+     *
+     * @param day
+     *
+     * @return
+     */
+    public FullCalendarHeaderButtonText setDay(String day) {
+        this.day = day;
+        return this;
+    }
 
-	/**
-	 * Gets the next year class icon
-	 *
-	 * @return
-	 */
-	public String getDay()
-	{
-		return day;
-	}
+    /**
+     * Text that will be displayed on buttons of the headerToolbar/footerToolbar.
+     * @return
+     */
+    public String getList() {
+        return list;
+    }
 
-	/**
-	 * Sets the next year class icon
-	 *
-	 * @param day
-	 *
-	 * @return
-	 */
-	public FullCalendarHeaderButtonText setDay(String day)
-	{
-		this.day = day;
-		return this;
-	}
-	
-	/**
-	 * Text that will be displayed on buttons of the headerToolbar/footerToolbar.
-	 * @return
-	 */
-	public String getList()
-	{
-		return list;
-	}
-	
-	/**
-	 * Text that will be displayed on buttons of the headerToolbar/footerToolbar.
-	 * @param list
-	 * @return
-	 */
-	public FullCalendarHeaderButtonText setList(String list)
-	{
-		this.list = list;
-		return this;
-	}
+    /**
+     * Text that will be displayed on buttons of the headerToolbar/footerToolbar.
+     * @param list
+     * @return
+     */
+    public FullCalendarHeaderButtonText setList(String list) {
+        this.list = list;
+        return this;
+    }
 }

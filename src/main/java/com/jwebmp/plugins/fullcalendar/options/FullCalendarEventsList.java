@@ -28,43 +28,40 @@ import java.util.List;
  * @author GedMarc
  * @since 05 Feb 2017
  */
-
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @NgDataType
-public class FullCalendarEventsList
-		extends JavaScriptPart<FullCalendarEventsList> implements INgDataType<FullCalendarEventsList>
-{
-	
-	/**
-	 * A list of calendar events
-	 */
-	private List<FullCalendarEvent> events;
+public class FullCalendarEventsList extends JavaScriptPart<FullCalendarEventsList>
+        implements INgDataType<FullCalendarEventsList> {
 
-	/**
-	 * Returns the list of calendar events
-	 *
-	 * @return
-	 */
-	@JsonValue
-	public List<FullCalendarEvent> getEvents()
-	{
-		if (events == null)
-		{
-			events = new ArrayList<>();
-		}
+    /**
+     * A list of calendar events
+     */
+    private List<FullCalendarEvent> events;
 
-		return events;
-	}
+    /**
+     * Returns the list of calendar events
+     *
+     * @return
+     */
+    @JsonValue
+    public List<FullCalendarEvent> getEvents() {
+        if (events == null) {
+            events = new ArrayList<>();
+        }
 
-	/**
-	 * Sets the list of calendar events
-	 *
-	 * @param events
-	 */
-	public void setEvents(List<FullCalendarEvent> events)
-	{
-		this.events = events;
-	}
+        return events;
+    }
 
+    /**
+     * Sets the list of calendar events
+     *
+     * @param events
+     */
+    public void setEvents(List<FullCalendarEvent> events) {
+        this.events = events;
+    }
 }

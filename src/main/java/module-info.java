@@ -7,33 +7,57 @@ module com.jwebmp.plugins.fullcalendar {
     exports com.jwebmp.plugins.fullcalendar.options.enumerations;
 
     requires transitive com.jwebmp.core.base.angular.client;
-
     requires com.jwebmp.core.angular;
     requires static lombok;
 
-    provides com.jwebmp.core.services.IPageConfigurator with com.jwebmp.plugins.fullcalendar.FullCalendarPageConfigurator;
+    provides com.jwebmp.core.services.IPageConfigurator with
+            com.jwebmp.plugins.fullcalendar.FullCalendarPageConfigurator;
+    provides IGuiceScanModuleInclusions with
+            FullCalendarInclusionModule;
 
-    provides IGuiceScanModuleInclusions with FullCalendarInclusionModule;
-
-
-    opens com.jwebmp.plugins.fullcalendar to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.fullcalendar.options to tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.fullcalendar.options.enumerations to tools.jackson.databind, com.jwebmp.core;
+    opens com.jwebmp.plugins.fullcalendar to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.fullcalendar.options to
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.fullcalendar.options.enumerations to
+            tools.jackson.databind,
+            com.jwebmp.core;
 
     exports com.jwebmp.plugins.fullcalendar.events;
-    opens com.jwebmp.plugins.fullcalendar.events to tools.jackson.databind, com.jwebmp.core;
+
+    opens com.jwebmp.plugins.fullcalendar.events to
+            tools.jackson.databind,
+            com.jwebmp.core;
 
     exports com.jwebmp.plugins.fullcalendar.options.views;
-    opens com.jwebmp.plugins.fullcalendar.options.views to tools.jackson.databind, com.jwebmp.core;
+
+    opens com.jwebmp.plugins.fullcalendar.options.views to
+            tools.jackson.databind,
+            com.jwebmp.core;
 
     exports com.jwebmp.plugins.fullcalendar.options.views.defaults;
-    opens com.jwebmp.plugins.fullcalendar.options.views.defaults to tools.jackson.databind, com.jwebmp.core;
+
+    opens com.jwebmp.plugins.fullcalendar.options.views.defaults to
+            tools.jackson.databind,
+            com.jwebmp.core;
 
     exports com.jwebmp.plugins.fullcalendar.options.toolbars;
-    opens com.jwebmp.plugins.fullcalendar.options.toolbars to tools.jackson.databind, com.jwebmp.core;
+
+    opens com.jwebmp.plugins.fullcalendar.options.toolbars to
+            tools.jackson.databind,
+            com.jwebmp.core;
 
     exports com.jwebmp.plugins.fullcalendar.options.titles;
-    opens com.jwebmp.plugins.fullcalendar.options.titles to tools.jackson.databind, com.jwebmp.core;
+
+    opens com.jwebmp.plugins.fullcalendar.options.titles to
+            tools.jackson.databind,
+            com.jwebmp.core;
+
     exports com.jwebmp.plugins.fullcalendar.options.resources;
-    opens com.jwebmp.plugins.fullcalendar.options.resources to tools.jackson.databind, com.jwebmp.core;
+
+    opens com.jwebmp.plugins.fullcalendar.options.resources to
+            tools.jackson.databind,
+            com.jwebmp.core;
 }

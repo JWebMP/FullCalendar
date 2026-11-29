@@ -8,12 +8,15 @@ import lombok.Getter;
 import lombok.Setter;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @NgDataType
 @Getter
 @Setter
-public class FullCalendarTitleFormat extends JavaScriptPart<FullCalendarTitleFormat> implements INgDataType<FullCalendarTitleFormat>
-{
+public class FullCalendarTitleFormat extends JavaScriptPart<FullCalendarTitleFormat>
+        implements INgDataType<FullCalendarTitleFormat> {
     private FullCalendarTitleFormatTypes year;
     private FullCalendarTitleFormatTypes month;
     private FullCalendarTitleFormatTypes day;

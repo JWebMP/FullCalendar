@@ -20,7 +20,4 @@ package com.jwebmp.plugins.fullcalendar.options;
  * @author GedMarc
  * @since 04 Apr 2017
  */
-public interface IFullCalendarEvent<J extends IFullCalendarEvent<J>>
-{
-
-}
+public interface IFullCalendarEvent<J extends IFullCalendarEvent<J>> {}

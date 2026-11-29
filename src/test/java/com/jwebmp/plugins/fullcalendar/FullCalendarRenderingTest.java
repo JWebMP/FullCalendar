@@ -12,11 +12,9 @@ class TestFullCalendar extends FullCalendar<TestFullCalendar> {
     }
 }
 
-public class FullCalendarRenderingTest
-{
+public class FullCalendarRenderingTest {
     @Test
-    public void preservesCustomJsCallbacksAndDoesNotOverrideEditableSelectable()
-    {
+    public void preservesCustomJsCallbacksAndDoesNotOverrideEditableSelectable() {
         TestFullCalendar fc = new TestFullCalendar("fc1");
         FullCalendarOptions opts = fc.getOptions();
 
@@ -29,10 +27,10 @@ public class FullCalendarRenderingTest
         // Also attach JWebMP handler class – should NOT be bound because custom JS is present
         fc.setEventClickEvent(new FullCalendarEventClickEvent() {
             @Override
-            public void onEventClick(com.jwebmp.core.base.ajax.AjaxCall<?> call,
-                                     com.jwebmp.core.base.ajax.AjaxResponse<?> response,
-                                     com.jwebmp.plugins.fullcalendar.events.FullCalendarEventInfo selectEvent)
-            {
+            public void onEventClick(
+                    com.jwebmp.core.base.ajax.AjaxCall<?> call,
+                    com.jwebmp.core.base.ajax.AjaxResponse<?> response,
+                    com.jwebmp.plugins.fullcalendar.events.FullCalendarEventInfo selectEvent) {
                 // no-op
             }
         });
@@ -41,7 +39,10 @@ public class FullCalendarRenderingTest
         fc.init();
 
         // Assert that our custom JS is preserved and not replaced by built-in handler binding
-        assertEquals("(arg) => { console.log('custom click'); }", opts.getEventClick(), "Custom eventClick JS should be preserved");
+        assertEquals(
+                "(arg) => { console.log('custom click'); }",
+                opts.getEventClick(),
+                "Custom eventClick JS should be preserved");
 
         // Ensure our explicit flags remain unchanged (no overriding to true)
         assertEquals(Boolean.FALSE, opts.getEditable(), "editable should not be overridden");
@@ -49,18 +50,17 @@ public class FullCalendarRenderingTest
     }
 
     @Test
-    public void bindsBuiltInHandlersWhenNoCustomJsProvidedAndSetsDefaultsSafely()
-    {
+    public void bindsBuiltInHandlersWhenNoCustomJsProvidedAndSetsDefaultsSafely() {
         TestFullCalendar fc = new TestFullCalendar("fc2");
         FullCalendarOptions opts = fc.getOptions();
 
         // No custom JS set; attach JWebMP event handler to trigger built-in binding
         fc.setEventClickEvent(new FullCalendarEventClickEvent() {
             @Override
-            public void onEventClick(com.jwebmp.core.base.ajax.AjaxCall<?> call,
-                                     com.jwebmp.core.base.ajax.AjaxResponse<?> response,
-                                     com.jwebmp.plugins.fullcalendar.events.FullCalendarEventInfo selectEvent)
-            {
+            public void onEventClick(
+                    com.jwebmp.core.base.ajax.AjaxCall<?> call,
+                    com.jwebmp.core.base.ajax.AjaxResponse<?> response,
+                    com.jwebmp.plugins.fullcalendar.events.FullCalendarEventInfo selectEvent) {
                 // no-op
             }
         });
@@ -72,7 +72,10 @@ public class FullCalendarRenderingTest
         fc.init();
 
         // Expect the built-in binding to be applied
-        assertEquals("this.handleEventClick.bind(this)", opts.getEventClick(), "Built-in eventClick handler should be bound");
+        assertEquals(
+                "this.handleEventClick.bind(this)",
+                opts.getEventClick(),
+                "Built-in eventClick handler should be bound");
 
         // editable should be set to true when binding occurs
         assertEquals(Boolean.TRUE, opts.getEditable(), "editable should default to true when handlers are bound");
