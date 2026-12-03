@@ -177,6 +177,9 @@ public class FullCalendarEvent<J extends FullCalendarEvent<J>> extends JavaScrip
     private FullCalendarViewDuration defaultAllDayEventDuration;
     private LocalTime defaultTimedEventDuration;
     private Boolean forceEventDuration;
+    @JsonProperty("resourceIds")
+    @JsonAlias("resourceId")
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private List<String> resourceId;
 
     private String groupId;
