@@ -19,14 +19,18 @@ package com.jwebmp.plugins.fullcalendar;
 import com.guicedee.client.IGuiceContext;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgApp;
 import com.jwebmp.core.base.angular.services.compiler.TypeScriptCompiler;
+import com.jwebmp.plugins.fullcalendar.options.FullCalendarEvent;
 import com.jwebmp.plugins.fullcalendar.options.FullCalendarEventsList;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getTsFilename;
 import static com.jwebmp.core.base.angular.client.services.interfaces.IComponent.getClassDirectory;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author GedMarc
@@ -55,7 +59,25 @@ public class FullCalendarEventsListTest {
     }
 
     @Test
-    public void testSomeMethod() {
-        System.out.println(new FullCalendarEventsList());
+    public void serializesSingleEventAsJsonArray() {
+        var events = new FullCalendarEventsList();
+        events.getEvents().add(new FullCalendarEvent<>().setId("planning-1").setTitle("Planning meeting"));
+
+        var mapper = new ObjectMapper();
+        var json = mapper.readTree(events.toString());
+
+        assertTrue(json.isArray());
+        assertEquals(1, json.size());
+        assertEquals(mapper.readTree("\"planning-1\""), json.get(0).get("id"));
+        assertEquals(mapper.readTree("\"Planning meeting\""), json.get(0).get("title"));
+    }
+
+    @Test
+    public void serializesEmptyEventListAsEmptyJsonArray() {
+        var mapper = new ObjectMapper();
+        var json = mapper.readTree(new FullCalendarEventsList().toString());
+
+        assertTrue(json.isArray());
+        assertEquals(0, json.size());
     }
 }
