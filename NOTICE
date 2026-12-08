@@ -1,0 +1,25 @@
+JWebMP fullcalendar
+Copyright (c) JWebMP contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This plugin declares the following third-party libraries as npm dependencies. They are
+downloaded by the application build and are not redistributed in this artifact; each remains
+under its own licence.
+
+  @fullcalendar/adaptive - SEE LICENSE IN LICENSE.md - https://fullcalendar.io/docs/print
+  @fullcalendar/angular - MIT - https://fullcalendar.io/docs/angular
+  @fullcalendar/bootstrap5 - MIT - https://fullcalendar.io/docs/bootstrap5
+  @fullcalendar/core - MIT - https://fullcalendar.io
+  @fullcalendar/daygrid - MIT - https://fullcalendar.io/docs/month-view
+  @fullcalendar/interaction - MIT - https://fullcalendar.io/docs/editable
+  @fullcalendar/list - MIT - https://fullcalendar.io/docs/list-view
+  @fullcalendar/luxon2 - MIT - https://fullcalendar.io/docs/luxon2
+  @fullcalendar/moment - MIT - https://fullcalendar.io/docs/moment-plugin
+  @fullcalendar/moment-timezone - MIT - https://fullcalendar.io/docs/moment-timezone-plugin
+  @fullcalendar/scrollgrid - SEE LICENSE IN LICENSE.md - https://fullcalendar.io/docs/premium
+  @fullcalendar/timegrid - MIT - https://fullcalendar.io/docs/timegrid-view
+
+Licence of the following libraries must be confirmed or obtained separately before use:
+  @fullcalendar/adaptive (SEE LICENSE IN LICENSE.md)
+  @fullcalendar/scrollgrid (SEE LICENSE IN LICENSE.md)
