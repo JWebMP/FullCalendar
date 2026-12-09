@@ -80,8 +80,6 @@ function RUNTIME(js) {
     '@fullcalendar/bootstrap5': { default: FullCalendar.Bootstrap5?.default },
     '@fullcalendar/moment-timezone': { default: FullCalendar.MomentTimezone?.default },
     '@fullcalendar/luxon2': { default: FullCalendar.Luxon2?.default },
-    // FullCalendar Premium: not loaded, the fixtures must not depend on a licensed package
-    '@fullcalendar/scrollgrid': { default: undefined },
     rxjs: { bufferTime() {}, Subscription: class {} },
     uuid: { v4: () => 'id-' + (++ids) }
   };

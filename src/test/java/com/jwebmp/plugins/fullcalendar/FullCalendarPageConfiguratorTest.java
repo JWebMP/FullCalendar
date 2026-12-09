@@ -22,9 +22,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class FullCalendarPageConfiguratorTest {
 
     private static final Class<?> CONFIGURATOR = FullCalendarPageConfigurator.class;
-    /** The packages of FullCalendar that are not MIT. */
-    private static final Set<String> PREMIUM = Set.of("@fullcalendar/adaptive", "@fullcalendar/scrollgrid");
-
     private static Map<String, String> declared() {
         Map<String, String> dependencies = new TreeMap<>();
         for (TsDependency dependency : CONFIGURATOR.getAnnotationsByType(TsDependency.class)) {
@@ -34,10 +31,9 @@ class FullCalendarPageConfiguratorTest {
     }
 
     @Test
-    void declaresTheTwelveFullCalendarPackages() {
+    void declaresTheTenMitFullCalendarPackages() {
         assertEquals(
                 Set.of(
-                        "@fullcalendar/adaptive",
                         "@fullcalendar/angular",
                         "@fullcalendar/bootstrap5",
                         "@fullcalendar/core",
@@ -47,7 +43,6 @@ class FullCalendarPageConfiguratorTest {
                         "@fullcalendar/luxon2",
                         "@fullcalendar/moment",
                         "@fullcalendar/moment-timezone",
-                        "@fullcalendar/scrollgrid",
                         "@fullcalendar/timegrid"),
                 declared().keySet());
     }
@@ -60,20 +55,16 @@ class FullCalendarPageConfiguratorTest {
     }
 
     @Test
-    void theNoticeListsEveryPackageAndFlagsThePremiumOnesAsNeedingASeparateLicence() throws Exception {
+    void theNoticeListsEveryPackageAsMitAndPointsPremiumToTheProPlugin() throws Exception {
         String notice = Files.readString(Path.of("NOTICE"));
 
-        assertTrue(notice.contains("Separate licence required"), "the notice must state that a licence is required");
+        assertTrue(notice.contains("full-calendar-pro"), "the notice must point Premium packages to the Pro plugin");
         for (String name : declared().keySet()) {
             String line = Arrays.stream(notice.split("\\R"))
                     .filter(l -> l.trim().startsWith(name + " "))
                     .findFirst()
                     .orElseThrow(() -> new AssertionError(name + " is not listed in NOTICE"));
-            if (PREMIUM.contains(name)) {
-                assertTrue(line.contains("SEE LICENSE IN LICENSE.md"), name + " must be marked as non-MIT: " + line);
-            } else {
-                assertTrue(line.contains(" - MIT - "), name + " must be marked MIT: " + line);
-            }
+            assertTrue(line.contains(" - MIT - "), name + " must be marked MIT: " + line);
         }
     }
 

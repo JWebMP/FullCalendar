@@ -44,12 +44,10 @@ The plugin automatically includes FullCalendar dependencies:
 {
   "dependencies": {
     "@fullcalendar/angular": "^6.1.22",
-    "@fullcalendar/adaptive": "^6.1.22",
     "@fullcalendar/daygrid": "^6.1.22",
     "@fullcalendar/timegrid": "^6.1.22",
     "@fullcalendar/list": "^6.1.22",
     "@fullcalendar/interaction": "^6.1.22",
-    "@fullcalendar/scrollgrid": "^6.1.22",
     "@fullcalendar/bootstrap5": "^6.1.22",
     "@fullcalendar/luxon2": "^6.1.22",
     "@fullcalendar/moment": "^6.1.22",
@@ -276,12 +274,10 @@ src/main/java/com/jwebmp/plugins/fullcalendar/
 @TsDependency(value = "@fullcalendar/timegrid", version = "^6.1.22")
 @TsDependency(value = "@fullcalendar/list", version = "^6.1.22")
 @TsDependency(value = "@fullcalendar/interaction", version = "^6.1.22")
-@TsDependency(value = "@fullcalendar/scrollgrid", version = "^6.1.22")
 @TsDependency(value = "@fullcalendar/bootstrap5", version = "^6.1.22")
 @TsDependency(value = "@fullcalendar/luxon2", version = "^6.1.22")
 @TsDependency(value = "@fullcalendar/moment", version = "^6.1.22")
 @TsDependency(value = "@fullcalendar/moment-timezone", version = "^6.1.22")
-@TsDependency(value = "@fullcalendar/adaptive", version = "^6.1.22")
 ```
 
 ### Key Configuration Options
@@ -667,6 +663,14 @@ Contributions are welcome! Please follow these guidelines:
 - **JWebMP Home**: https://jwebmp.com/
 
 ---
+
+## Licensing of FullCalendar packages
+
+FullCalendar's Standard packages (`core`, `angular`, `daygrid`, `timegrid`, `list`, `interaction`, `bootstrap5`, `luxon2`, `moment`,
+`moment-timezone`) are MIT licensed upstream and are the only FullCalendar packages this Apache-2.0 plugin declares or imports.
+FullCalendar Premium packages (`adaptive`, `scrollgrid`, `resource-*`, `timeline`, ...) need a paid FullCalendar licence and are
+declared only by the separate `full-calendar-pro` plugin. A test (`FullCalendarLicensingTest`) fails if a Premium package is added
+to this plugin. `FullCalendarPlugins` names the Premium plugin identifiers, but selecting one requires `full-calendar-pro`.
 
 ## License
 

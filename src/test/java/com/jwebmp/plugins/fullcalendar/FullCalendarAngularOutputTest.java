@@ -29,7 +29,7 @@ class FullCalendarAngularOutputTest {
         JsonNode dependencies = FullCalendarTestSupport.packageJson().get("dependencies");
 
         for (String name : Set.of(
-                "core", "angular", "daygrid", "timegrid", "list", "interaction", "scrollgrid", "adaptive", "bootstrap5")) {
+                "core", "angular", "daygrid", "timegrid", "list", "interaction", "bootstrap5")) {
             assertEquals("^6.1.22", dependencies.get("@fullcalendar/" + name).asString(), name);
         }
     }

@@ -52,12 +52,10 @@ import jakarta.validation.constraints.NotNull;
         pluginStatus = PluginStatus.Released)
 @TsDependency(value = "@fullcalendar/angular", version = "^6.1.22")
 @TsDependency(value = "@fullcalendar/core", version = "^6.1.22")
-@TsDependency(value = "@fullcalendar/adaptive", version = "^6.1.22")
 @TsDependency(value = "@fullcalendar/daygrid", version = "^6.1.22")
 @TsDependency(value = "@fullcalendar/timegrid", version = "^6.1.22")
 @TsDependency(value = "@fullcalendar/list", version = "^6.1.22")
 @TsDependency(value = "@fullcalendar/interaction", version = "^6.1.22")
-@TsDependency(value = "@fullcalendar/scrollgrid", version = "^6.1.22")
 // TODO only when the selected theme is bootstrap 5
 @TsDependency(value = "@fullcalendar/bootstrap5", version = "^6.1.22")
 @TsDependency(value = "@fullcalendar/luxon2", version = "^6.1.22")

@@ -7,8 +7,6 @@ package com.jwebmp.plugins.fullcalendar.options.enumerations;
 public enum FullCalendarPlugins {
     /** Month and day grid views ({@code @fullcalendar/daygrid}). */
     dayGridPlugin,
-    /** Scrollable grids ({@code @fullcalendar/scrollgrid}, a FullCalendar Premium package). */
-    scrollGridPlugin,
     /** Week and day time grid views ({@code @fullcalendar/timegrid}). */
     timeGridPlugin,
     /** List views ({@code @fullcalendar/list}). */
@@ -17,10 +15,12 @@ public enum FullCalendarPlugins {
     interactionPlugin,
     /** Bootstrap 5 theming ({@code @fullcalendar/bootstrap5}). */
     bootstrap5Plugin,
-    /** Resource timeline views (FullCalendar Premium). */
+    /** Resource timeline views. Identifier only; the Premium package comes with {@code full-calendar-pro}. */
     resourceTimelinePlugin,
-    /** Resource day grid views (FullCalendar Premium). */
+    /** Resource day grid views. Identifier only; the Premium package comes with {@code full-calendar-pro}. */
     resourceDayGridPlugin,
+    /** Resource time grid views. Identifier only; the Premium package comes with {@code full-calendar-pro}. */
+    resourceTimeGridPlugin,
     /**
      * Named time zones through Moment Timezone ({@code @fullcalendar/moment-timezone}). Without a named time zone
      * plugin FullCalendar treats a named {@code timeZone} such as {@code America/New_York} as UTC.

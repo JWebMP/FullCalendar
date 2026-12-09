@@ -49,16 +49,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class FullCalendarBrowserFixtureTest {
 
-    /** FullCalendar Premium packages the Apache-2.0 plugin lists but the fixtures must not load. */
-    private static final Set<String> PREMIUM = Set.of("@fullcalendar/adaptive", "@fullcalendar/scrollgrid");
-
     /** The Angular wrapper needs the Angular runtime, which the fixtures replace. */
     private static final Set<String> NOT_RUNNABLE = Set.of("@fullcalendar/angular");
 
     private static Map<String, String> dependencies() throws Exception {
         Map<String, String> deps = new TreeMap<>();
         for (TsDependency d : FullCalendarPageConfigurator.class.getAnnotationsByType(TsDependency.class)) {
-            if (!PREMIUM.contains(d.value()) && !NOT_RUNNABLE.contains(d.value())) {
+            if (!NOT_RUNNABLE.contains(d.value())) {
                 deps.put(d.value(), d.version());
             }
         }

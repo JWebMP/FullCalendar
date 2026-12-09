@@ -73,7 +73,6 @@ import java.util.List;
         reference = "@fullcalendar/interaction")
 @NgImportReference(value = "FullCalendarModule ", reference = "@fullcalendar/angular")
 @NgImportReference(value = "dayGridPlugin", reference = "@fullcalendar/daygrid", wrapValueInBraces = false)
-@NgImportReference(value = "scrollGridPlugin", reference = "@fullcalendar/scrollgrid", wrapValueInBraces = false)
 @NgImportReference(value = "timeGridPlugin", reference = "@fullcalendar/timegrid", wrapValueInBraces = false)
 @NgImportReference(value = "listPlugin", reference = "@fullcalendar/list", wrapValueInBraces = false)
 @NgImportReference(value = "interactionPlugin", reference = "@fullcalendar/interaction", wrapValueInBraces = false)
