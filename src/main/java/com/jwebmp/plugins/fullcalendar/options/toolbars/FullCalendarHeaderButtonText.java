@@ -47,7 +47,7 @@ import com.jwebmp.core.htmlbuilder.javascript.*;
         fieldVisibility = JsonAutoDetect.Visibility.ANY,
         getterVisibility = JsonAutoDetect.Visibility.NONE,
         setterVisibility = JsonAutoDetect.Visibility.NONE)
-public class FullCalendarHeaderButtonText extends JavaScriptPart<FullCalendarHeaderButtonText> {
+public class FullCalendarHeaderButtonText<J extends FullCalendarHeaderButtonText<J>> extends JavaScriptPart<J> {
 
     /**
      * The class name for the previous item icon
@@ -92,9 +92,10 @@ public class FullCalendarHeaderButtonText extends JavaScriptPart<FullCalendarHea
      *
      * @return
      */
-    public FullCalendarHeaderButtonText setToday(String today) {
+    @SuppressWarnings("unchecked")
+    public J setToday(String today) {
         this.today = today;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -113,9 +114,10 @@ public class FullCalendarHeaderButtonText extends JavaScriptPart<FullCalendarHea
      *
      * @return
      */
-    public FullCalendarHeaderButtonText setMonth(String month) {
+    @SuppressWarnings("unchecked")
+    public J setMonth(String month) {
         this.month = month;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -134,9 +136,10 @@ public class FullCalendarHeaderButtonText extends JavaScriptPart<FullCalendarHea
      *
      * @return
      */
-    public FullCalendarHeaderButtonText setWeek(String week) {
+    @SuppressWarnings("unchecked")
+    public J setWeek(String week) {
         this.week = week;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -155,9 +158,10 @@ public class FullCalendarHeaderButtonText extends JavaScriptPart<FullCalendarHea
      *
      * @return
      */
-    public FullCalendarHeaderButtonText setDay(String day) {
+    @SuppressWarnings("unchecked")
+    public J setDay(String day) {
         this.day = day;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -173,8 +177,9 @@ public class FullCalendarHeaderButtonText extends JavaScriptPart<FullCalendarHea
      * @param list
      * @return
      */
-    public FullCalendarHeaderButtonText setList(String list) {
+    @SuppressWarnings("unchecked")
+    public J setList(String list) {
         this.list = list;
-        return this;
+        return (J) this;
     }
 }

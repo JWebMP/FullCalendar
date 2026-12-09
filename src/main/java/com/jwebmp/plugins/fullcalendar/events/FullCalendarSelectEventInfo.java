@@ -7,69 +7,144 @@ import com.jwebmp.plugins.fullcalendar.options.resources.FullCalendarEventResour
 
 import java.time.LocalDateTime;
 
-public class FullCalendarSelectEventInfo implements IJsonRepresentation<FullCalendarSelectEventInfo> {
+public class FullCalendarSelectEventInfo<J extends FullCalendarSelectEventInfo<J>> implements IJsonRepresentation<J> {
     private LocalDateTime start;
     private LocalDateTime end;
     private String startStr;
     private String endStr;
     private Boolean allDay;
 
-    private FullCalendarEventResourceInfo resource;
+    private FullCalendarEventResourceInfo<?> resource;
 
+    /**
+     * Returns the start.
+     *
+     * @return the start, null when it was not set
+     */
     public LocalDateTime getStart() {
         return start;
     }
 
-    public FullCalendarSelectEventInfo setStart(LocalDateTime start) {
+    /**
+     * Sets the start.
+     *
+     * @param start the new start
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setStart(LocalDateTime start) {
         this.start = start;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Returns the end.
+     *
+     * @return the end, null when it was not set
+     */
     public LocalDateTime getEnd() {
         return end;
     }
 
-    public FullCalendarSelectEventInfo setEnd(LocalDateTime end) {
+    /**
+     * Sets the end.
+     *
+     * @param end the new end
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEnd(LocalDateTime end) {
         this.end = end;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Returns the start string.
+     *
+     * @return the start string, null when it was not set
+     */
     public String getStartStr() {
         return startStr;
     }
 
-    public FullCalendarSelectEventInfo setStartStr(String startStr) {
+    /**
+     * Sets the start string.
+     *
+     * @param startStr the new start string
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setStartStr(String startStr) {
         this.startStr = startStr;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Returns the end string.
+     *
+     * @return the end string, null when it was not set
+     */
     public String getEndStr() {
         return endStr;
     }
 
-    public FullCalendarSelectEventInfo setEndStr(String endStr) {
+    /**
+     * Sets the end string.
+     *
+     * @param endStr the new end string
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEndStr(String endStr) {
         this.endStr = endStr;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Returns the all day.
+     *
+     * @return the all day, null when it was not set
+     */
     public Boolean getAllDay() {
         return allDay;
     }
 
-    public FullCalendarSelectEventInfo setAllDay(Boolean allDay) {
+    /**
+     * Sets the all day.
+     *
+     * @param allDay the new all day
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setAllDay(Boolean allDay) {
         this.allDay = allDay;
-        return this;
+        return (J) this;
     }
 
-    public FullCalendarEventResourceInfo getResource() {
+    /**
+     * Returns the resource.
+     *
+     * @return the resource, null when it was not set
+     */
+    public FullCalendarEventResourceInfo<?> getResource() {
         return resource;
     }
 
-    public FullCalendarSelectEventInfo setResource(FullCalendarEventResourceInfo resource) {
+    /**
+     * Sets the resource.
+     *
+     * @param resource the new resource
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setResource(FullCalendarEventResourceInfo<?> resource) {
         this.resource = resource;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Parses {@code startStr} and {@code endStr} into {@code start} and {@code end}; an empty or missing string leaves the date unchanged.
+     */
     public void updateDates() {
         if (!Strings.isNullOrEmpty(startStr)) {
             start = new LocalDateTimeDeserializer().convert(startStr);

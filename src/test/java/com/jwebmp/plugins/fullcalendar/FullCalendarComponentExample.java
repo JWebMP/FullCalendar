@@ -3,7 +3,7 @@ package com.jwebmp.plugins.fullcalendar;
 import com.jwebmp.core.base.angular.client.annotations.angular.NgComponent;
 import com.jwebmp.core.base.angular.client.annotations.references.NgComponentReference;
 import com.jwebmp.core.base.angular.client.services.EventBusService;
-import com.jwebmp.plugins.fullcalendar.events.FullCalendarSelectEventTest;
+
 import com.jwebmp.plugins.fullcalendar.options.FullCalendarEvent;
 import com.jwebmp.plugins.fullcalendar.options.FullCalendarEventsList;
 
@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 public class FullCalendarComponentExample extends FullCalendar<FullCalendarComponentExample> {
     public FullCalendarComponentExample() {
         super("fcjweb");
-        setSelectEvent(new FullCalendarSelectEventTest());
+        setSelectEvent(new ExampleSelectEvent());
     }
 
     @Override

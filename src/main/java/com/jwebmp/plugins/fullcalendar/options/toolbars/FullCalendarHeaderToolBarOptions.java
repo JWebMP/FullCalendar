@@ -38,7 +38,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
         fieldVisibility = JsonAutoDetect.Visibility.ANY,
         getterVisibility = JsonAutoDetect.Visibility.NONE,
         setterVisibility = JsonAutoDetect.Visibility.NONE)
-public class FullCalendarHeaderToolBarOptions extends JavaScriptPart<FullCalendarHeaderToolBarOptions> {
+public class FullCalendarHeaderToolBarOptions<J extends FullCalendarHeaderToolBarOptions<J>> extends JavaScriptPart<J> {
     /**
      * An object can be supplied with properties left, center, and right. These properties contain strings with comma/space separated values. Values separated by a comma will be
      * displayed adjacently.
@@ -124,7 +124,8 @@ public class FullCalendarHeaderToolBarOptions extends JavaScriptPart<FullCalenda
      *
      * @return
      */
-    public FullCalendarHeaderToolBarOptions setStart(IFullCalendarHeaderToolbarButton<?>... start) {
+    @SuppressWarnings("unchecked")
+    public J setStart(IFullCalendarHeaderToolbarButton<?>... start) {
         List<IFullCalendarHeaderToolbarButton<?>> all = Arrays.asList(start);
         return setLeft(all);
     }
@@ -138,9 +139,10 @@ public class FullCalendarHeaderToolBarOptions extends JavaScriptPart<FullCalenda
      *
      * @return
      */
-    public FullCalendarHeaderToolBarOptions setLeft(List<IFullCalendarHeaderToolbarButton<?>> left) {
+    @SuppressWarnings("unchecked")
+    public J setLeft(List<IFullCalendarHeaderToolbarButton<?>> left) {
         this.start = left;
-        return this;
+        return (J) this;
     }
 
     @JsonProperty("end")
@@ -181,7 +183,8 @@ public class FullCalendarHeaderToolBarOptions extends JavaScriptPart<FullCalenda
      *
      * @return
      */
-    public FullCalendarHeaderToolBarOptions setEnd(IFullCalendarHeaderToolbarButton<?>... left) {
+    @SuppressWarnings("unchecked")
+    public J setEnd(IFullCalendarHeaderToolbarButton<?>... left) {
         List<IFullCalendarHeaderToolbarButton<?>> all = Arrays.asList(left);
         return setRight(all);
     }
@@ -195,9 +198,10 @@ public class FullCalendarHeaderToolBarOptions extends JavaScriptPart<FullCalenda
      *
      * @return
      */
-    public FullCalendarHeaderToolBarOptions setRight(List<IFullCalendarHeaderToolbarButton<?>> right) {
+    @SuppressWarnings("unchecked")
+    public J setRight(List<IFullCalendarHeaderToolbarButton<?>> right) {
         this.end = right;
-        return this;
+        return (J) this;
     }
 
     @JsonProperty("center")
@@ -236,7 +240,8 @@ public class FullCalendarHeaderToolBarOptions extends JavaScriptPart<FullCalenda
      *
      * @return
      */
-    public FullCalendarHeaderToolBarOptions setCenter(IFullCalendarHeaderToolbarButton<?>... left) {
+    @SuppressWarnings("unchecked")
+    public J setCenter(IFullCalendarHeaderToolbarButton<?>... left) {
         List<IFullCalendarHeaderToolbarButton<?>> all = Arrays.asList(left);
         return setCenter(all);
     }
@@ -250,8 +255,9 @@ public class FullCalendarHeaderToolBarOptions extends JavaScriptPart<FullCalenda
      *
      * @return
      */
-    public FullCalendarHeaderToolBarOptions setCenter(List<IFullCalendarHeaderToolbarButton<?>> center) {
+    @SuppressWarnings("unchecked")
+    public J setCenter(List<IFullCalendarHeaderToolbarButton<?>> center) {
         this.center = center;
-        return this;
+        return (J) this;
     }
 }

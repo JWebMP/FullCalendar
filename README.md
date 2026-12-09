@@ -9,14 +9,14 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)
 
 <!-- Tech icons row -->
-![FullCalendar](https://img.shields.io/badge/FullCalendar-6.1.19-4285F4)
+![FullCalendar](https://img.shields.io/badge/FullCalendar-6.1.22-4285F4)
 ![JWebMP](https://img.shields.io/badge/JWebMP-2.0-0A7)
 
-Full-featured calendar integration for JWebMP with Angular 21. Provides server-driven calendar configuration with FullCalendar 6.1.19 for drag-and-drop event scheduling, multiple calendar views, and full timezone support.
+Full-featured calendar integration for JWebMP with Angular 21. Provides server-driven calendar configuration with FullCalendar 6.1.22 for drag-and-drop event scheduling, multiple calendar views, and full timezone support.
 
 Built on [FullCalendar 6](https://fullcalendar.io/) · [Angular FullCalendar](https://github.com/fullcalendar/fullcalendar-angular) · [JWebMP Core](https://jwebmp.com/) · JPMS module `com.jwebmp.plugins.fullcalendar` · Java 25+
 
-**Version: 6.1.19** — Complete FullCalendar integration with Angular 21 and server-side configuration.
+**Version: 6.1.22** — Complete FullCalendar integration with Angular 21 and server-side configuration.
 
 ## Installation
 
@@ -43,17 +43,17 @@ The plugin automatically includes FullCalendar dependencies:
 ```json
 {
   "dependencies": {
-    "@fullcalendar/angular": "^6.1.19",
-    "@fullcalendar/adaptive": "^6.1.19",
-    "@fullcalendar/daygrid": "^6.1.19",
-    "@fullcalendar/timegrid": "^6.1.19",
-    "@fullcalendar/list": "^6.1.19",
-    "@fullcalendar/interaction": "^6.1.19",
-    "@fullcalendar/scrollgrid": "^6.1.19",
-    "@fullcalendar/bootstrap5": "^6.1.19",
-    "@fullcalendar/luxon2": "^6.1.19",
-    "@fullcalendar/moment": "^6.1.19",
-    "@fullcalendar/moment-timezone": "^6.1.19"
+    "@fullcalendar/angular": "^6.1.22",
+    "@fullcalendar/adaptive": "^6.1.22",
+    "@fullcalendar/daygrid": "^6.1.22",
+    "@fullcalendar/timegrid": "^6.1.22",
+    "@fullcalendar/list": "^6.1.22",
+    "@fullcalendar/interaction": "^6.1.22",
+    "@fullcalendar/scrollgrid": "^6.1.22",
+    "@fullcalendar/bootstrap5": "^6.1.22",
+    "@fullcalendar/luxon2": "^6.1.22",
+    "@fullcalendar/moment": "^6.1.22",
+    "@fullcalendar/moment-timezone": "^6.1.22"
   }
 }
 ```
@@ -230,7 +230,7 @@ public class CalendarResource {
 ### Technology Stack
 
 - **Backend**: Java 25 LTS, Maven, Guiced (IoC), Vert.x 5
-- **Frontend**: Angular 21, TypeScript, FullCalendar 6.1.19
+- **Frontend**: Angular 21, TypeScript, FullCalendar 6.1.22
 - **Integration**: JWebMP Page Configurators, ServiceLoader SPI
 - **Calendar**: FullCalendar Core with Angular adapter
 - **Plugins**: DayGrid, TimeGrid, List, Interaction, Bootstrap5, Moment, Luxon
@@ -271,17 +271,17 @@ src/main/java/com/jwebmp/plugins/fullcalendar/
 
 ```java
 // Core plugins auto-loaded by PageConfigurator
-@TsDependency(value = "@fullcalendar/angular", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/daygrid", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/timegrid", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/list", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/interaction", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/scrollgrid", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/bootstrap5", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/luxon2", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/moment", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/moment-timezone", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/adaptive", version = "^6.1.19")
+@TsDependency(value = "@fullcalendar/angular", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/daygrid", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/timegrid", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/list", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/interaction", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/scrollgrid", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/bootstrap5", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/luxon2", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/moment", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/moment-timezone", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/adaptive", version = "^6.1.22")
 ```
 
 ### Key Configuration Options
@@ -448,11 +448,11 @@ The plugin is automatically configured when present on the classpath:
 @PluginInformation(
     pluginName = "Full Calendar",
     pluginUniqueName = "full-calendar",
-    pluginVersion = "6.1.19"
+    pluginVersion = "6.1.22"
 )
-@TsDependency(value = "@fullcalendar/angular", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/daygrid", version = "^6.1.19")
-@TsDependency(value = "@fullcalendar/timegrid", version = "^6.1.19")
+@TsDependency(value = "@fullcalendar/angular", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/daygrid", version = "^6.1.22")
+@TsDependency(value = "@fullcalendar/timegrid", version = "^6.1.22")
 public class FullCalendarPageConfigurator implements IPageConfigurator {
     // Auto-loaded via ServiceLoader SPI
 }
@@ -646,8 +646,8 @@ Contributions are welcome! Please follow these guidelines:
 
 | Aspect | Status |
 |--------|--------|
-| **Version** | 6.1.19 / 2.0.0-SNAPSHOT |
-| **FullCalendar** | 6.1.19 |
+| **Version** | 6.1.22 / 2.0.0-SNAPSHOT |
+| **FullCalendar** | 6.1.22 |
 | **Angular** | 12-20 (aligned) |
 | **Java** | 25 LTS (required) |
 | **Build** | Passing |

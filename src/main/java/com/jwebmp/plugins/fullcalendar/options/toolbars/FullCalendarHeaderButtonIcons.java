@@ -47,7 +47,7 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
         fieldVisibility = JsonAutoDetect.Visibility.ANY,
         getterVisibility = JsonAutoDetect.Visibility.NONE,
         setterVisibility = JsonAutoDetect.Visibility.NONE)
-public class FullCalendarHeaderButtonIcons extends JavaScriptPart<FullCalendarHeaderButtonIcons> {
+public class FullCalendarHeaderButtonIcons<J extends FullCalendarHeaderButtonIcons<J>> extends JavaScriptPart<J> {
 
     /**
      * The class name for the previous item icon
@@ -89,9 +89,10 @@ public class FullCalendarHeaderButtonIcons extends JavaScriptPart<FullCalendarHe
      *
      * @return
      */
-    public FullCalendarHeaderButtonIcons setPrev(String prev) {
+    @SuppressWarnings("unchecked")
+    public J setPrev(String prev) {
         this.prev = prev;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -110,9 +111,10 @@ public class FullCalendarHeaderButtonIcons extends JavaScriptPart<FullCalendarHe
      *
      * @return
      */
-    public FullCalendarHeaderButtonIcons setNext(String next) {
+    @SuppressWarnings("unchecked")
+    public J setNext(String next) {
         this.next = next;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -131,9 +133,10 @@ public class FullCalendarHeaderButtonIcons extends JavaScriptPart<FullCalendarHe
      *
      * @return
      */
-    public FullCalendarHeaderButtonIcons setPrevYear(String prevYear) {
+    @SuppressWarnings("unchecked")
+    public J setPrevYear(String prevYear) {
         this.prevYear = prevYear;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -152,8 +155,9 @@ public class FullCalendarHeaderButtonIcons extends JavaScriptPart<FullCalendarHe
      *
      * @return
      */
-    public FullCalendarHeaderButtonIcons setNextYear(String nextYear) {
+    @SuppressWarnings("unchecked")
+    public J setNextYear(String nextYear) {
         this.nextYear = nextYear;
-        return this;
+        return (J) this;
     }
 }

@@ -18,9 +18,9 @@
     <artifactId>full-calendar</artifactId>
     <packaging>jar</packaging>
     <version>2.0.3-SNAPSHOT</version>
-    <name>Full Calendar</name>
+    <name>JWebMP Full Calendar Plugin</name>
     <url>https://github.com/JWebMP/FullCalendar</url>
-    <description>The JWebSwing implementation for the Full Calendar Widget</description>
+    <description>JWebMP plugin for FullCalendar 6.1 (npm @fullcalendar/*; the adaptive and scrollgrid Premium packages need a separate FullCalendar licence): FullCalendar Angular component, typed options, views, events and resources</description>
 
     <dependencies>
 
@@ -71,6 +71,31 @@
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-testCompile</id>
+                        <configuration>
+                            <compilerArgs combine.children="append">
+                                <arg>--add-exports</arg>
+                                <arg>com.jwebmp.core.angular/com.jwebmp.core.base.angular.services.compiler.setup=com.jwebmp.plugins.fullcalendar</arg>
+                            </compilerArgs>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>--add-reads com.jwebmp.plugins.fullcalendar=tools.jackson.databind --add-exports com.jwebmp.core.angular/com.jwebmp.core.base.angular.services.compiler.setup=com.jwebmp.plugins.fullcalendar</argLine>
+                    <systemPropertyVariables>
+                        <jwebmp.outputDirectory>${project.build.directory}/ng-output</jwebmp.outputDirectory>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>guiced.net.maven</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>

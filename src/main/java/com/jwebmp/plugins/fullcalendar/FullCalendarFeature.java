@@ -26,12 +26,12 @@ import com.jwebmp.plugins.fullcalendar.options.*;
  * @version 1.0
  * @since 2013/01/16
  */
-public class FullCalendarFeature extends Feature<FullCalendarFeature, FullCalendarOptions, FullCalendarFeature> {
+public class FullCalendarFeature extends Feature<FullCalendarFeature, FullCalendarOptions<?>, FullCalendarFeature> {
 
     /**
      * The full calendar options list
      */
-    private FullCalendarOptions options;
+    private FullCalendarOptions<?> options;
 
     /**
      * Constructs a new Tooltip ComponentFeatureBase for a component. Adds the tooltip text as the Title attribute to the component
@@ -61,9 +61,9 @@ public class FullCalendarFeature extends Feature<FullCalendarFeature, FullCalend
      * @return
      */
     @Override
-    public FullCalendarOptions getOptions() {
+    public FullCalendarOptions<?> getOptions() {
         if (options == null) {
-            options = new FullCalendarOptions();
+            options = new FullCalendarOptions<>();
         }
         return options;
     }

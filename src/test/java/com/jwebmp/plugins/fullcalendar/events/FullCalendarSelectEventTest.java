@@ -1,31 +1,65 @@
 package com.jwebmp.plugins.fullcalendar.events;
 
-import com.jwebmp.core.base.ajax.*;
-import com.jwebmp.core.base.html.*;
-import org.junit.jupiter.api.*;
+import com.jwebmp.core.base.ajax.AjaxCall;
+import com.jwebmp.core.base.ajax.AjaxResponse;
+import com.jwebmp.core.base.html.DivSimple;
+import org.junit.jupiter.api.Test;
 
-public class FullCalendarSelectEventTest extends FullCalendarSelectEvent {
+import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
+import java.util.concurrent.atomic.AtomicReference;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * A selection of a date range: the browser sends the selection, the handler receives it parsed.
+ */
+class FullCalendarSelectEventTest {
 
     @Test
-    public void testOnCreate() {
-        DivSimple<?> d = new DivSimple<>();
-        FullCalendarSelectEvent e = new FullCalendarSelectEvent() {
-
+    void theHandlerReceivesTheSelectedRangeParsedFromItsStrings() {
+        AtomicReference<FullCalendarSelectEventInfo> received = new AtomicReference<>();
+        FullCalendarSelectEvent event = new FullCalendarSelectEvent() {
             @Override
             public void onSelect(AjaxCall<?> call, AjaxResponse<?> response, FullCalendarSelectEventInfo selectEvent) {
-                System.out.println("Selected");
+                received.set(selectEvent);
             }
         };
-        d.addEvent(e);
+        LinkedHashMap<String, Object> info = new LinkedHashMap<>();
+        info.put("startStr", "2026-05-01T09:00:00");
+        info.put("endStr", "2026-05-01T17:00:00");
+        info.put("allDay", false);
+        AjaxCall<?> call = new AjaxCall<>();
+        call.getUnknownFields().put("infoObj", info);
 
-        System.out.println(d.toString(0));
+        event.onClick(call, new AjaxResponse<>()).await().indefinitely();
 
-        System.out.println(e.renderJavascript());
-        System.out.println(d.renderJavascript());
+        FullCalendarSelectEventInfo selected = received.get();
+        assertNotNull(selected, "the handler was not called");
+        assertEquals(LocalDateTime.of(2026, 5, 1, 9, 0), selected.getStart());
+        assertEquals(LocalDateTime.of(2026, 5, 1, 17, 0), selected.getEnd());
+        assertEquals(Boolean.FALSE, selected.getAllDay());
     }
 
-    @Override
-    public void onSelect(AjaxCall<?> call, AjaxResponse<?> response, FullCalendarSelectEventInfo selectEvent) {
-        System.out.println("selected");
+    @Test
+    void theEventIsAClickEventSoItCanBeAttachedToAComponent() {
+        FullCalendarSelectEvent event = new FullCalendarSelectEvent() {
+            @Override
+            public void onSelect(AjaxCall<?> call, AjaxResponse<?> response, FullCalendarSelectEventInfo selectEvent) {}
+        };
+        DivSimple<?> div = new DivSimple<>();
+
+        div.addEvent(event);
+
+        assertTrue(div.getEvents().contains(event));
+    }
+
+    @Test
+    void theInfoSettersChain() {
+        FullCalendarSelectEventInfo<?> info = new FullCalendarSelectEventInfo<>().setStartStr("s").setEndStr("e").setAllDay(true);
+
+        assertEquals("s", info.getStartStr());
+        assertEquals("e", info.getEndStr());
+        assertTrue(info.getAllDay());
     }
 }

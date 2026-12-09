@@ -14,13 +14,20 @@ import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.
 public abstract class FullCalendarSelectEvent extends ClickAdapter<FullCalendarSelectEvent> {
     public FullCalendarSelectEvent() {}
 
+    /**
+     * Called when a range of dates is selected on the calendar.
+     *
+     * @param call the call that carries the selection
+     * @param response the response to add results to
+     * @param selectEvent the selected range
+     */
     public abstract void onSelect(AjaxCall<?> call, AjaxResponse<?> response, FullCalendarSelectEventInfo selectEvent);
 
     @Override
     public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response) {
         LinkedHashMap map = (LinkedHashMap) call.getUnknownFields().get("infoObj");
         ObjectMapper mapper = IGuiceContext.get(DefaultObjectMapper);
-        FullCalendarSelectEventInfo el = mapper.convertValue(map, FullCalendarSelectEventInfo.class);
+        FullCalendarSelectEventInfo<?> el = mapper.convertValue(map, FullCalendarSelectEventInfo.class);
         el.updateDates();
         onSelect(call, response, el);
         return Uni.createFrom().voidItem();

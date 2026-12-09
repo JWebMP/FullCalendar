@@ -14,6 +14,14 @@ import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.
 public abstract class FullCalendarEventResizeEvent extends ClickAdapter<FullCalendarEventResizeEvent> {
     public FullCalendarEventResizeEvent() {}
 
+    /**
+     * Called when an event of the calendar is resized.
+     *
+     * @param call the call that carries the resize
+     * @param response the response to add results to
+     * @param oldEvent the event before the resize
+     * @param selectEvent the event after the resize
+     */
     public abstract void onEventResize(
             AjaxCall<?> call,
             AjaxResponse<?> response,
@@ -27,8 +35,8 @@ public abstract class FullCalendarEventResizeEvent extends ClickAdapter<FullCale
         LinkedHashMap<String, String> info2 = (LinkedHashMap<String, String>) map.get("oldEvent");
 
         ObjectMapper mapper = IGuiceContext.get(DefaultObjectMapper);
-        FullCalendarEventInfo el = mapper.convertValue(info, FullCalendarEventInfo.class);
-        FullCalendarEventInfo el2 = mapper.convertValue(info2, FullCalendarEventInfo.class);
+        FullCalendarEventInfo<?> el = mapper.convertValue(info, FullCalendarEventInfo.class);
+        FullCalendarEventInfo<?> el2 = mapper.convertValue(info2, FullCalendarEventInfo.class);
         el.updateDates();
         el2.updateDates();
         onEventResize(call, response, el2, el);

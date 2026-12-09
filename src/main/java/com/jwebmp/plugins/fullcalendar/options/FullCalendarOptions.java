@@ -51,15 +51,15 @@ import java.util.*;
         fieldVisibility = JsonAutoDetect.Visibility.ANY,
         getterVisibility = JsonAutoDetect.Visibility.NONE,
         setterVisibility = JsonAutoDetect.Visibility.NONE)
-public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> implements IDataComponent {
+public class FullCalendarOptions<J extends FullCalendarOptions<J>> extends JavaScriptPart<J> implements IDataComponent {
     /**
      * The header
      */
-    private FullCalendarHeaderToolBarOptions headerToolbar;
+    private FullCalendarHeaderToolBarOptions<?> headerToolbar;
     /**
      * The footer
      */
-    private FullCalendarHeaderToolBarOptions footerToolbar;
+    private FullCalendarHeaderToolBarOptions<?> footerToolbar;
 
     /**
      * can click day/week names to navigate views
@@ -156,18 +156,18 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
     /**
      * Text that will be displayed on buttons of the headerToolbar/footerToolbar.
      */
-    private FullCalendarHeaderButtonText buttonText;
+    private FullCalendarHeaderButtonText<?> buttonText;
     /**
      * Icons that will be displayed in buttons of the headerToolbar/footerToolbar.
      * This setting only takes affect when themeSystem is 'standard'. If you want to change icons when themeSystem is 'bootstrap', use bootstrapFontAwesome instead.
      */
-    private FullCalendarHeaderButtonIcons buttonIcons;
+    private FullCalendarHeaderButtonIcons<?> buttonIcons;
 
     /**
      * Icons that will be displayed in buttons of the headerToolbar/footerToolbar.
      * This setting only takes affect when themeSystem is 'standard'. If you want to change icons when themeSystem is 'bootstrap', use bootstrapFontAwesome instead.
      */
-    private FullCalendarHeaderButtonIcons bootstrapFontAwesome;
+    private FullCalendarHeaderButtonIcons<?> bootstrapFontAwesome;
 
     private String height;
     private String contentHeight;
@@ -193,9 +193,9 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      *
      * @return
      */
-    public FullCalendarHeaderToolBarOptions getHeaderToolbar() {
+    public FullCalendarHeaderToolBarOptions<?> getHeaderToolbar() {
         if (headerToolbar == null) {
-            headerToolbar = new FullCalendarHeaderToolBarOptions();
+            headerToolbar = new FullCalendarHeaderToolBarOptions<>();
         }
         return headerToolbar;
     }
@@ -206,9 +206,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param headerToolbar
      * @return
      */
-    public FullCalendarOptions setHeaderToolbar(FullCalendarHeaderToolBarOptions headerToolbar) {
+    @SuppressWarnings("unchecked")
+    public J setHeaderToolbar(FullCalendarHeaderToolBarOptions<?> headerToolbar) {
         this.headerToolbar = headerToolbar;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -216,9 +217,9 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      *
      * @return
      */
-    public FullCalendarHeaderToolBarOptions getFooterToolbar() {
+    public FullCalendarHeaderToolBarOptions<?> getFooterToolbar() {
         if (footerToolbar == null) {
-            footerToolbar = new FullCalendarHeaderToolBarOptions();
+            footerToolbar = new FullCalendarHeaderToolBarOptions<>();
         }
         return footerToolbar;
     }
@@ -229,9 +230,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param footerToolbar
      * @return
      */
-    public FullCalendarOptions setFooterToolbar(FullCalendarHeaderToolBarOptions footerToolbar) {
+    @SuppressWarnings("unchecked")
+    public J setFooterToolbar(FullCalendarHeaderToolBarOptions<?> footerToolbar) {
         this.footerToolbar = footerToolbar;
-        return this;
+        return (J) this;
     }
 
     @NotNull
@@ -262,9 +264,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param events
      * @return
      */
-    public FullCalendarOptions setEvents(FullCalendarEventsList events) {
+    @SuppressWarnings("unchecked")
+    public J setEvents(FullCalendarEventsList events) {
         this.events = events;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -282,9 +285,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param navLinks
      * @return
      */
-    public FullCalendarOptions setNavLinks(Boolean navLinks) {
+    @SuppressWarnings("unchecked")
+    public J setNavLinks(Boolean navLinks) {
         this.navLinks = navLinks;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -302,9 +306,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param editable
      * @return
      */
-    public FullCalendarOptions setEditable(Boolean editable) {
+    @SuppressWarnings("unchecked")
+    public J setEditable(Boolean editable) {
         this.editable = editable;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -325,9 +330,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param views
      * @return
      */
-    public FullCalendarOptions setViews(FullCalendarViews views) {
+    @SuppressWarnings("unchecked")
+    public J setViews(FullCalendarViews views) {
         this.views = views;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -347,9 +353,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param initialView The view name as a String
      * @return
      */
-    public FullCalendarOptions setInitialView(String initialView) {
+    @SuppressWarnings("unchecked")
+    public J setInitialView(String initialView) {
         this.initialView = initialView;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -359,11 +366,12 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param initialView A FullCalendarView object with type configuration
      * @return
      */
-    public FullCalendarOptions setInitialView(FullCalendarView<?> initialView) {
+    @SuppressWarnings("unchecked")
+    public J setInitialView(FullCalendarView<?> initialView) {
         if (initialView != null && initialView.getType() != null) {
             this.initialView = initialView.getType().toString();
         }
-        return this;
+        return (J) this;
     }
 
     /**
@@ -381,9 +389,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param locale
      * @return
      */
-    public FullCalendarOptions setLocale(String locale) {
+    @SuppressWarnings("unchecked")
+    public J setLocale(String locale) {
         this.locale = locale;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -401,9 +410,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param locales
      * @return
      */
-    public FullCalendarOptions setLocales(List<String> locales) {
+    @SuppressWarnings("unchecked")
+    public J setLocales(List<String> locales) {
         this.locales = locales;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -421,9 +431,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param timeZone
      * @return
      */
-    public FullCalendarOptions setTimeZone(String timeZone) {
+    @SuppressWarnings("unchecked")
+    public J setTimeZone(String timeZone) {
         this.timeZone = timeZone;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -441,9 +452,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param direction
      * @return
      */
-    public FullCalendarOptions setDirection(String direction) {
+    @SuppressWarnings("unchecked")
+    public J setDirection(String direction) {
         this.direction = direction;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -461,9 +473,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param firstDay
      * @return
      */
-    public FullCalendarOptions setFirstDay(Integer firstDay) {
+    @SuppressWarnings("unchecked")
+    public J setFirstDay(Integer firstDay) {
         this.firstDay = firstDay;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -481,9 +494,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param defaultAllDayEventDuration
      * @return
      */
-    public FullCalendarOptions setDefaultAllDayEventDuration(String defaultAllDayEventDuration) {
+    @SuppressWarnings("unchecked")
+    public J setDefaultAllDayEventDuration(String defaultAllDayEventDuration) {
         this.defaultAllDayEventDuration = defaultAllDayEventDuration;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -501,9 +515,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param defaultTimedEventDuration
      * @return
      */
-    public FullCalendarOptions setDefaultTimedEventDuration(String defaultTimedEventDuration) {
+    @SuppressWarnings("unchecked")
+    public J setDefaultTimedEventDuration(String defaultTimedEventDuration) {
         this.defaultTimedEventDuration = defaultTimedEventDuration;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -521,9 +536,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param defaultAllDay
      * @return
      */
-    public FullCalendarOptions setDefaultAllDay(Boolean defaultAllDay) {
+    @SuppressWarnings("unchecked")
+    public J setDefaultAllDay(Boolean defaultAllDay) {
         this.defaultAllDay = defaultAllDay;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -541,9 +557,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param now
      * @return
      */
-    public FullCalendarOptions setNow(String now) {
+    @SuppressWarnings("unchecked")
+    public J setNow(String now) {
         this.now = now;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -564,9 +581,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param titleFormat
      * @return
      */
-    public FullCalendarOptions setTitleFormat(FullCalendarTitleFormat titleFormat) {
+    @SuppressWarnings("unchecked")
+    public J setTitleFormat(FullCalendarTitleFormat titleFormat) {
         this.titleFormat = titleFormat;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -588,9 +606,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param titleRangeSeparator
      * @return
      */
-    public FullCalendarOptions setTitleRangeSeparator(String titleRangeSeparator) {
+    @SuppressWarnings("unchecked")
+    public J setTitleRangeSeparator(String titleRangeSeparator) {
         this.titleRangeSeparator = titleRangeSeparator;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -598,9 +617,9 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      *
      * @return
      */
-    public FullCalendarHeaderButtonText getButtonText() {
+    public FullCalendarHeaderButtonText<?> getButtonText() {
         if (buttonText == null) {
-            buttonText = new FullCalendarHeaderButtonText();
+            buttonText = new FullCalendarHeaderButtonText<>();
         }
         return buttonText;
     }
@@ -611,9 +630,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param buttonText
      * @return
      */
-    public FullCalendarOptions setButtonText(FullCalendarHeaderButtonText buttonText) {
+    @SuppressWarnings("unchecked")
+    public J setButtonText(FullCalendarHeaderButtonText<?> buttonText) {
         this.buttonText = buttonText;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -622,9 +642,9 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      *
      * @return
      */
-    public FullCalendarHeaderButtonIcons getButtonIcons() {
+    public FullCalendarHeaderButtonIcons<?> getButtonIcons() {
         if (buttonIcons == null) {
-            buttonIcons = new FullCalendarHeaderButtonIcons();
+            buttonIcons = new FullCalendarHeaderButtonIcons<>();
         }
         return buttonIcons;
     }
@@ -636,9 +656,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param buttonIcons
      * @return
      */
-    public FullCalendarOptions setButtonIcons(FullCalendarHeaderButtonIcons buttonIcons) {
+    @SuppressWarnings("unchecked")
+    public J setButtonIcons(FullCalendarHeaderButtonIcons<?> buttonIcons) {
         this.buttonIcons = buttonIcons;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -647,9 +668,9 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      *
      * @return
      */
-    public FullCalendarHeaderButtonIcons getBootstrapFontAwesome() {
+    public FullCalendarHeaderButtonIcons<?> getBootstrapFontAwesome() {
         if (bootstrapFontAwesome == null) {
-            bootstrapFontAwesome = new FullCalendarHeaderButtonIcons();
+            bootstrapFontAwesome = new FullCalendarHeaderButtonIcons<>();
         }
         return bootstrapFontAwesome;
     }
@@ -661,9 +682,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param bootstrapFontAwesome
      * @return
      */
-    public FullCalendarOptions setBootstrapFontAwesome(FullCalendarHeaderButtonIcons bootstrapFontAwesome) {
+    @SuppressWarnings("unchecked")
+    public J setBootstrapFontAwesome(FullCalendarHeaderButtonIcons<?> bootstrapFontAwesome) {
         this.bootstrapFontAwesome = bootstrapFontAwesome;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -695,9 +717,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param themeSystem
      * @return
      */
-    public FullCalendarOptions setThemeSystem(String themeSystem) {
+    @SuppressWarnings("unchecked")
+    public J setThemeSystem(String themeSystem) {
         this.themeSystem = themeSystem;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -719,9 +742,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param height
      * @return
      */
-    public FullCalendarOptions setHeight(String height) {
+    @SuppressWarnings("unchecked")
+    public J setHeight(String height) {
         this.height = height;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -743,9 +767,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param contentHeight
      * @return
      */
-    public FullCalendarOptions setContentHeight(String contentHeight) {
+    @SuppressWarnings("unchecked")
+    public J setContentHeight(String contentHeight) {
         this.contentHeight = contentHeight;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -767,9 +792,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param aspectRatio
      * @return
      */
-    public FullCalendarOptions setAspectRatio(Double aspectRatio) {
+    @SuppressWarnings("unchecked")
+    public J setAspectRatio(Double aspectRatio) {
         this.aspectRatio = aspectRatio;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -791,9 +817,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param expandRows
      * @return
      */
-    public FullCalendarOptions setExpandRows(Boolean expandRows) {
+    @SuppressWarnings("unchecked")
+    public J setExpandRows(Boolean expandRows) {
         this.expandRows = expandRows;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -815,9 +842,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param handleWindowResize
      * @return
      */
-    public FullCalendarOptions setHandleWindowResize(Boolean handleWindowResize) {
+    @SuppressWarnings("unchecked")
+    public J setHandleWindowResize(Boolean handleWindowResize) {
         this.handleWindowResize = handleWindowResize;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -839,9 +867,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param windowResizeDelay
      * @return
      */
-    public FullCalendarOptions setWindowResizeDelay(Integer windowResizeDelay) {
+    @SuppressWarnings("unchecked")
+    public J setWindowResizeDelay(Integer windowResizeDelay) {
         this.windowResizeDelay = windowResizeDelay;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -867,9 +896,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param stickyHeaderDates
      * @return
      */
-    public FullCalendarOptions setStickyHeaderDates(Boolean stickyHeaderDates) {
+    @SuppressWarnings("unchecked")
+    public J setStickyHeaderDates(Boolean stickyHeaderDates) {
         this.stickyHeaderDates = stickyHeaderDates;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -899,9 +929,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param stickyFooterScrollbar
      * @return
      */
-    public FullCalendarOptions setStickyFooterScrollbar(Boolean stickyFooterScrollbar) {
+    @SuppressWarnings("unchecked")
+    public J setStickyFooterScrollbar(Boolean stickyFooterScrollbar) {
         this.stickyFooterScrollbar = stickyFooterScrollbar;
-        return this;
+        return (J) this;
     }
 
     private Boolean fixedWeekCount;
@@ -926,9 +957,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param fixedWeekCount
      * @return
      */
-    public FullCalendarOptions setFixedWeekCount(Boolean fixedWeekCount) {
+    @SuppressWarnings("unchecked")
+    public J setFixedWeekCount(Boolean fixedWeekCount) {
         this.fixedWeekCount = fixedWeekCount;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -950,9 +982,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param showNonCurrentDates
      * @return
      */
-    public FullCalendarOptions setShowNonCurrentDates(Boolean showNonCurrentDates) {
+    @SuppressWarnings("unchecked")
+    public J setShowNonCurrentDates(Boolean showNonCurrentDates) {
         this.showNonCurrentDates = showNonCurrentDates;
-        return this;
+        return (J) this;
     }
 
     private FullCalendarTitleFormatTypes listDayFormat;
@@ -973,9 +1006,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param listDayFormat
      * @return
      */
-    public FullCalendarOptions setListDayFormat(FullCalendarTitleFormatTypes listDayFormat) {
+    @SuppressWarnings("unchecked")
+    public J setListDayFormat(FullCalendarTitleFormatTypes listDayFormat) {
         this.listDayFormat = listDayFormat;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -993,9 +1027,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param listDaySideFormat
      * @return
      */
-    public FullCalendarOptions setListDaySideFormat(FullCalendarTitleFormatTypes listDaySideFormat) {
+    @SuppressWarnings("unchecked")
+    public J setListDaySideFormat(FullCalendarTitleFormatTypes listDaySideFormat) {
         this.listDaySideFormat = listDaySideFormat;
-        return this;
+        return (J) this;
     }
 
     private Integer eventMinHeight;
@@ -1022,9 +1057,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param eventMinHeight
      * @return
      */
-    public FullCalendarOptions setEventMinHeight(Integer eventMinHeight) {
+    @SuppressWarnings("unchecked")
+    public J setEventMinHeight(Integer eventMinHeight) {
         this.eventMinHeight = eventMinHeight;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1046,9 +1082,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param eventShortHeight
      * @return
      */
-    public FullCalendarOptions setEventShortHeight(Integer eventShortHeight) {
+    @SuppressWarnings("unchecked")
+    public J setEventShortHeight(Integer eventShortHeight) {
         this.eventShortHeight = eventShortHeight;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1074,9 +1111,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param slotEventOverlap
      * @return
      */
-    public FullCalendarOptions setSlotEventOverlap(Boolean slotEventOverlap) {
+    @SuppressWarnings("unchecked")
+    public J setSlotEventOverlap(Boolean slotEventOverlap) {
         this.slotEventOverlap = slotEventOverlap;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1098,9 +1136,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param allDaySlot
      * @return
      */
-    public FullCalendarOptions setAllDaySlot(Boolean allDaySlot) {
+    @SuppressWarnings("unchecked")
+    public J setAllDaySlot(Boolean allDaySlot) {
         this.allDaySlot = allDaySlot;
-        return this;
+        return (J) this;
     }
 
     private String resourceGroupField;
@@ -1125,9 +1164,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param resourceGroupField
      * @return
      */
-    public FullCalendarOptions setResourceGroupField(String resourceGroupField) {
+    @SuppressWarnings("unchecked")
+    public J setResourceGroupField(String resourceGroupField) {
         this.resourceGroupField = resourceGroupField;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1149,9 +1189,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param resourceAreaWidth
      * @return
      */
-    public FullCalendarOptions setResourceAreaWidth(String resourceAreaWidth) {
+    @SuppressWarnings("unchecked")
+    public J setResourceAreaWidth(String resourceAreaWidth) {
         this.resourceAreaWidth = resourceAreaWidth;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1173,9 +1214,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param resourceAreaColumns
      * @return
      */
-    public FullCalendarOptions setResourceAreaColumns(List<FullCalendarResourceAreaColumn> resourceAreaColumns) {
+    @SuppressWarnings("unchecked")
+    public J setResourceAreaColumns(List<FullCalendarResourceAreaColumn> resourceAreaColumns) {
         this.resourceAreaColumns = resourceAreaColumns;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1197,9 +1239,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param resourcesInitiallyExpanded
      * @return
      */
-    public FullCalendarOptions setResourcesInitiallyExpanded(Boolean resourcesInitiallyExpanded) {
+    @SuppressWarnings("unchecked")
+    public J setResourcesInitiallyExpanded(Boolean resourcesInitiallyExpanded) {
         this.resourcesInitiallyExpanded = resourcesInitiallyExpanded;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1221,9 +1264,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param slotMinWidth
      * @return
      */
-    public FullCalendarOptions setSlotMinWidth(Integer slotMinWidth) {
+    @SuppressWarnings("unchecked")
+    public J setSlotMinWidth(Integer slotMinWidth) {
         this.slotMinWidth = slotMinWidth;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1245,9 +1289,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param eventMinWidth
      * @return
      */
-    public FullCalendarOptions setEventMinWidth(Integer eventMinWidth) {
+    @SuppressWarnings("unchecked")
+    public J setEventMinWidth(Integer eventMinWidth) {
         this.eventMinWidth = eventMinWidth;
-        return this;
+        return (J) this;
     }
 
     private Boolean datesAboveResources;
@@ -1271,9 +1316,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param datesAboveResources
      * @return
      */
-    public FullCalendarOptions setDatesAboveResources(Boolean datesAboveResources) {
+    @SuppressWarnings("unchecked")
+    public J setDatesAboveResources(Boolean datesAboveResources) {
         this.datesAboveResources = datesAboveResources;
-        return this;
+        return (J) this;
     }
 
     private FullCalendarViewDuration duration;
@@ -1295,9 +1341,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param duration
      * @return
      */
-    public FullCalendarOptions setDuration(FullCalendarViewDuration duration) {
+    @SuppressWarnings("unchecked")
+    public J setDuration(FullCalendarViewDuration duration) {
         this.duration = duration;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1315,9 +1362,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param visibleRange
      * @return
      */
-    public FullCalendarOptions setVisibleRange(FullCalendarVisibleRange visibleRange) {
+    @SuppressWarnings("unchecked")
+    public J setVisibleRange(FullCalendarVisibleRange visibleRange) {
         this.visibleRange = visibleRange;
-        return this;
+        return (J) this;
     }
 
     private Boolean weekends;
@@ -1325,11 +1373,11 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
     private Boolean dayHeaders;
     private FullCalendarTitleFormat dayHeaderFormat;
     private Integer dayMinWidth;
-    private FullCalendarTimeSlot slotDuration;
-    private FullCalendarTimeSlot slotLabelInterval;
+    private FullCalendarTimeSlot<?> slotDuration;
+    private FullCalendarTimeSlot<?> slotLabelInterval;
     private FullCalendarTitleFormat slotLabelFormat;
-    private FullCalendarTimeSlot slotMinTime;
-    private FullCalendarTimeSlot slotMaxTime;
+    private FullCalendarTimeSlot<?> slotMinTime;
+    private FullCalendarTimeSlot<?> slotMaxTime;
     private LocalDateTime scrollTime;
     private Boolean scrollTimeReset;
 
@@ -1348,9 +1396,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param dayCount
      * @return
      */
-    public FullCalendarOptions setDayCount(Integer dayCount) {
+    @SuppressWarnings("unchecked")
+    public J setDayCount(Integer dayCount) {
         this.dayCount = dayCount;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1372,9 +1421,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param weekends
      * @return
      */
-    public FullCalendarOptions setWeekends(Boolean weekends) {
+    @SuppressWarnings("unchecked")
+    public J setWeekends(Boolean weekends) {
         this.weekends = weekends;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1408,9 +1458,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param hiddenDays
      * @return
      */
-    public FullCalendarOptions setHiddenDays(Set<Integer> hiddenDays) {
+    @SuppressWarnings("unchecked")
+    public J setHiddenDays(Set<Integer> hiddenDays) {
         this.hiddenDays = hiddenDays;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1436,9 +1487,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param dayHeaders
      * @return
      */
-    public FullCalendarOptions setDayHeaders(Boolean dayHeaders) {
+    @SuppressWarnings("unchecked")
+    public J setDayHeaders(Boolean dayHeaders) {
         this.dayHeaders = dayHeaders;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1480,9 +1532,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param dayHeaderFormat
      * @return
      */
-    public FullCalendarOptions setDayHeaderFormat(FullCalendarTitleFormat dayHeaderFormat) {
+    @SuppressWarnings("unchecked")
+    public J setDayHeaderFormat(FullCalendarTitleFormat dayHeaderFormat) {
         this.dayHeaderFormat = dayHeaderFormat;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1508,9 +1561,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param dayMinWidth
      * @return
      */
-    public FullCalendarOptions setDayMinWidth(Integer dayMinWidth) {
+    @SuppressWarnings("unchecked")
+    public J setDayMinWidth(Integer dayMinWidth) {
         this.dayMinWidth = dayMinWidth;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1520,7 +1574,7 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      *
      * @return
      */
-    public FullCalendarTimeSlot getSlotDuration() {
+    public FullCalendarTimeSlot<?> getSlotDuration() {
         return slotDuration;
     }
 
@@ -1532,9 +1586,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param slotDuration
      * @return
      */
-    public FullCalendarOptions setSlotDuration(FullCalendarTimeSlot slotDuration) {
+    @SuppressWarnings("unchecked")
+    public J setSlotDuration(FullCalendarTimeSlot<?> slotDuration) {
         this.slotDuration = slotDuration;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1546,7 +1601,7 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      *
      * @return
      */
-    public FullCalendarTimeSlot getSlotLabelInterval() {
+    public FullCalendarTimeSlot<?> getSlotLabelInterval() {
         return slotLabelInterval;
     }
 
@@ -1560,9 +1615,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param slotLabelInterval
      * @return
      */
-    public FullCalendarOptions setSlotLabelInterval(FullCalendarTimeSlot slotLabelInterval) {
+    @SuppressWarnings("unchecked")
+    public J setSlotLabelInterval(FullCalendarTimeSlot<?> slotLabelInterval) {
         this.slotLabelInterval = slotLabelInterval;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1616,9 +1672,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param slotLabelFormat
      * @return
      */
-    public FullCalendarOptions setSlotLabelFormat(FullCalendarTitleFormat slotLabelFormat) {
+    @SuppressWarnings("unchecked")
+    public J setSlotLabelFormat(FullCalendarTitleFormat slotLabelFormat) {
         this.slotLabelFormat = slotLabelFormat;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1632,7 +1689,7 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      *
      * @return
      */
-    public FullCalendarTimeSlot getSlotMinTime() {
+    public FullCalendarTimeSlot<?> getSlotMinTime() {
         return slotMinTime;
     }
 
@@ -1648,9 +1705,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param slotMinTime
      * @return
      */
-    public FullCalendarOptions setSlotMinTime(FullCalendarTimeSlot slotMinTime) {
+    @SuppressWarnings("unchecked")
+    public J setSlotMinTime(FullCalendarTimeSlot<?> slotMinTime) {
         this.slotMinTime = slotMinTime;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1664,7 +1722,7 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      *
      * @return
      */
-    public FullCalendarTimeSlot getSlotMaxTime() {
+    public FullCalendarTimeSlot<?> getSlotMaxTime() {
         return slotMaxTime;
     }
 
@@ -1680,9 +1738,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param slotMaxTime
      * @return
      */
-    public FullCalendarOptions setSlotMaxTime(FullCalendarTimeSlot slotMaxTime) {
+    @SuppressWarnings("unchecked")
+    public J setSlotMaxTime(FullCalendarTimeSlot<?> slotMaxTime) {
         this.slotMaxTime = slotMaxTime;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1712,9 +1771,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param scrollTime
      * @return
      */
-    public FullCalendarOptions setScrollTime(LocalDateTime scrollTime) {
+    @SuppressWarnings("unchecked")
+    public J setScrollTime(LocalDateTime scrollTime) {
         this.scrollTime = scrollTime;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1740,9 +1800,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param scrollTimeReset
      * @return
      */
-    public FullCalendarOptions setScrollTimeReset(Boolean scrollTimeReset) {
+    @SuppressWarnings("unchecked")
+    public J setScrollTimeReset(Boolean scrollTimeReset) {
         this.scrollTimeReset = scrollTimeReset;
-        return this;
+        return (J) this;
     }
 
     private LocalDate initialDate;
@@ -1775,9 +1836,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param initialDate
      * @return
      */
-    public FullCalendarOptions setInitialDate(LocalDate initialDate) {
+    @SuppressWarnings("unchecked")
+    public J setInitialDate(LocalDate initialDate) {
         this.initialDate = initialDate;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1811,9 +1873,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param validRange
      * @return
      */
-    public FullCalendarOptions setValidRange(FullCalendarVisibleRange validRange) {
+    @SuppressWarnings("unchecked")
+    public J setValidRange(FullCalendarVisibleRange validRange) {
         this.validRange = validRange;
-        return this;
+        return (J) this;
     }
 
     private Boolean weekNumbers;
@@ -1849,9 +1912,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param weekNumbers
      * @return
      */
-    public FullCalendarOptions setWeekNumbers(Boolean weekNumbers) {
+    @SuppressWarnings("unchecked")
+    public J setWeekNumbers(Boolean weekNumbers) {
         this.weekNumbers = weekNumbers;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1887,9 +1951,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param weekNumberCalculation
      * @return
      */
-    public FullCalendarOptions setWeekNumberCalculation(String weekNumberCalculation) {
+    @SuppressWarnings("unchecked")
+    public J setWeekNumberCalculation(String weekNumberCalculation) {
         this.weekNumberCalculation = weekNumberCalculation;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1919,9 +1984,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param weekText
      * @return
      */
-    public FullCalendarOptions setWeekText(String weekText) {
+    @SuppressWarnings("unchecked")
+    public J setWeekText(String weekText) {
         this.weekText = weekText;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1943,9 +2009,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param weekTextLong
      * @return
      */
-    public FullCalendarOptions setWeekTextLong(String weekTextLong) {
+    @SuppressWarnings("unchecked")
+    public J setWeekTextLong(String weekTextLong) {
         this.weekTextLong = weekTextLong;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -1983,9 +2050,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param weekNumberFormat
      * @return
      */
-    public FullCalendarOptions setWeekNumberFormat(FullCalendarTitleFormat weekNumberFormat) {
+    @SuppressWarnings("unchecked")
+    public J setWeekNumberFormat(FullCalendarTitleFormat weekNumberFormat) {
         this.weekNumberFormat = weekNumberFormat;
-        return this;
+        return (J) this;
     }
 
     private Boolean nowIndicator;
@@ -2017,9 +2085,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param nowIndicator
      * @return
      */
-    public FullCalendarOptions setNowIndicator(Boolean nowIndicator) {
+    @SuppressWarnings("unchecked")
+    public J setNowIndicator(Boolean nowIndicator) {
         this.nowIndicator = nowIndicator;
-        return this;
+        return (J) this;
     }
 
     private List<FullCalendarBusinessHours> businessHours;
@@ -2039,9 +2108,16 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
         return businessHours;
     }
 
-    public FullCalendarOptions setBusinessHours(List<FullCalendarBusinessHours> businessHours) {
+    /**
+     * Sets the business hours.
+     *
+     * @param businessHours the new business hours
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setBusinessHours(List<FullCalendarBusinessHours> businessHours) {
         this.businessHours = businessHours;
-        return this;
+        return (J) this;
     }
 
     private Boolean eventStartEditable;
@@ -2092,9 +2168,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param longPressDelay
      * @return
      */
-    public FullCalendarOptions setLongPressDelay(Integer longPressDelay) {
+    @SuppressWarnings("unchecked")
+    public J setLongPressDelay(Integer longPressDelay) {
         this.longPressDelay = longPressDelay;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2124,9 +2201,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param eventLongPressDelay
      * @return
      */
-    public FullCalendarOptions setEventLongPressDelay(Integer eventLongPressDelay) {
+    @SuppressWarnings("unchecked")
+    public J setEventLongPressDelay(Integer eventLongPressDelay) {
         this.eventLongPressDelay = eventLongPressDelay;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2156,9 +2234,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param selectLongPressDelay
      * @return
      */
-    public FullCalendarOptions setSelectLongPressDelay(Integer selectLongPressDelay) {
+    @SuppressWarnings("unchecked")
+    public J setSelectLongPressDelay(Integer selectLongPressDelay) {
         this.selectLongPressDelay = selectLongPressDelay;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2188,9 +2267,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param eventStartEditable
      * @return
      */
-    public FullCalendarOptions setEventStartEditable(Boolean eventStartEditable) {
+    @SuppressWarnings("unchecked")
+    public J setEventStartEditable(Boolean eventStartEditable) {
         this.eventStartEditable = eventStartEditable;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2216,9 +2296,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param eventResizableFromStart
      * @return
      */
-    public FullCalendarOptions setEventResizableFromStart(Boolean eventResizableFromStart) {
+    @SuppressWarnings("unchecked")
+    public J setEventResizableFromStart(Boolean eventResizableFromStart) {
         this.eventResizableFromStart = eventResizableFromStart;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2248,9 +2329,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param eventDurationEditable
      * @return
      */
-    public FullCalendarOptions setEventDurationEditable(Boolean eventDurationEditable) {
+    @SuppressWarnings("unchecked")
+    public J setEventDurationEditable(Boolean eventDurationEditable) {
         this.eventDurationEditable = eventDurationEditable;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2284,9 +2366,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param eventResourceEditable
      * @return
      */
-    public FullCalendarOptions setEventResourceEditable(Boolean eventResourceEditable) {
+    @SuppressWarnings("unchecked")
+    public J setEventResourceEditable(Boolean eventResourceEditable) {
         this.eventResourceEditable = eventResourceEditable;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2312,9 +2395,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param droppable
      * @return
      */
-    public FullCalendarOptions setDroppable(Boolean droppable) {
+    @SuppressWarnings("unchecked")
+    public J setDroppable(Boolean droppable) {
         this.droppable = droppable;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2336,9 +2420,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param eventDragMinDistance
      * @return
      */
-    public FullCalendarOptions setEventDragMinDistance(Integer eventDragMinDistance) {
+    @SuppressWarnings("unchecked")
+    public J setEventDragMinDistance(Integer eventDragMinDistance) {
         this.eventDragMinDistance = eventDragMinDistance;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2364,9 +2449,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param dragRevertDuration
      * @return
      */
-    public FullCalendarOptions setDragRevertDuration(Integer dragRevertDuration) {
+    @SuppressWarnings("unchecked")
+    public J setDragRevertDuration(Integer dragRevertDuration) {
         this.dragRevertDuration = dragRevertDuration;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2392,9 +2478,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param dragScroll
      * @return
      */
-    public FullCalendarOptions setDragScroll(Boolean dragScroll) {
+    @SuppressWarnings("unchecked")
+    public J setDragScroll(Boolean dragScroll) {
         this.dragScroll = dragScroll;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2420,9 +2507,10 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param snapDuration
      * @return
      */
-    public FullCalendarOptions setSnapDuration(String snapDuration) {
+    @SuppressWarnings("unchecked")
+    public J setSnapDuration(String snapDuration) {
         this.snapDuration = snapDuration;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2452,64 +2540,125 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * @param allDayMaintainDuration
      * @return
      */
-    public FullCalendarOptions setAllDayMaintainDuration(Boolean allDayMaintainDuration) {
+    @SuppressWarnings("unchecked")
+    public J setAllDayMaintainDuration(Boolean allDayMaintainDuration) {
         this.allDayMaintainDuration = allDayMaintainDuration;
-        return this;
+        return (J) this;
     }
 
     private String schedulerLicenseKey;
 
+    /**
+     * Returns the scheduler license key.
+     *
+     * @return the scheduler license key, null when it was not set
+     */
     public String getSchedulerLicenseKey() {
         return schedulerLicenseKey;
     }
 
-    public FullCalendarOptions setSchedulerLicenseKey(String schedulerLicenseKey) {
+    /**
+     * Sets the scheduler license key.
+     *
+     * @param schedulerLicenseKey the new scheduler license key
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setSchedulerLicenseKey(String schedulerLicenseKey) {
         this.schedulerLicenseKey = schedulerLicenseKey;
-        return this;
+        return (J) this;
     }
 
     private Integer eventMaxStack;
 
+    /**
+     * Returns the event max stack.
+     *
+     * @return the event max stack, null when it was not set
+     */
     public Integer getEventMaxStack() {
         return eventMaxStack;
     }
 
-    public FullCalendarOptions setEventMaxStack(Integer eventMaxStack) {
+    /**
+     * Sets the event max stack.
+     *
+     * @param eventMaxStack the new event max stack
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventMaxStack(Integer eventMaxStack) {
         this.eventMaxStack = eventMaxStack;
-        return this;
+        return (J) this;
     }
 
     private String resourceOrder;
 
+    /**
+     * Returns the resource order.
+     *
+     * @return the resource order, null when it was not set
+     */
     public String getResourceOrder() {
         return resourceOrder;
     }
 
-    public FullCalendarOptions setResourceOrder(String resourceOrder) {
+    /**
+     * Sets the resource order.
+     *
+     * @param resourceOrder the new resource order
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setResourceOrder(String resourceOrder) {
         this.resourceOrder = resourceOrder;
-        return this;
+        return (J) this;
     }
 
     private String resourceAreaHeaderContent;
 
+    /**
+     * Returns the resource area header content.
+     *
+     * @return the resource area header content, null when it was not set
+     */
     public String getResourceAreaHeaderContent() {
         return resourceAreaHeaderContent;
     }
 
-    public FullCalendarOptions setResourceAreaHeaderContent(String resourceAreaHeaderContent) {
+    /**
+     * Sets the resource area header content.
+     *
+     * @param resourceAreaHeaderContent the new resource area header content
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setResourceAreaHeaderContent(String resourceAreaHeaderContent) {
         this.resourceAreaHeaderContent = resourceAreaHeaderContent;
-        return this;
+        return (J) this;
     }
 
     // Allows injecting HTML into the resource area header using FullCalendar's resourceAreaHeaderDidMount hook
     @JsonRawValue
     private String resourceAreaHeaderDidMount;
 
+    /**
+     * Returns the resource area header did mount.
+     *
+     * @return the resource area header did mount, null when it was not set
+     */
     public String getResourceAreaHeaderDidMount() {
         return resourceAreaHeaderDidMount;
     }
 
-    public FullCalendarOptions setResourceAreaHeaderHtml(IComponentHierarchyBase<?, ?> component) {
+    /**
+     * Sets the resource area header html.
+     *
+     * @param component the new resource area header html
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setResourceAreaHeaderHtml(IComponentHierarchyBase<?, ?> component) {
         component.asBase().setTiny(true);
         return setResourceAreaHeaderHtml(component.toString(true));
     }
@@ -2519,39 +2668,53 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      * Behind the scenes this sets FullCalendar's resourceAreaHeaderDidMount to assign innerHTML.
      * Note: the provided HTML is inserted as-is; do not include Angular bindings.
      */
-    public FullCalendarOptions setResourceAreaHeaderHtml(String html) {
+    @SuppressWarnings("unchecked")
+    public J setResourceAreaHeaderHtml(String html) {
         // When using HTML/didMount, ensure the string-based content is disabled to avoid duplicate headers
         this.resourceAreaHeaderContent = null;
         if (html == null) {
             this.resourceAreaHeaderDidMount = null;
-            return this;
+            return (J) this;
         }
         // Escape backticks to safely wrap in a JS template string
         String safeHtml = html.replace("`", "\\`");
         this.resourceAreaHeaderDidMount = "(arg) => { const el = arg.el; el.innerHTML = `" + safeHtml + "`; }";
-        return this;
+        return (J) this;
     }
 
     /**
      * Expert mode: provide a raw JavaScript function body for resourceAreaHeaderDidMount.
      * Example: (arg) => { arg.el.textContent = 'My Header'; }
      */
-    public FullCalendarOptions setResourceAreaHeaderDidMount(String resourceAreaHeaderDidMount) {
+    @SuppressWarnings("unchecked")
+    public J setResourceAreaHeaderDidMount(String resourceAreaHeaderDidMount) {
         // Using didMount should suppress string-based header content to prevent duplicate rendering
         this.resourceAreaHeaderContent = null;
         this.resourceAreaHeaderDidMount = resourceAreaHeaderDidMount;
-        return this;
+        return (J) this;
     }
 
     private Boolean selectable;
 
+    /**
+     * Returns the selectable.
+     *
+     * @return the selectable, null when it was not set
+     */
     public Boolean getSelectable() {
         return selectable;
     }
 
-    public FullCalendarOptions setSelectable(Boolean selectable) {
+    /**
+     * Sets the selectable.
+     *
+     * @param selectable the new selectable
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setSelectable(Boolean selectable) {
         this.selectable = selectable;
-        return this;
+        return (J) this;
     }
 
     @JsonRawValue
@@ -2575,67 +2738,151 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
     @JsonRawValue
     private String eventResize;
 
+    /**
+     * Returns the select.
+     *
+     * @return the select, null when it was not set
+     */
     public String getSelect() {
         return select;
     }
 
-    public FullCalendarOptions setSelect(String select) {
+    /**
+     * Sets the select.
+     *
+     * @param select the new select
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setSelect(String select) {
         this.select = select;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Returns the event click.
+     *
+     * @return the event click, null when it was not set
+     */
     public String getEventClick() {
         return eventClick;
     }
 
-    public FullCalendarOptions setEventClick(String eventClick) {
+    /**
+     * Sets the event click.
+     *
+     * @param eventClick the new event click
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventClick(String eventClick) {
         this.eventClick = eventClick;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Returns the date click.
+     *
+     * @return the date click, null when it was not set
+     */
     public String getDateClick() {
         return dateClick;
     }
 
-    public FullCalendarOptions setDateClick(String dateClick) {
+    /**
+     * Sets the date click.
+     *
+     * @param dateClick the new date click
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setDateClick(String dateClick) {
         this.dateClick = dateClick;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Returns the drop.
+     *
+     * @return the drop, null when it was not set
+     */
     public String getDrop() {
         return drop;
     }
 
-    public FullCalendarOptions setDrop(String drop) {
+    /**
+     * Sets the drop.
+     *
+     * @param drop the new drop
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setDrop(String drop) {
         this.drop = drop;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Returns the event drop.
+     *
+     * @return the event drop, null when it was not set
+     */
     public String getEventDrop() {
         return eventDrop;
     }
 
-    public FullCalendarOptions setEventDrop(String eventDrop) {
+    /**
+     * Sets the event drop.
+     *
+     * @param eventDrop the new event drop
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventDrop(String eventDrop) {
         this.eventDrop = eventDrop;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Returns the event receive.
+     *
+     * @return the event receive, null when it was not set
+     */
     public String getEventReceive() {
         return eventReceive;
     }
 
-    public FullCalendarOptions setEventReceive(String eventReceive) {
+    /**
+     * Sets the event receive.
+     *
+     * @param eventReceive the new event receive
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventReceive(String eventReceive) {
         this.eventReceive = eventReceive;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Returns the event resize.
+     *
+     * @return the event resize, null when it was not set
+     */
     public String getEventResize() {
         return eventResize;
     }
 
-    public FullCalendarOptions setEventResize(String eventResize) {
+    /**
+     * Sets the event resize.
+     *
+     * @param eventResize the new event resize
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventResize(String eventResize) {
         this.eventResize = eventResize;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2646,13 +2893,25 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
     @JsonRawValue
     private String eventDragStart;
 
+    /**
+     * Returns the event drag start.
+     *
+     * @return the event drag start, null when it was not set
+     */
     public String getEventDragStart() {
         return eventDragStart;
     }
 
-    public FullCalendarOptions setEventDragStart(String eventDragStart) {
+    /**
+     * Sets the event drag start.
+     *
+     * @param eventDragStart the new event drag start
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventDragStart(String eventDragStart) {
         this.eventDragStart = eventDragStart;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2664,13 +2923,25 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
     @JsonRawValue
     private String eventDragStop;
 
+    /**
+     * Returns the event drag stop.
+     *
+     * @return the event drag stop, null when it was not set
+     */
     public String getEventDragStop() {
         return eventDragStop;
     }
 
-    public FullCalendarOptions setEventDragStop(String eventDragStop) {
+    /**
+     * Sets the event drag stop.
+     *
+     * @param eventDragStop the new event drag stop
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventDragStop(String eventDragStop) {
         this.eventDragStop = eventDragStop;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2681,13 +2952,25 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
     @JsonRawValue
     private String eventResizeStart;
 
+    /**
+     * Returns the event resize start.
+     *
+     * @return the event resize start, null when it was not set
+     */
     public String getEventResizeStart() {
         return eventResizeStart;
     }
 
-    public FullCalendarOptions setEventResizeStart(String eventResizeStart) {
+    /**
+     * Sets the event resize start.
+     *
+     * @param eventResizeStart the new event resize start
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventResizeStart(String eventResizeStart) {
         this.eventResizeStart = eventResizeStart;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2699,13 +2982,25 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
     @JsonRawValue
     private String eventResizeStop;
 
+    /**
+     * Returns the event resize stop.
+     *
+     * @return the event resize stop, null when it was not set
+     */
     public String getEventResizeStop() {
         return eventResizeStop;
     }
 
-    public FullCalendarOptions setEventResizeStop(String eventResizeStop) {
+    /**
+     * Sets the event resize stop.
+     *
+     * @param eventResizeStop the new event resize stop
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventResizeStop(String eventResizeStop) {
         this.eventResizeStop = eventResizeStop;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2715,13 +3010,25 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      */
     private String eventDisplay;
 
+    /**
+     * Returns the event display.
+     *
+     * @return the event display, null when it was not set
+     */
     public String getEventDisplay() {
         return eventDisplay;
     }
 
-    public FullCalendarOptions setEventDisplay(String eventDisplay) {
+    /**
+     * Sets the event display.
+     *
+     * @param eventDisplay the new event display
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventDisplay(String eventDisplay) {
         this.eventDisplay = eventDisplay;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2731,13 +3038,25 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      */
     private Boolean eventInteractive;
 
+    /**
+     * Returns the event interactive.
+     *
+     * @return the event interactive, null when it was not set
+     */
     public Boolean getEventInteractive() {
         return eventInteractive;
     }
 
-    public FullCalendarOptions setEventInteractive(Boolean eventInteractive) {
+    /**
+     * Sets the event interactive.
+     *
+     * @param eventInteractive the new event interactive
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventInteractive(Boolean eventInteractive) {
         this.eventInteractive = eventInteractive;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2748,13 +3067,25 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
     @JsonRawValue
     private String dropAccept;
 
+    /**
+     * Returns the drop accept.
+     *
+     * @return the drop accept, null when it was not set
+     */
     public String getDropAccept() {
         return dropAccept;
     }
 
-    public FullCalendarOptions setDropAccept(String dropAccept) {
+    /**
+     * Sets the drop accept.
+     *
+     * @param dropAccept the new drop accept
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setDropAccept(String dropAccept) {
         this.dropAccept = dropAccept;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2765,13 +3096,25 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
     @JsonRawValue
     private String eventOverlap;
 
+    /**
+     * Returns the event overlap.
+     *
+     * @return the event overlap, null when it was not set
+     */
     public String getEventOverlap() {
         return eventOverlap;
     }
 
-    public FullCalendarOptions setEventOverlap(String eventOverlap) {
+    /**
+     * Sets the event overlap.
+     *
+     * @param eventOverlap the new event overlap
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventOverlap(String eventOverlap) {
         this.eventOverlap = eventOverlap;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2782,13 +3125,25 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
     @JsonRawValue
     private String eventConstraint;
 
+    /**
+     * Returns the event constraint.
+     *
+     * @return the event constraint, null when it was not set
+     */
     public String getEventConstraint() {
         return eventConstraint;
     }
 
-    public FullCalendarOptions setEventConstraint(String eventConstraint) {
+    /**
+     * Sets the event constraint.
+     *
+     * @param eventConstraint the new event constraint
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventConstraint(String eventConstraint) {
         this.eventConstraint = eventConstraint;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2798,13 +3153,25 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      */
     private String moreLinkText;
 
+    /**
+     * Returns the more link text.
+     *
+     * @return the more link text, null when it was not set
+     */
     public String getMoreLinkText() {
         return moreLinkText;
     }
 
-    public FullCalendarOptions setMoreLinkText(String moreLinkText) {
+    /**
+     * Sets the more link text.
+     *
+     * @param moreLinkText the new more link text
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setMoreLinkText(String moreLinkText) {
         this.moreLinkText = moreLinkText;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2814,13 +3181,25 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
      */
     private String moreLinkClassNames;
 
+    /**
+     * Returns the more link class names.
+     *
+     * @return the more link class names, null when it was not set
+     */
     public String getMoreLinkClassNames() {
         return moreLinkClassNames;
     }
 
-    public FullCalendarOptions setMoreLinkClassNames(String moreLinkClassNames) {
+    /**
+     * Sets the more link class names.
+     *
+     * @param moreLinkClassNames the new more link class names
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setMoreLinkClassNames(String moreLinkClassNames) {
         this.moreLinkClassNames = moreLinkClassNames;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2832,13 +3211,25 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
     @JsonRawValue
     private String moreLinkClick;
 
+    /**
+     * Returns the more link click.
+     *
+     * @return the more link click, null when it was not set
+     */
     public String getMoreLinkClick() {
         return moreLinkClick;
     }
 
-    public FullCalendarOptions setMoreLinkClick(String moreLinkClick) {
+    /**
+     * Sets the more link click.
+     *
+     * @param moreLinkClick the new more link click
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setMoreLinkClick(String moreLinkClick) {
         this.moreLinkClick = moreLinkClick;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -2849,20 +3240,43 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
     @JsonRawValue
     private String eventLeave;
 
+    /**
+     * Returns the event leave.
+     *
+     * @return the event leave, null when it was not set
+     */
     public String getEventLeave() {
         return eventLeave;
     }
 
-    public FullCalendarOptions setEventLeave(String eventLeave) {
+    /**
+     * Sets the event leave.
+     *
+     * @param eventLeave the new event leave
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setEventLeave(String eventLeave) {
         this.eventLeave = eventLeave;
-        return this;
+        return (J) this;
     }
 
-    public FullCalendarOptions addPlugin(FullCalendarPlugins view) {
+    /**
+     * Adds a plugin to the plugins of the calendar.
+     *
+     * @param view the plugin to add
+     * @return this
+     */
+    public FullCalendarOptions<?> addPlugin(FullCalendarPlugins view) {
         getPlugins().add(view);
         return this;
     }
 
+    /**
+     * Returns the plugins.
+     *
+     * @return the plugins, null when it was not set
+     */
     public List<FullCalendarPlugins> getPlugins() {
         if (plugins == null) {
             plugins = new ArrayList<>();
@@ -2870,8 +3284,15 @@ public class FullCalendarOptions extends JavaScriptPart<FullCalendarOptions> imp
         return plugins;
     }
 
-    public FullCalendarOptions setPlugins(List<FullCalendarPlugins> plugins) {
+    /**
+     * Sets the plugins.
+     *
+     * @param plugins the new plugins
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setPlugins(List<FullCalendarPlugins> plugins) {
         this.plugins = plugins;
-        return this;
+        return (J) this;
     }
 }

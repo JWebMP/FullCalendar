@@ -46,11 +46,19 @@ import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 /**
- * An implementation of
+ * The abstract base of a FullCalendar calendar: a generated Angular component that renders the
+ * {@code <full-calendar>} element of {@code @fullcalendar/angular}, a custom element in the sense of the
+ * <a href="https://html.spec.whatwg.org/multipage/custom-elements.html">WHATWG HTML custom elements</a>, bound to the
+ * {@link FullCalendarOptions} of {@link #getOptions()}.
  * <p>
+ * The events, the options and, in the Pro plugin, the resources are served over websocket listeners named after the id
+ * of the calendar; override {@link #getInitialEvents()} to provide the events. A server side handler that is set,
+ * for example {@link #setSelectEvent}, is bound to the matching FullCalendar callback when the calendar is rendered,
+ * unless the options already carry their own script for that callback.
  *
+ * @param <J> the concrete type, for fluent chaining
  * @author GedMarc
- * @version 1.0
+ * @see <a href="https://fullcalendar.io/docs/angular">FullCalendar for Angular</a>
  * @since 17 Jan 2017
  */
 @ComponentInformation(
@@ -332,7 +340,7 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
     /**
      * The full calendar options list
      */
-    private FullCalendarOptions options;
+    private FullCalendarOptions<?> options;
 
     private String eventSource;
     private String externalEventContainerId;
@@ -355,80 +363,168 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
     private boolean enableSlotLabelTemplate;
     private boolean enableListDayHeaderTemplate;
 
+    /**
+     * Returns whether the enable event content template setting is on.
+     *
+     * @return true if the enable event content template setting is on
+     */
     public boolean isEnableEventContentTemplate() {
         return enableEventContentTemplate;
     }
 
+    /**
+     * Returns whether the enable day header template setting is on.
+     *
+     * @return true if the enable day header template setting is on
+     */
     public boolean isEnableDayHeaderTemplate() {
         return enableDayHeaderTemplate;
     }
 
+    /**
+     * Returns whether the enable day cell template setting is on.
+     *
+     * @return true if the enable day cell template setting is on
+     */
     public boolean isEnableDayCellTemplate() {
         return enableDayCellTemplate;
     }
 
+    /**
+     * Returns whether the enable week number template setting is on.
+     *
+     * @return true if the enable week number template setting is on
+     */
     public boolean isEnableWeekNumberTemplate() {
         return enableWeekNumberTemplate;
     }
 
+    /**
+     * Returns whether the enable more link template setting is on.
+     *
+     * @return true if the enable more link template setting is on
+     */
     public boolean isEnableMoreLinkTemplate() {
         return enableMoreLinkTemplate;
     }
 
+    /**
+     * Returns whether the enable no events template setting is on.
+     *
+     * @return true if the enable no events template setting is on
+     */
     public boolean isEnableNoEventsTemplate() {
         return enableNoEventsTemplate;
     }
 
+    /**
+     * Returns whether the enable slot label template setting is on.
+     *
+     * @return true if the enable slot label template setting is on
+     */
     public boolean isEnableSlotLabelTemplate() {
         return enableSlotLabelTemplate;
     }
 
+    /**
+     * Returns whether the enable list day header template setting is on.
+     *
+     * @return true if the enable list day header template setting is on
+     */
     public boolean isEnableListDayHeaderTemplate() {
         return enableListDayHeaderTemplate;
     }
 
+    /**
+     * Sets the enable event content template.
+     *
+     * @param enable the new enable event content template
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setEnableEventContentTemplate(boolean enable) {
         this.enableEventContentTemplate = enable;
         return (J) this;
     }
 
+    /**
+     * Sets the enable day header template.
+     *
+     * @param enable the new enable day header template
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setEnableDayHeaderTemplate(boolean enable) {
         this.enableDayHeaderTemplate = enable;
         return (J) this;
     }
 
+    /**
+     * Sets the enable day cell template.
+     *
+     * @param enable the new enable day cell template
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setEnableDayCellTemplate(boolean enable) {
         this.enableDayCellTemplate = enable;
         return (J) this;
     }
 
+    /**
+     * Sets the enable week number template.
+     *
+     * @param enable the new enable week number template
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setEnableWeekNumberTemplate(boolean enable) {
         this.enableWeekNumberTemplate = enable;
         return (J) this;
     }
 
+    /**
+     * Sets the enable more link template.
+     *
+     * @param enable the new enable more link template
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setEnableMoreLinkTemplate(boolean enable) {
         this.enableMoreLinkTemplate = enable;
         return (J) this;
     }
 
+    /**
+     * Sets the enable no events template.
+     *
+     * @param enable the new enable no events template
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setEnableNoEventsTemplate(boolean enable) {
         this.enableNoEventsTemplate = enable;
         return (J) this;
     }
 
+    /**
+     * Sets the enable slot label template.
+     *
+     * @param enable the new enable slot label template
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setEnableSlotLabelTemplate(boolean enable) {
         this.enableSlotLabelTemplate = enable;
         return (J) this;
     }
 
+    /**
+     * Sets the enable list day header template.
+     *
+     * @param enable the new enable list day header template
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setEnableListDayHeaderTemplate(boolean enable) {
         this.enableListDayHeaderTemplate = enable;
@@ -530,6 +626,11 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
         return bodies;
     }
 
+    /**
+     * Returns the TypeScript methods of the generated Angular component: the base methods and a {@code fetchData()} that asks the server for the options and the events of this calendar.
+     *
+     * @return the TypeScript method sources
+     */
     public List<String> methods() {
         List<String> methods = INgComponent.super.methods();
         methods.add("fetchData(){\n" + "this.eventBusService.send(this.listenerName + 'Options', {\n"
@@ -706,99 +807,210 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
      * @return
      */
     @Override
-    public FullCalendarOptions getOptions() {
+    public FullCalendarOptions<?> getOptions() {
         if (options == null) {
-            options = new FullCalendarOptions();
+            options = new FullCalendarOptions<>();
         }
         return options;
     }
 
+    /**
+     * Returns the date click event.
+     *
+     * @return the date click event, null when it was not set
+     */
     public FullCalendarDateClickEvent getDateClickEvent() {
         return dateClickEvent;
     }
 
+    /**
+     * Sets the date click event.
+     *
+     * @param dateClickEvent the new date click event
+     * @return this
+     */
     public @org.jspecify.annotations.NonNull J setDateClickEvent(FullCalendarDateClickEvent dateClickEvent) {
         this.dateClickEvent = dateClickEvent;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setOptions(FullCalendarOptions options) {
+    /**
+     * Sets the options.
+     *
+     * @param options the new options
+     * @return this
+     */
+    public @org.jspecify.annotations.NonNull J setOptions(FullCalendarOptions<?> options) {
         this.options = options;
         return (J) this;
     }
 
+    /**
+     * Returns the event source.
+     *
+     * @return the event source, null when it was not set
+     */
     public String getEventSource() {
         return eventSource;
     }
 
+    /**
+     * Sets the event source.
+     *
+     * @param eventSource the new event source
+     * @return this
+     */
     public @org.jspecify.annotations.NonNull J setEventSource(String eventSource) {
         this.eventSource = eventSource;
         return (J) this;
     }
 
+    /**
+     * Returns the external event container id.
+     *
+     * @return the external event container id, null when it was not set
+     */
     public String getExternalEventContainerId() {
         return externalEventContainerId;
     }
 
+    /**
+     * Sets the external event container id.
+     *
+     * @param externalEventContainerId the new external event container id
+     * @return this
+     */
     public @org.jspecify.annotations.NonNull J setExternalEventContainerId(String externalEventContainerId) {
         this.externalEventContainerId = externalEventContainerId;
         return (J) this;
     }
 
+    /**
+     * Returns the event click event.
+     *
+     * @return the event click event, null when it was not set
+     */
     public FullCalendarEventClickEvent getEventClickEvent() {
         return eventClickEvent;
     }
 
+    /**
+     * Sets the event click event.
+     *
+     * @param eventClickEvent the new event click event
+     * @return this
+     */
     public @org.jspecify.annotations.NonNull J setEventClickEvent(FullCalendarEventClickEvent eventClickEvent) {
         this.eventClickEvent = eventClickEvent;
         return (J) this;
     }
 
+    /**
+     * Returns the receive event.
+     *
+     * @return the receive event, null when it was not set
+     */
     public FullCalendarEventReceiveEvent getReceiveEvent() {
         return receiveEvent;
     }
 
+    /**
+     * Sets the receive event.
+     *
+     * @param receiveEvent the new receive event
+     * @return this
+     */
     public @org.jspecify.annotations.NonNull J setReceiveEvent(FullCalendarEventReceiveEvent receiveEvent) {
         this.receiveEvent = receiveEvent;
         return (J) this;
     }
 
+    /**
+     * Returns the event resize event.
+     *
+     * @return the event resize event, null when it was not set
+     */
     public FullCalendarEventResizeEvent getEventResizeEvent() {
         return eventResizeEvent;
     }
 
+    /**
+     * Sets the event resize event.
+     *
+     * @param eventResizeEvent the new event resize event
+     * @return this
+     */
     public @org.jspecify.annotations.NonNull J setEventResizeEvent(FullCalendarEventResizeEvent eventResizeEvent) {
         this.eventResizeEvent = eventResizeEvent;
         return (J) this;
     }
 
+    /**
+     * Returns the event drop event.
+     *
+     * @return the event drop event, null when it was not set
+     */
     public FullCalendarEventDropEvent getEventDropEvent() {
         return eventDropEvent;
     }
 
+    /**
+     * Sets the event drop event.
+     *
+     * @param eventDropEvent the new event drop event
+     * @return this
+     */
     public @org.jspecify.annotations.NonNull J setEventDropEvent(FullCalendarEventDropEvent eventDropEvent) {
         this.eventDropEvent = eventDropEvent;
         return (J) this;
     }
 
+    /**
+     * Returns the select event.
+     *
+     * @return the select event, null when it was not set
+     */
     public FullCalendarSelectEvent getSelectEvent() {
         return selectEvent;
     }
 
+    /**
+     * Sets the select event.
+     *
+     * @param selectEvent the new select event
+     * @return this
+     */
     public @org.jspecify.annotations.NonNull J setSelectEvent(FullCalendarSelectEvent selectEvent) {
         this.selectEvent = selectEvent;
         return (J) this;
     }
 
+    /**
+     * Returns the drop event.
+     *
+     * @return the drop event, null when it was not set
+     */
     public FullCalendarDropEvent getDropEvent() {
         return dropEvent;
     }
 
+    /**
+     * Sets the drop event.
+     *
+     * @param dropEvent the new drop event
+     * @return this
+     */
     public @org.jspecify.annotations.NonNull J setDropEvent(FullCalendarDropEvent dropEvent) {
         this.dropEvent = dropEvent;
         return (J) this;
     }
 
+    /**
+     * Two calendars are equal when they are of compatible classes and have the same component id.
+     *
+     * @param o the object to compare with
+     * @return true if the other object is a calendar with the same id
+     */
     public boolean equals(Object o) {
         if (o == null) {
             return false;
@@ -809,6 +1021,11 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
         return false;
     }
 
+    /**
+     * Returns the hash code of the component id.
+     *
+     * @return the hash code
+     */
     public int hashCode() {
         return getID().hashCode();
     }
@@ -846,7 +1063,12 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
         return new FullCalendarEventsList();
     }
 
-    public FullCalendarOptions getOnLoadOptions() {
+    /**
+     * Returns the on load options.
+     *
+     * @return the on load options, null when it was not set
+     */
+    public FullCalendarOptions<?> getOnLoadOptions() {
         return getOptions();
     }
 
@@ -921,7 +1143,7 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
                 } catch (ClassNotFoundException e) {
                     e.printStackTrace();
                 }
-                FullCalendarOptions initialEvents =
+                FullCalendarOptions<?> initialEvents =
                         IGuiceContext.get(actionClass).getOnLoadOptions();
                 if (initialEvents == null) {
                     return null;

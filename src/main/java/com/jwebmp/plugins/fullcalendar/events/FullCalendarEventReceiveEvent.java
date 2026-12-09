@@ -14,13 +14,20 @@ import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.
 public abstract class FullCalendarEventReceiveEvent extends ClickAdapter<FullCalendarEventReceiveEvent> {
     public FullCalendarEventReceiveEvent() {}
 
+    /**
+     * Called when an external event is dropped on the calendar and becomes an event.
+     *
+     * @param call the call that carries the drop
+     * @param response the response to add results to
+     * @param selectEvent the received event
+     */
     public abstract void onEventReceive(AjaxCall<?> call, AjaxResponse<?> response, FullCalendarEventInfo selectEvent);
 
     @Override
     public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response) {
         Map<String, Object> info = (Map<String, Object>) call.getUnknownFields().get("infoObj");
         ObjectMapper mapper = IGuiceContext.get(DefaultObjectMapper);
-        FullCalendarEventInfo el = mapper.convertValue(info, FullCalendarEventInfo.class);
+        FullCalendarEventInfo<?> el = mapper.convertValue(info, FullCalendarEventInfo.class);
         el.updateDates();
         onEventReceive(call, response, el);
         return Uni.createFrom().voidItem();

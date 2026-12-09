@@ -186,6 +186,11 @@ public class FullCalendarView<J extends FullCalendarView<J>> extends JavaScriptP
         return (J) this;
     }
 
+    /**
+     * Returns the duration.
+     *
+     * @return the duration, null when it was not set
+     */
     public FullCalendarViewDuration getDuration() {
         if (duration == null) {
             duration = new FullCalendarViewDuration();
@@ -193,32 +198,65 @@ public class FullCalendarView<J extends FullCalendarView<J>> extends JavaScriptP
         return duration;
     }
 
+    /**
+     * Sets the duration.
+     *
+     * @param duration the new duration
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public J setDuration(FullCalendarViewDuration duration) {
         this.duration = duration;
         return (J) this;
     }
 
+    /**
+     * Returns the day count.
+     *
+     * @return the day count, null when it was not set
+     */
     public Integer getDayCount() {
         return dayCount;
     }
 
+    /**
+     * Sets the day count.
+     *
+     * @param dayCount the new day count
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public J setDayCount(Integer dayCount) {
         this.dayCount = dayCount;
         return (J) this;
     }
 
+    /**
+     * Returns the button text.
+     *
+     * @return the button text, null when it was not set
+     */
     public String getButtonText() {
         return buttonText;
     }
 
+    /**
+     * Sets the button text.
+     *
+     * @param buttonText the new button text
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public J setButtonText(String buttonText) {
         this.buttonText = buttonText;
         return (J) this;
     }
 
+    /**
+     * Returns the visible range.
+     *
+     * @return the visible range, null when it was not set
+     */
     public FullCalendarVisibleRange getVisibleRange() {
         if (visibleRange == null) {
             visibleRange = new FullCalendarVisibleRange();
@@ -226,6 +264,12 @@ public class FullCalendarView<J extends FullCalendarView<J>> extends JavaScriptP
         return visibleRange;
     }
 
+    /**
+     * Sets the visible range.
+     *
+     * @param visibleRange the new visible range
+     * @return this
+     */
     @SuppressWarnings("unchecked")
     public J setVisibleRange(FullCalendarVisibleRange visibleRange) {
         this.visibleRange = visibleRange;

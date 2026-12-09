@@ -16,19 +16,12 @@
  */
 package com.jwebmp.plugins.fullcalendar;
 
-import com.guicedee.client.IGuiceContext;
-import com.jwebmp.core.base.angular.client.services.interfaces.INgApp;
-import com.jwebmp.core.base.angular.services.compiler.TypeScriptCompiler;
 import com.jwebmp.plugins.fullcalendar.options.FullCalendarEvent;
 import com.jwebmp.plugins.fullcalendar.options.FullCalendarEventsList;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.ObjectMapper;
 
-import java.io.IOException;
-import java.util.concurrent.TimeUnit;
 
-import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getTsFilename;
-import static com.jwebmp.core.base.angular.client.services.interfaces.IComponent.getClassDirectory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -36,27 +29,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * @author GedMarc
  */
 public class FullCalendarEventsListTest {
-
-    public static void main(String[] args) {
-        IGuiceContext.instance().inject();
-    }
-
-    public FullCalendarEventsListTest() {}
-
-    @Test
-    public void testAppSearch() throws IOException, InterruptedException {
-        IGuiceContext.instance().inject();
-        for (INgApp<?> app : TypeScriptCompiler.getAllApps()) {
-            TypeScriptCompiler compiler = new TypeScriptCompiler(app);
-
-            System.out.println("Generating @NgApp (" + getTsFilename(app.getClass()) + ") " + "in folder "
-                    + getClassDirectory(app.getClass()));
-            System.out.println("================");
-            //	compiler.renderAppTS(app);
-            System.out.println("================");
-        }
-        TimeUnit.SECONDS.sleep(2L);
-    }
 
     @Test
     public void serializesSingleEventAsJsonArray() {

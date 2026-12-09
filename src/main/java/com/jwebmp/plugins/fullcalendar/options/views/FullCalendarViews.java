@@ -20,11 +20,22 @@ public class FullCalendarViews implements IJsonRepresentation<FullCalendarViews>
     @JsonIgnore
     private List<FullCalendarView<?>> views = new ArrayList<>();
 
+    /**
+     * Adds a view; a view with the same name replaces the earlier one when rendered.
+     *
+     * @param view the view to add
+     * @return this
+     */
     public FullCalendarViews addView(FullCalendarView<?> view) {
         views.add(view);
         return this;
     }
 
+    /**
+     * Returns the views by name, in the order they were added, which is the JSON shape of the {@code views} option.
+     *
+     * @return the views by name
+     */
     @JsonValue
     public Map<String, FullCalendarView<?>> viewsMap() {
         Map<String, FullCalendarView<?>> viewsMap = new LinkedHashMap<>();

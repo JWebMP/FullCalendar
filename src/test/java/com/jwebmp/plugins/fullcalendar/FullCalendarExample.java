@@ -7,7 +7,7 @@ import com.jwebmp.core.base.angular.client.services.interfaces.INgApp;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgComponent;
 import com.jwebmp.core.base.angular.services.compiler.TypeScriptCompiler;
 import com.jwebmp.core.base.html.DivSimple;
-import com.jwebmp.plugins.fullcalendar.events.FullCalendarSelectEventTest;
+
 
 import java.io.IOException;
 
@@ -17,7 +17,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
 public class FullCalendarExample extends DivSimple<FullCalendarExample> implements INgComponent<FullCalendarExample> {
     @Override
     protected void init() {
-        add(new FullCalendarComponentExample().setSelectEvent(new FullCalendarSelectEventTest()));
+        add(new FullCalendarComponentExample().setSelectEvent(new ExampleSelectEvent()));
         super.init();
     }
 

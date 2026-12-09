@@ -22,7 +22,7 @@ import com.jwebmp.plugins.fullcalendar.FullCalendar;
  * @author GedMarc
  * @since 04 Apr 2017
  */
-public class FullCalendarGoogleCalendarEventSource extends FullCalendarEventSource {
+public class FullCalendarGoogleCalendarEventSource extends FullCalendarEventSource<FullCalendarGoogleCalendarEventSource> {
 
     public FullCalendarGoogleCalendarEventSource() {}
 

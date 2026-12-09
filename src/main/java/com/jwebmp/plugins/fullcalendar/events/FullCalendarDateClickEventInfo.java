@@ -7,49 +7,100 @@ import com.jwebmp.plugins.fullcalendar.options.resources.FullCalendarEventResour
 
 import java.time.LocalDateTime;
 
-public class FullCalendarDateClickEventInfo implements IJsonRepresentation<FullCalendarDateClickEventInfo> {
+public class FullCalendarDateClickEventInfo<J extends FullCalendarDateClickEventInfo<J>> implements IJsonRepresentation<J> {
     private LocalDateTime date;
     private String dateStr;
     private Boolean allDay;
 
-    private FullCalendarEventResourceInfo resource;
+    private FullCalendarEventResourceInfo<?> resource;
 
+    /**
+     * Returns the date.
+     *
+     * @return the date, null when it was not set
+     */
     public LocalDateTime getDate() {
         return date;
     }
 
-    public FullCalendarDateClickEventInfo setDate(LocalDateTime date) {
+    /**
+     * Sets the date.
+     *
+     * @param date the new date
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setDate(LocalDateTime date) {
         this.date = date;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Returns the date string.
+     *
+     * @return the date string, null when it was not set
+     */
     public String getDateStr() {
         return dateStr;
     }
 
-    public FullCalendarDateClickEventInfo setDateStr(String dateStr) {
+    /**
+     * Sets the date string.
+     *
+     * @param dateStr the new date string
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setDateStr(String dateStr) {
         this.dateStr = dateStr;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Returns the all day.
+     *
+     * @return the all day, null when it was not set
+     */
     public Boolean getAllDay() {
         return allDay;
     }
 
-    public FullCalendarDateClickEventInfo setAllDay(Boolean allDay) {
+    /**
+     * Sets the all day.
+     *
+     * @param allDay the new all day
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setAllDay(Boolean allDay) {
         this.allDay = allDay;
-        return this;
+        return (J) this;
     }
 
-    public FullCalendarEventResourceInfo getResource() {
+    /**
+     * Returns the resource.
+     *
+     * @return the resource, null when it was not set
+     */
+    public FullCalendarEventResourceInfo<?> getResource() {
         return resource;
     }
 
-    public FullCalendarDateClickEventInfo setResource(FullCalendarEventResourceInfo resource) {
+    /**
+     * Sets the resource.
+     *
+     * @param resource the new resource
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    public J setResource(FullCalendarEventResourceInfo<?> resource) {
         this.resource = resource;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * Parses {@code dateStr} into {@code date}; an empty or missing string leaves the date unchanged.
+     */
     public void updateDates() {
         if (!Strings.isNullOrEmpty(dateStr)) {
             date = new LocalDateTimeDeserializer().convert(dateStr);

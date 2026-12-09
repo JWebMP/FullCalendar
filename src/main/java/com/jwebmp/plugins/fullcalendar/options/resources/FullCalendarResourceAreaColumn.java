@@ -9,7 +9,7 @@ import com.guicedee.modules.services.jsonrepresentation.IJsonRepresentation;
         fieldVisibility = JsonAutoDetect.Visibility.ANY,
         getterVisibility = JsonAutoDetect.Visibility.NONE,
         setterVisibility = JsonAutoDetect.Visibility.NONE)
-public class FullCalendarResourceAreaColumn implements IJsonRepresentation<FullCalendarResourceAreaColumn> {
+public class FullCalendarResourceAreaColumn<J extends FullCalendarResourceAreaColumn<J>> implements IJsonRepresentation<J> {
     private String field;
     private Boolean group;
     private String headerContent;
@@ -31,9 +31,10 @@ public class FullCalendarResourceAreaColumn implements IJsonRepresentation<FullC
      * @param field
      * @return
      */
-    public FullCalendarResourceAreaColumn setField(String field) {
+    @SuppressWarnings("unchecked")
+    public J setField(String field) {
         this.field = field;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -49,9 +50,10 @@ public class FullCalendarResourceAreaColumn implements IJsonRepresentation<FullC
      * @param headerContent
      * @return
      */
-    public FullCalendarResourceAreaColumn setHeaderContent(String headerContent) {
+    @SuppressWarnings("unchecked")
+    public J setHeaderContent(String headerContent) {
         this.headerContent = headerContent;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -67,9 +69,10 @@ public class FullCalendarResourceAreaColumn implements IJsonRepresentation<FullC
      * @param width
      * @return
      */
-    public FullCalendarResourceAreaColumn setWidth(String width) {
+    @SuppressWarnings("unchecked")
+    public J setWidth(String width) {
         this.width = width;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -87,9 +90,10 @@ public class FullCalendarResourceAreaColumn implements IJsonRepresentation<FullC
      * @param headerClassNames
      * @return
      */
-    public FullCalendarResourceAreaColumn setHeaderClassNames(String headerClassNames) {
+    @SuppressWarnings("unchecked")
+    public J setHeaderClassNames(String headerClassNames) {
         this.headerClassNames = headerClassNames;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -107,9 +111,10 @@ public class FullCalendarResourceAreaColumn implements IJsonRepresentation<FullC
      * @param cellClassNames
      * @return
      */
-    public FullCalendarResourceAreaColumn setCellClassNames(String cellClassNames) {
+    @SuppressWarnings("unchecked")
+    public J setCellClassNames(String cellClassNames) {
         this.cellClassNames = cellClassNames;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -125,9 +130,10 @@ public class FullCalendarResourceAreaColumn implements IJsonRepresentation<FullC
      * @param cellContent
      * @return
      */
-    public FullCalendarResourceAreaColumn setCellContent(String cellContent) {
+    @SuppressWarnings("unchecked")
+    public J setCellContent(String cellContent) {
         this.cellContent = cellContent;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -143,8 +149,9 @@ public class FullCalendarResourceAreaColumn implements IJsonRepresentation<FullC
      * @param group
      * @return
      */
-    public FullCalendarResourceAreaColumn setGroup(Boolean group) {
+    @SuppressWarnings("unchecked")
+    public J setGroup(Boolean group) {
         this.group = group;
-        return this;
+        return (J) this;
     }
 }

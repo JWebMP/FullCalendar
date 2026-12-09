@@ -15,6 +15,16 @@ import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.
 public abstract class FullCalendarEventDropEvent extends ClickAdapter<FullCalendarEventDropEvent> {
     public FullCalendarEventDropEvent() {}
 
+    /**
+     * Called when an event of the calendar is dragged to another date or resource.
+     *
+     * @param call the call that carries the drop
+     * @param response the response to add results to
+     * @param oldResource the resource the event came from
+     * @param newResource the resource the event was dropped on
+     * @param oldEvent the event before the drop
+     * @param newEvent the event after the drop
+     */
     public abstract void onEventDrop(
             AjaxCall<?> call,
             AjaxResponse<?> response,
@@ -32,8 +42,8 @@ public abstract class FullCalendarEventDropEvent extends ClickAdapter<FullCalend
         LinkedHashMap<String, String> newResourceMap = (LinkedHashMap<String, String>) map.get("newResource");
 
         ObjectMapper mapper = IGuiceContext.get(DefaultObjectMapper);
-        FullCalendarEventInfo el = mapper.convertValue(oldEventMap, FullCalendarEventInfo.class);
-        FullCalendarEventInfo el2 = mapper.convertValue(eventMap, FullCalendarEventInfo.class);
+        FullCalendarEventInfo<?> el = mapper.convertValue(oldEventMap, FullCalendarEventInfo.class);
+        FullCalendarEventInfo<?> el2 = mapper.convertValue(eventMap, FullCalendarEventInfo.class);
 
         FullCalendarResourceItem ri1 = mapper.convertValue(oldResourceMap, FullCalendarResourceItem.class);
         FullCalendarResourceItem ri2 = mapper.convertValue(newResourceMap, FullCalendarResourceItem.class);
