@@ -31,8 +31,15 @@ public abstract class FullCalendarEventResizeEvent extends ClickAdapter<FullCale
     @Override
     public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response) {
         LinkedHashMap map = (LinkedHashMap) call.getUnknownFields().get("infoObj");
+        if (map == null) {
+            return Uni.createFrom().voidItem();
+        }
         LinkedHashMap<String, String> info = (LinkedHashMap<String, String>) map.get("event");
         LinkedHashMap<String, String> info2 = (LinkedHashMap<String, String>) map.get("oldEvent");
+        if (info == null || info2 == null) {
+            // a payload without the event and the old event can not be handled; ignore it instead of failing with a NullPointerException
+            return Uni.createFrom().voidItem();
+        }
 
         ObjectMapper mapper = IGuiceContext.get(DefaultObjectMapper);
         FullCalendarEventInfo<?> el = mapper.convertValue(info, FullCalendarEventInfo.class);

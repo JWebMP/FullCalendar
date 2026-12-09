@@ -36,10 +36,17 @@ public abstract class FullCalendarEventDropEvent extends ClickAdapter<FullCalend
     @Override
     public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response) {
         LinkedHashMap map = (LinkedHashMap) call.getUnknownFields().get("infoObj");
+        if (map == null) {
+            return Uni.createFrom().voidItem();
+        }
         LinkedHashMap<String, String> oldEventMap = (LinkedHashMap<String, String>) map.get("oldEvent");
         LinkedHashMap<String, String> eventMap = (LinkedHashMap<String, String>) map.get("event");
         LinkedHashMap<String, String> oldResourceMap = (LinkedHashMap<String, String>) map.get("oldResource");
         LinkedHashMap<String, String> newResourceMap = (LinkedHashMap<String, String>) map.get("newResource");
+        if (oldEventMap == null || eventMap == null) {
+            // a payload without the event and the old event can not be handled; ignore it instead of failing with a NullPointerException
+            return Uni.createFrom().voidItem();
+        }
 
         ObjectMapper mapper = IGuiceContext.get(DefaultObjectMapper);
         FullCalendarEventInfo<?> el = mapper.convertValue(oldEventMap, FullCalendarEventInfo.class);

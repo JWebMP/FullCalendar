@@ -25,7 +25,12 @@ public abstract class FullCalendarEventReceiveEvent extends ClickAdapter<FullCal
 
     @Override
     public Uni<Void> onClick(AjaxCall<?> call, AjaxResponse<?> response) {
-        Map<String, Object> info = (Map<String, Object>) call.getUnknownFields().get("infoObj");
+        Map<String, Object> infoObj = (Map<String, Object>) call.getUnknownFields().get("infoObj");
+        Object info = infoObj == null ? null : infoObj.get("event");
+        if (info == null) {
+            // a payload without the event can not be handled; ignore it instead of failing with a NullPointerException
+            return Uni.createFrom().voidItem();
+        }
         ObjectMapper mapper = IGuiceContext.get(DefaultObjectMapper);
         FullCalendarEventInfo<?> el = mapper.convertValue(info, FullCalendarEventInfo.class);
         el.updateDates();

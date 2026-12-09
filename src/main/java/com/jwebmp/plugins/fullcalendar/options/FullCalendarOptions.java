@@ -425,10 +425,14 @@ public class FullCalendarOptions<J extends FullCalendarOptions<J>> extends JavaS
     }
 
     /**
-     * IANA timezone string to display all dates in.
+     * IANA timezone string to display all dates in. {@code local} and {@code UTC} work as they are. A named zone such as
+     * {@code America/New_York} needs a named time zone plugin as well, add
+     * {@link FullCalendarPlugins#momentTimezonePlugin} or {@link FullCalendarPlugins#luxon2Plugin}; without one
+     * FullCalendar silently treats the named zone as UTC. The events of {@code FullCalendarEvent} carry no offset and so
+     * are read as local times of this zone.
      *
-     * @param timeZone
-     * @return
+     * @param timeZone the time zone to display the dates in
+     * @return this
      */
     @SuppressWarnings("unchecked")
     public J setTimeZone(String timeZone) {

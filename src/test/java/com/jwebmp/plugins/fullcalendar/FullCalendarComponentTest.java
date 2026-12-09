@@ -172,16 +172,27 @@ class FullCalendarComponentTest {
     }
 
     @Test
-    void theOptionsListenerRespondsWithTheOptionsOfTheCalendar() {
+    void theOptionsListenerRespondsWithTheOptionsAnOverridingCalendarPushes() {
+        FullCalendarTestSupport.renderHtml(new PushesOptions());
+        AjaxCall<?> call = new AjaxCall<>();
+        call.setClassName(PushesOptions.class.getName());
+        call.getUnknownFields().put("listenerName", "pushesOptions");
+
+        AjaxResponse<?> result = respond("pushesOptions", call);
+
+        assertNotNull(result);
+        assertTrue(String.valueOf(result.getDataReturns()).contains("pushesOptions"));
+        assertTrue(result.toString().contains("\"timeZone\" : \"Asia/Tokyo\""), result.toString());
+    }
+
+    @Test
+    void theOptionsListenerStaysSilentWhenTheCalendarPushesNoOptions() {
         FullCalendarTestSupport.renderHtml(new Calendar());
         AjaxCall<?> call = new AjaxCall<>();
         call.setClassName(Calendar.class.getName());
         call.getUnknownFields().put("listenerName", "testCalOptions");
 
-        AjaxResponse<?> result = respond("testCalOptions", call);
-
-        assertNotNull(result);
-        assertTrue(String.valueOf(result.getDataReturns()).contains("testCalOptions"));
+        assertNull(respond("testCalOptions", call), "the compiled in options are not valid JSON and must not be pushed");
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
@@ -199,7 +210,7 @@ class FullCalendarComponentTest {
         Bare bare = new Bare();
 
         assertTrue(bare.getInitialEvents().getEvents().isEmpty());
-        assertSame(bare.getOptions(), bare.getOnLoadOptions());
+        assertNull(bare.getOnLoadOptions(), "the component options are compiled in, and are not valid JSON on the wire");
         assertEquals(List.of("AfterViewInit"), bare.interfaces());
     }
 
@@ -207,6 +218,18 @@ class FullCalendarComponentTest {
     static class Bare extends FullCalendar<Bare> {
         Bare() {
             super("bare");
+        }
+    }
+
+    /** A calendar that pushes data-only options when it has loaded. */
+    public static class PushesOptions extends FullCalendar<PushesOptions> {
+        public PushesOptions() {
+            super("pushes");
+        }
+
+        @Override
+        public com.jwebmp.plugins.fullcalendar.options.FullCalendarOptions<?> getOnLoadOptions() {
+            return new com.jwebmp.plugins.fullcalendar.options.FullCalendarOptions<>().setTimeZone("Asia/Tokyo");
         }
     }
 

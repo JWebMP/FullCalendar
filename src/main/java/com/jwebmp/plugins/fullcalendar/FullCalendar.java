@@ -78,6 +78,11 @@ import java.util.List;
 @NgImportReference(value = "listPlugin", reference = "@fullcalendar/list", wrapValueInBraces = false)
 @NgImportReference(value = "interactionPlugin", reference = "@fullcalendar/interaction", wrapValueInBraces = false)
 @NgImportReference(value = "bootstrap5Plugin", reference = "@fullcalendar/bootstrap5", wrapValueInBraces = false)
+@NgImportReference(
+        value = "momentTimezonePlugin",
+        reference = "@fullcalendar/moment-timezone",
+        wrapValueInBraces = false)
+@NgImportReference(value = "luxon2Plugin", reference = "@fullcalendar/luxon2", wrapValueInBraces = false)
 @NgImportReference(value = "ViewChild", reference = "@angular/core")
 @NgImportReference(value = "CommonModule", reference = "@angular/common")
 @NgDataTypeReference(FullCalendarEventsList.class)
@@ -211,7 +216,17 @@ import java.util.List;
             private updateCalendarOptions(options: CalendarOptions): void {
                 if(typeof options === 'string')
                 {
-                    options = JSON.parse(options);
+                    try {
+                        options = JSON.parse(options);
+                    } catch (e) {
+                        console.error('[FullCalendar] Ignoring options that are not valid JSON', e);
+                        return;
+                    }
+                }
+                if(options === null || typeof options !== 'object' || Array.isArray(options))
+                {
+                    console.error('[FullCalendar] Ignoring options that are not an object', options);
+                    return;
                 }
                 this.calendarOptions = {
                     ...this.calendarOptions,
@@ -236,7 +251,7 @@ import java.util.List;
         //     "\t\tconst calendarApi = selectInfo.view.calendar;\n" +
         "\t\tthis.calendarApi?.unselect(); // clear date selection\n"
         + "\t\tif(this.eventClickEvent)\n"
-        + "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.eventClickEvent},'onClick',selectInfo.jsEvent,undefined);\n"
+        + "\t\tthis.eventBusService.send('ajax',{infoObj : {...selectInfo, event : this.eventInfo(selectInfo.event)},eventClass : this.eventClickEvent},'onClick',selectInfo.jsEvent,undefined);\n"
         + "  }")
 @NgMethod("handleDropEvent(selectInfo: DropArg) {\n" +
         //    "\t\tconst calendarApi = selectInfo.view.calendar;\n" +
@@ -248,34 +263,72 @@ import java.util.List;
         //     "\t\tconst calendarApi = selectInfo.view.calendar;\n" +
         "\t\tthis.calendarApi?.unselect(); // clear date selection\n"
         + "\t\tif(this.eventDropEvent)\n"
-        + "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.eventDropEvent},'onClick',selectInfo.jsEvent,undefined);\n"
+        + "\t\tthis.eventBusService.send('ajax',{infoObj : {...selectInfo, event : this.eventInfo(selectInfo.event), oldEvent : this.eventInfo(selectInfo.oldEvent)},eventClass : this.eventDropEvent},'onClick',selectInfo.jsEvent,undefined);\n"
         + "  }")
 @NgMethod("handleEventReceive(selectInfo: EventReceiveArg) {\n" +
         //         "\t\tconst calendarApi = selectInfo.view.calendar;\n" +
         "\t\tthis.calendarApi?.unselect(); // clear date selection\n"
         + "\t\tif(this.receiveEvent)\n"
-        + "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.receiveEvent},'onClick',undefined,undefined);\n"
+        + "\t\tthis.eventBusService.send('ajax',{infoObj : {...selectInfo, event : this.eventInfo(selectInfo.event)},eventClass : this.receiveEvent},'onClick',undefined,undefined);\n"
         + "  }")
 @NgMethod("handleEventResize(selectInfo: EventResizeDoneArg) {\n" +
         //     "\t\tconst calendarApi = selectInfo.view.calendar;\n" +
         "\t\tthis.calendarApi?.unselect(); // clear date selection\n"
         + "\t\tif(this.eventResizeEvent)\n"
-        + "\t\tthis.eventBusService.send('ajax',{infoObj : selectInfo,eventClass : this.eventResizeEvent},'onClick',selectInfo.jsEvent,undefined);\n"
+        + "\t\tthis.eventBusService.send('ajax',{infoObj : {...selectInfo, event : this.eventInfo(selectInfo.event), oldEvent : this.eventInfo(selectInfo.oldEvent)},eventClass : this.eventResizeEvent},'onClick',selectInfo.jsEvent,undefined);\n"
         + "  }")
 @NgMethod("handleEvents(events: EventApi[]) {\n" + "    this.currentEvents = events;\n" + "  }")
+@NgMethod("""
+        \t/**
+               * The part of an event that is sent to the server. The start and end are sent as text in the time zone of the
+               * calendar, a Date would arrive as the UTC instant and lose the time that the calendar shows.
+               */
+              private eventInfo(event?: EventApi): any {
+                  if (!event) {
+                      return event;
+                  }
+                  return {
+                      id: event.id,
+                      title: event.title,
+                      allDay: event.allDay,
+                      start: event.start,
+                      end: event.end,
+                      startStr: event.startStr,
+                      endStr: event.endStr
+                  };
+              }
+        """)
+@NgMethod("""
+        \t/**
+               * Reads a payload of events, or of one event, that came from the server, as JSON text or as the parsed value.
+               * A payload that is not usable is reported and ignored, so that it can not wipe the events on show.
+               */
+              private parseEventPayload(data: any, single: boolean): any {
+                  try {
+                      const parsed = typeof data === 'string' ? JSON.parse(data) : data;
+                      if (parsed !== null && typeof parsed === 'object' && !(single && Array.isArray(parsed))) {
+                          return parsed;
+                      }
+                  } catch (e) {
+                      console.error('[FullCalendar] Ignoring events that are not valid JSON', e);
+                      return undefined;
+                  }
+                  console.error('[FullCalendar] Ignoring events that are not usable', data);
+                  return undefined;
+              }
+        """)
 @NgMethod("""
         \t/**
                * Handle general session events.
                */
               private handleSessionEvents(data: any): void {
                   console.log('[FullCalendar] Received general session events data:', data);
-                  this.calendarApi?.removeAllEventSources();
-                  if(typeof data === 'string')
-                  {
-                    this.calendarApi?.addEventSource(JSON.parse(data));
-                  }else {
-                    this.calendarApi?.addEventSource(data);
+                  const events = this.parseEventPayload(data, false);
+                  if (events === undefined) {
+                      return;
                   }
+                  this.calendarApi?.removeAllEventSources();
+                  this.calendarApi?.addEventSource(events);
               }
         """)
 @NgMethod("""
@@ -284,7 +337,10 @@ import java.util.List;
                */
               private handleAddEvent(data: any): void {
                   console.log('[FullCalendar] Received add event data:', data);
-                  let ev : EventInput = JSON.parse(data);
+                  const ev : EventInput | undefined = this.parseEventPayload(data, true);
+                  if (ev === undefined) {
+                      return;
+                  }
                   this.calendarApi?.addEvent(ev);
               }
         """)
@@ -294,8 +350,11 @@ import java.util.List;
                */
               private handleEditEvent(data: any): void {
                   console.log('[FullCalendar] Received edit event data:', data);
-                  let ev : EventInput = JSON.parse(data);
-                  this.calendarApi?.getEventById(ev.id!)?.remove();
+                  const ev : EventInput | undefined = this.parseEventPayload(data, true);
+                  if (ev === undefined || ev.id === undefined || ev.id === null) {
+                      return;
+                  }
+                  this.calendarApi?.getEventById(ev.id)?.remove();
                   this.calendarApi?.addEvent(ev);
               }
         """)
@@ -305,8 +364,11 @@ import java.util.List;
                */
               private handleDeleteEvent(data: any): void {
                   console.log('[FullCalendar] Received delete event data:', data);
-                  let ev : EventInput = JSON.parse(data);
-                  this.calendarApi?.getEventById(ev.id!)?.remove();
+                  const ev : EventInput | undefined = this.parseEventPayload(data, true);
+                  if (ev === undefined || ev.id === undefined || ev.id === null) {
+                      return;
+                  }
+                  this.calendarApi?.getEventById(ev.id)?.remove();
               }
         """)
 @NgComponentReference(EventBusService.class)
@@ -1063,12 +1125,18 @@ public abstract class FullCalendar<J extends FullCalendar<J>>
     }
 
     /**
-     * Returns the on load options.
+     * Returns the options the server pushes to the client when the calendar has loaded, and that the client merges into
+     * its current options.
+     * <p>
+     * The options of {@link #getOptions()} are already compiled into the generated component, and they carry members
+     * that only exist as client script, such as {@code plugins} and the handler bindings. They are not valid JSON on the
+     * wire, so they are not pushed by default. Override this method to return a fresh options object that holds
+     * data-only settings, for example the {@code timeZone}, the locale or the {@code firstDay} of the current session.
      *
-     * @return the on load options, null when it was not set
+     * @return the options to push, null (the default) when the options of the component are enough
      */
     public FullCalendarOptions<?> getOnLoadOptions() {
-        return getOptions();
+        return null;
     }
 
     protected void registerWebSocketListeners() {
